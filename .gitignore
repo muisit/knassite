@@ -1,0 +1,7 @@
+/var/*
+!/var/.htaccess
+!/var/.gitkeep
+*.tmp
+
+# Door bin/sync.php opgehaalde nieuwsfoto's. De foto's bij app/seed/news.json staan wel in git.
+/public/images/news/*

@@ -1,0 +1,115 @@
+{
+    "source": "https://www.nahouw.net/tournaments",
+    "syncedAt": "2026-12-18T14:01:26.751Z",
+    "items": [
+        {
+            "title": "SISTA",
+            "date": "2027-01-23",
+            "closingDate": "2027-01-20",
+            "city": "Amsterdam",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/55794489/sista.html"
+        },
+        {
+            "title": "Ferrum Vetus - 1 2027",
+            "date": "2027-01-31",
+            "closingDate": "2027-01-28",
+            "city": "Utrecht",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/8d69efc0/ferrum-vetus-1-2027.html"
+        },
+        {
+            "title": "Keizer Kareltoernooi 2027",
+            "date": "2027-03-07",
+            "closingDate": "2027-03-03",
+            "city": "Nijmegen",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/b391657/keizer-kareltoernooi-2027.html"
+        },
+        {
+            "title": "20e Internationaal Rijnland Toernooi",
+            "date": "2027-03-21",
+            "closingDate": "2027-03-17",
+            "city": "Sassenheim",
+            "weapon": "FlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/926ebead/20e-internationaal-rijnland-toernooi.html"
+        },
+        {
+            "title": "32e DOM-Toernooi equipe",
+            "date": "2027-04-03",
+            "closingDate": "2027-03-28",
+            "city": "Utrecht",
+            "weapon": "SaFlEp",
+            "type": "Rec.Int.",
+            "typeLabel": "Recreational (International)",
+            "url": "https://www.nahouw.net/tournament/trn/b0abb1d1/32e-dom-toernooi-equipe.html"
+        },
+        {
+            "title": "32e DOM-Toernooi individueel",
+            "date": "2027-04-04",
+            "closingDate": "2027-03-28",
+            "city": "Utrecht",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/6c2387d0/32e-dom-toernooi-individueel.html"
+        },
+        {
+            "title": "Waal Rijn Mini (Nijmegen)",
+            "date": "2027-04-11",
+            "closingDate": "2027-04-04",
+            "city": "Nijmegen",
+            "weapon": "Fl",
+            "type": "Rec.Int.",
+            "typeLabel": "Recreational (International)",
+            "url": "https://www.nahouw.net/tournament/trn/4c228b0c/waal-rijn-mini-nijmegen.html"
+        },
+        {
+            "title": "Ferrum Vetus - 2 2027",
+            "date": "2027-04-18",
+            "closingDate": "2027-04-15",
+            "city": "Arnhem",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/f4140523/ferrum-vetus-2-2027.html"
+        },
+        {
+            "title": "9e Schermtoernooi Ludus et Gladius",
+            "date": "2027-05-22",
+            "closingDate": "2027-05-19",
+            "city": "Alkmaar",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/bf3df31b/9e-schermtoernooi-ludus-et-gladius.html"
+        },
+        {
+            "title": "Waal Rijn Toernooi Nijmegen",
+            "date": "2027-05-23",
+            "closingDate": "2027-05-16",
+            "city": "Nijmegen",
+            "weapon": "Fl",
+            "type": "Rec.Int.",
+            "typeLabel": "Recreational (International)",
+            "url": "https://www.nahouw.net/tournament/trn/c48c4903/waal-rijn-toernooi-nijmegen.html"
+        },
+        {
+            "title": "10e Schermtoernooi Alkmaar LUDUS ET GLADIUS",
+            "date": "2028-04-22",
+            "city": "Alkmaar",
+            "weapon": "SaFlEp",
+            "type": "Int.",
+            "typeLabel": "International",
+            "url": "https://www.nahouw.net/tournament/trn/a36bc51a/10e-schermtoernooi-alkmaar-ludus-et-gladius.html"
+        }
+    ]
+}
