@@ -1,5 +1,5 @@
 # Bestanden van gebruikers: nooit uitvoeren, alleen serveren.
-Options -ExecCGI -Indexes
+Options -Indexes
 <IfModule mod_php.c>
     php_flag engine off
 </IfModule>

@@ -182,10 +182,26 @@ function article_path(string $id): string
     return '/nieuws/' . rawurlencode($id);
 }
 
-/** Eigen foto's (public/images) zijn van Emmie; nieuwsfoto's en huisstijl niet. */
+/** De naam onder een foto: bij uploads de fotograaf uit Bestanden. */
 function photo_credit(?string $src): ?string
 {
-    return $src && str_starts_with($src, 'images/') && !str_starts_with($src, 'images/news/') && !str_starts_with($src, 'images/brand/')
+    if (!$src) {
+        return null;
+    }
+    if (str_starts_with($src, 'uploads/')) {
+        static $credits = null;
+        if ($credits === null) {
+            try {
+                $credits = db()->query("SELECT path, credit FROM media WHERE credit <> ''")->fetchAll(PDO::FETCH_KEY_PAIR);
+            } catch (Throwable $error) {
+                error_log("Fotografen: $error");
+                $credits = [];
+            }
+        }
+        return isset($credits[$src]) ? "Foto: {$credits[$src]}" : null;
+    }
+    // De foto's die bij de code horen; nieuwsfoto's en logo's krijgen geen naam.
+    return str_starts_with($src, 'images/') && !str_starts_with($src, 'images/news/') && !str_starts_with($src, 'images/brand/')
         ? 'Foto: Emmie' : null;
 }
 

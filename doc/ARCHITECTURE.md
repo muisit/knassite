@@ -157,6 +157,10 @@ gesynchroniseerde deel, en de clubzoeker meldt dat de lijst niet beschikbaar is.
 - De soort volgt uit de inhoud (`finfo`), niet uit de naam; de extensie bepalen wij.
 - Foto's worden opnieuw opgeslagen en verkleind. Daarmee verdwijnen ook gegevens zoals de locatie.
 - In de uploadmap voert de webserver niets uit (`public/uploads/.htaccess`).
+- Ook alle foto's voor pagina's en lijsten staan hier, niet in git (migratie 012). In
+  `public/images/` blijven de logo's, de nieuwsfoto's van de synchronisatie en `fencing-01` t/m `-10`,
+  die de synchronisatie als reservefoto gebruikt. Bij een nieuwe installatie komen de foto's uit de
+  reservekopie van `public/uploads/`: zet ze terug vóór `bin/migrate.php`.
 - Een bestand dat in een concept of op de site staat, kan niet worden verwijderd.
 
 ## Synchronisatie

@@ -100,7 +100,8 @@ Het beheer en de pagina's met inhoud uit de database gebruiken MariaDB (zie
 
 Zet een migratie een pagina om naar de database, draai `migrate.php` dan direct na het kopiëren van de
 bestanden. Tot die tijd toont de pagina een foutmelding. Maak een dagelijkse dump van de database:
-de inhoud van die pagina's staat niet in git. Neem ook `public/uploads/` mee in de reservekopie.
+de inhoud van die pagina's staat niet in git. Neem ook `public/uploads/` mee in de reservekopie. Daar staan ook de foto's van de pagina's; die staan niet
+in git.
 
 Een gebruiker voor `/admin` maak je op de commandoregel:
 
