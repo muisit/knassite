@@ -141,10 +141,9 @@ de opmaak van knas.nl of nahouw.net kan het breken.
 
 1. **Inhoudsbeheer.** Moeten niet-technische mensen teksten, clubs of wedstrijden kunnen wijzigen?
    Dan is een beheerscherm of een bestaand CMS nodig, en dat verandert deze opzet wezenlijk.
-2. **Uitrol.** De synchronisatie overschrijft een bestand dat in git staat
-   (`internationale-aanmeldingen-actueel.pdf`). Bij uitrol met `git pull` op de server geeft dat
-   conflicten. Opties: met rsync uitrollen (zoals in de README) of het bestand naar `var/` verplaatsen
-   en via PHP serveren.
+2. **Uitrol.** Gesynchroniseerde bestanden staan niet in git. Na een nieuwe installatie ontbreekt
+   `internationale-aanmeldingen-actueel.pdf` tot de eerste synchronisatie. Bij uitrol met rsync wordt
+   het bestand overgeslagen (zie de README).
 3. **Handmatige wedstrijden.** Ze werken niet vanzelf bij en moeten na afloop opgeruimd worden. Is er
    een Nahouw-bron die ze wel bevat?
 4. **Herhaling in sjablonen.** Paginakop en kruimelpad kunnen naar `partials/`. Loont zodra er vaker

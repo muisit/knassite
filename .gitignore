@@ -5,3 +5,6 @@
 
 # Door bin/sync.php opgehaalde nieuwsfoto's. De foto's bij app/seed/news.json staan wel in git.
 /public/images/news/*
+
+# Door bin/sync.php opgehaalde PDF met internationale aanmeldingen.
+/public/docs/topsport/internationale-aanmeldingen-actueel.pdf

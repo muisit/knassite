@@ -50,10 +50,24 @@ location = /index.php {
 Sla de opgehaalde gegevens over, anders overschrijf je die op de server:
 
 ```sh
-rsync -av --exclude=.git --exclude='/var/data' --exclude='*-actueel.pdf' ./ server:/pad/naar/knassite/
+rsync -av --chmod=D755,F644 --exclude=.git --exclude='/docker*' --exclude='/var/data' --exclude='*-actueel.pdf' ./ server:/pad/naar/knassite/
 ```
 
 ## Lokaal draaien
+
+Met Docker, met PHP 8.3, Apache en MariaDB 10.6 zoals op de server:
+
+```sh
+docker compose up -d --build
+docker compose exec -u "$(id -u):$(id -g)" php php /var/www/knassite/bin/sync.php
+docker compose exec db mariadb -u knas_site -plokaal knas_site
+docker compose down          # stoppen; met -v wordt ook de database gewist
+```
+
+De site staat op <http://localhost:8080>, de database op poort 3307. Andere poorten of een andere
+gebruiker dan 1000 geef je mee met `WEB_PORT`, `DB_PORT`, `HOST_UID` en `HOST_GID`.
+
+Alleen de publieke site kan ook zonder Docker:
 
 ```sh
 php -S localhost:8000 -t public public/index.php

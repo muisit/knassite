@@ -1,0 +1,44 @@
+# Lokale testomgeving. Niet voor de server: de wachtwoorden hieronder zijn alleen voor lokaal gebruik.
+name: knassite
+
+services:
+  php:
+    build:
+      context: docker/php
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    volumes:
+      - .:/var/www/knassite
+    environment:
+      DB_HOST: db
+      DB_NAME: knas_site
+      DB_USER: knas_site
+      DB_PASSWORD: lokaal
+      # Apache draait als jouw gebruiker, zodat bestanden in var/ van jou blijven.
+      APACHE_RUN_USER: "#${HOST_UID:-1000}"
+      APACHE_RUN_GROUP: "#${HOST_GID:-1000}"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.6
+    # De database op de server staat standaard op latin1. Hier ook, zodat een tabel zonder utf8mb4 opvalt.
+    command: --character-set-server=latin1 --collation-server=latin1_swedish_ci
+    ports:
+      - "127.0.0.1:${DB_PORT:-3307}:3306"
+    volumes:
+      - db-data:/var/lib/mysql
+    environment:
+      MARIADB_DATABASE: knas_site
+      MARIADB_USER: knas_site
+      MARIADB_PASSWORD: lokaal
+      MARIADB_ROOT_PASSWORD: lokaal-root
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:
