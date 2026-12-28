@@ -1,0 +1,337 @@
+{
+  "title": "Ledenadministratie",
+  "description": "Leden aanmelden, wijzigen en overschrijven via OnzeRelaties.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Voor clubs",
+      "href": "/voor-clubs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Ledenadministratie",
+      "eyebrow": "",
+      "title": "Ledenadministratie",
+      "intro": "Schermers zijn via hun vereniging aangesloten bij de KNAS. De ledenadministratie van de club registreert nieuwe leden, verwerkt wijzigingen en zorgt voor de bondsbijdrage.",
+      "actions": [
+        {
+          "label": "Inloggen bij OnzeRelaties",
+          "href": "https://knas.onzerelaties.net",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Bekijk de tarieven",
+          "href": "/over-de-knas/lidmaatschap",
+          "style": "secondary",
+          "icon": ""
+        }
+      ],
+      "image": "images/fencing/fencing-11.jpg",
+      "image_alt": "Schermsters van verschillende clubs samen op de foto",
+      "image_position": "50% 15%",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "leden-tasks-title",
+      "menu": "Wat regel je?",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Wat regel je als club?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "3",
+          "items": [
+            {
+              "icon": "check",
+              "eyebrow": "",
+              "title": "Nieuwe leden",
+              "figure": "",
+              "text": "Na een proefperiode registreert de club het lid bij de bond. Een introductielidmaatschap (€ 6,00, 3 maanden) loopt automatisch af en kan één keer per persoon worden verstrekt.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "check",
+              "eyebrow": "",
+              "title": "Wijzigingen en afmelden",
+              "figure": "",
+              "text": "Nieuwe gegevens, een andere leeftijdscategorie of stoppen: de ledenadministratie van de club verwerkt de wijziging.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "check",
+              "eyebrow": "",
+              "title": "Bondsbijdrage",
+              "figure": "",
+              "text": "De club int de bondsbijdrage bij haar leden en draagt die af aan de KNAS, naast de eigen clubcontributie.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "onzerelaties-title",
+      "menu": "OnzeRelaties",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Inloggen bij OnzeRelaties",
+      "intro": "OnzeRelaties is de ledenadministratie van de KNAS. Met hetzelfde account log je ook in op de Nahouw (wedstrijdinschrijving), OnzeRanglijsten en de site van de Jeugd Equipe Competitie. De eerste keer gaat zo:",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Vraag je gegevens op",
+              "text": "Vraag de ledenadministratie van je club om je relatienummer en het e-mailadres dat voor jou in OnzeRelaties staat. De club kan je e-mailadres zo nodig aanpassen."
+            },
+            {
+              "eyebrow": "",
+              "title": "Stel een wachtwoord in",
+              "text": "Kies op OnzeRelaties voor “wachtwoord herstellen” en vul je relatienummer en e-mailadres in. Je krijgt een e-mail met een tijdelijke link om een wachtwoord van minimaal 12 tekens in te stellen. Geen e-mail? Kijk in je spammap.\n\n[:key-round: Wachtwoord instellen](https://knas.onzerelaties.net/pag/0xd6af)"
+            },
+            {
+              "eyebrow": "",
+              "title": "Log in",
+              "text": "Log in met je relatienummer en wachtwoord. Het veld OTP laat je leeg.\n\n[:key-round: Naar OnzeRelaties](https://knas.onzerelaties.net)"
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "icon": "triangle-alert",
+          "title": "Kom je er niet in?",
+          "text": "Klopt je relatienummer of e-mailadres niet, dan krijg je een algemene foutmelding. De ledenadministratie van je club kan zien wat er mis is.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "onzerelaties-data-title",
+      "menu": "Gegevens en rechten",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "columns",
+          "style": "grid",
+          "items": [
+            {
+              "title": "Je gegevens aanpassen",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "text",
+                  "style": "plain",
+                  "text": "Je eigen gegevens, zoals je adres, pas je aan in OnzeRelaties. Kun je iets niet zelf wijzigen, geef het dan door aan de ledenadministratie van je club."
+                }
+              ]
+            },
+            {
+              "title": "Extra rechten voor clubs",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "text",
+                  "style": "plain",
+                  "text": "Bestuurders en wedstrijdorganisatoren kunnen op de Nahouw extra rechten krijgen:"
+                },
+                {
+                  "type": "checks",
+                  "icon": "check",
+                  "split": false,
+                  "items": [
+                    "Ledenbeheer en inschrijvingen versturen namens je club",
+                    "Wedstrijdorganisatie: inschrijvingen downloaden",
+                    "Alleen inzage in de gegevens, wedstrijden en leden van je club"
+                  ]
+                },
+                {
+                  "type": "link",
+                  "label": "Vraag extra rechten aan bij wedstrijdzaken",
+                  "href": "mailto:wedstrijdzaken@knas.nl?subject=Extra%20rechten%20Nahouw",
+                  "icon": ""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "leden-transfer-title",
+      "menu": "Overschrijven",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Een lid overschrijven",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Bespreek de overstap",
+              "text": "Het lid meldt de wens om over te stappen bij de huidige en de nieuwe vereniging."
+            },
+            {
+              "eyebrow": "",
+              "title": "Controleer de gegevens",
+              "text": "Gebruik de juiste naam, geboortedatum, relatienummer en ingangsdatum."
+            },
+            {
+              "eyebrow": "",
+              "title": "Stem de einddatum af",
+              "text": "Controleer of er nog contributie, materiaal of andere afspraken lopen bij de huidige club."
+            },
+            {
+              "eyebrow": "",
+              "title": "Geef de wijziging door",
+              "text": "De ledenadministratie verwerkt de overschrijving in het ledensysteem."
+            },
+            {
+              "eyebrow": "",
+              "title": "Bevestig de registratie",
+              "text": "Controleer of het lid bij de juiste club staat en kan meedoen aan trainingen en wedstrijden."
+            }
+          ]
+        },
+        {
+          "type": "columns",
+          "style": "grid",
+          "items": [
+            {
+              "title": "Wie doet wat?",
+              "subtitle": true,
+              "parts": [
+                {
+                  "type": "facts",
+                  "stacked": true,
+                  "items": [
+                    {
+                      "title": "Het lid",
+                      "text": "Bespreekt de overstap op tijd en levert correcte persoonsgegevens."
+                    },
+                    {
+                      "title": "De oude club",
+                      "text": "Controleert openstaande afspraken en legt de einddatum vast."
+                    },
+                    {
+                      "title": "De nieuwe club",
+                      "text": "Registreert het lid en informeert over contributie, trainingen en materiaal."
+                    },
+                    {
+                      "title": "De ledenadministratie",
+                      "text": "Bewaart de bevestiging en verwerkt eventuele correcties."
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "style": "note",
+                  "text": "Twijfel je over de actuele werkwijze? Vraag het na bij de ledenadministratie van de KNAS."
+                }
+              ]
+            },
+            {
+              "title": "",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "note",
+                  "icon": "triangle-alert",
+                  "title": "Let op bij wedstrijden",
+                  "text": "Een overstap kan gevolgen hebben voor inschrijvingen, teamdeelname, ranglijsten en de club waarvoor iemand uitkomt. Controleer lopende wedstrijden en teams voordat je de datum vastlegt.",
+                  "items": [],
+                  "items_icon": "",
+                  "buttons": []
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "cta",
+      "anchor": "leden-next-title",
+      "menu": "",
+      "style": "closing",
+      "background": "none",
+      "eyebrow": "",
+      "title": "Vraag over de ledenadministratie?",
+      "text": "Het bondsbureau helpt bij registraties, correcties en bijzondere situaties.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Mail leden@knas.nl",
+          "href": "mailto:leden@knas.nl",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

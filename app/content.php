@@ -2,6 +2,8 @@
 // Alle inhoud van de site: nieuws, wedstrijdkalender, clubs en menu.
 declare(strict_types=1);
 
+require_once APP_DIR . '/lists.php';
+
 const MONTHS_LONG = [1 => 'januari', 'februari', 'maart', 'april', 'mei', 'juni', 'juli', 'augustus', 'september', 'oktober', 'november', 'december'];
 const MONTHS_SHORT = [1 => 'jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 
@@ -108,16 +110,21 @@ function news_category(array $item): string
     return 'Bond';
 }
 
-/** "12 jun 2026" uit de redactionele berichten naar een ISO-datum. */
-function parse_display_date(string $value): ?string
+/** De eigen berichten uit het beheer, in dezelfde vorm als die van knas.nl. */
+function editorial_news(): array
 {
-    if (!preg_match('/^(\d{1,2})\s+([a-z]{3})[a-z]*\.?\s+(\d{4})$/i', trim($value), $m)) {
-        return null;
-    }
-    $months = ['jan' => 1, 'feb' => 2, 'mrt' => 3, 'mar' => 3, 'apr' => 4, 'mei' => 5, 'may' => 5, 'jun' => 6,
-        'jul' => 7, 'aug' => 8, 'sep' => 9, 'okt' => 10, 'oct' => 10, 'nov' => 11, 'dec' => 12];
-    $month = $months[strtolower($m[2])] ?? null;
-    return $month ? sprintf('%04d-%02d-%02dT12:00:00.000Z', $m[3], $month, $m[1]) : null;
+    return array_map(fn ($item) => [
+        'id' => $item['ref'] !== '' ? $item['ref'] : "eigen-{$item['id']}",
+        'title' => $item['title'],
+        'dateISO' => $item['date'] . 'T' . ($item['time'] ?: '12:00:00') . '.000Z',
+        'category' => $item['category'],
+        'summary' => $item['summary'],
+        'fullContent' => $item['text'] !== '' ? $item['text'] : $item['summary'],
+        'image' => $item['image'],
+        'author' => $item['author'],
+        'sourceUrl' => $item['source_url'],
+        'markup' => true,
+    ], list_entries('news'));
 }
 
 /** Alle berichten, nieuwste eerst: automatisch van knas.nl aangevuld met redactionele berichten. */
@@ -129,12 +136,10 @@ function all_news(): array
     }
     $news = synced_data('news')['items'] ?? [];
     $ids = array_flip(array_column($news, 'id'));
-    foreach (require APP_DIR . '/data/editorial-news.php' as $item) {
-        if (isset($ids[$item['id']])) {
-            continue;
+    foreach (editorial_news() as $item) {
+        if (!isset($ids[$item['id']])) {
+            $news[] = $item;
         }
-        $item['dateISO'] ??= parse_display_date($item['date'] ?? '');
-        $news[] = $item;
     }
     foreach ($news as &$item) {
         $item['category'] = news_category($item);
@@ -204,7 +209,11 @@ function tournaments(): array
     }
     $synced = synced_data('calendar')['items'] ?? [];
     $syncedUrls = array_flip(array_column($synced, 'url'));
-    $extra = array_filter(require APP_DIR . '/data/extra-tournaments.php', fn ($t) => !isset($syncedUrls[$t['url']]));
+    $manual = array_map(fn ($t) => [
+        'title' => $t['title'], 'date' => $t['date'], 'closingDate' => $t['closing_date'] ?: null, 'city' => $t['city'],
+        'weapon' => $t['weapon'], 'type' => $t['type'], 'url' => $t['url'],
+    ], list_entries('tournaments'));
+    $extra = array_filter($manual, fn ($t) => !isset($syncedUrls[$t['url']]));
     $merged = [];
     foreach ([...$extra, ...$synced] as $item) {
         $merged[$item['title'] . '|' . $item['date']] = $item;
@@ -252,14 +261,11 @@ function calendar_synced_at(): ?string
 
 // --- Clubs -------------------------------------------------------------------
 
-/** Clubs die rolstoelschermen aanbieden of ondersteunen, herkend aan hun website. */
-const WHEELCHAIR_SITES = ['schermcentrumamsterdam.nl', 'hollandschermen.nl', 'scaramouche.nl', 'vivas.nl', 'svpallas.nl', 'schermclubdenbosch.nl', 'terweer.nl', 'svvrijbuiters.nl'];
-
 function clubs_by(callable $key): array
 {
     $result = [];
-    foreach (require APP_DIR . '/data/clubs.php' as $club) {
-        $club['wheelchair'] = (bool) array_filter(WHEELCHAIR_SITES, fn ($site) => str_contains($club['website'] ?? '', $site));
+    foreach (list_entries('clubs') as $club) {
+        $club['id'] = "club-{$club['id']}";
         $result[$key($club)] = $club;
     }
     return array_values($result);

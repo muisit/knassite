@@ -1,0 +1,245 @@
+{
+  "title": "Ranglijsten",
+  "description": "De nationale KNAS-ranglijsten per wapen en leeftijdscategorie.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Wedstrijden",
+      "href": "/wedstrijden"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Ranglijsten",
+      "eyebrow": "",
+      "title": "Ranglijsten",
+      "intro": "De nationale ranglijsten per wapen en leeftijdscategorie. De actuele lijsten staan op onzeranglijsten.net.",
+      "actions": [],
+      "image": "images/fencing/fencing-06.jpg",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "rankings",
+      "anchor": "rankings-title",
+      "menu": "",
+      "title": "Kies een wapen",
+      "items": [
+        {
+          "name": "Floret",
+          "rows": [
+            {
+              "category": "Kuikens (U10)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/ac7e",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/b645"
+            },
+            {
+              "category": "Benjamins (U11–U12)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/fb7f",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/cb42"
+            },
+            {
+              "category": "Pupillen (U13–U14)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/107c",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/1943"
+            },
+            {
+              "category": "Cadetten (U15–U17)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/5e7d",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/ae40"
+            },
+            {
+              "category": "Junioren (U18–U20)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/f37a",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/fc41"
+            },
+            {
+              "category": "U23",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/766d",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/6e68"
+            },
+            {
+              "category": "Senioren",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/3171",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/6844"
+            },
+            {
+              "category": "Veteranen algemeen",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/c17b",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/784e"
+            },
+            {
+              "category": "Veteranen A",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/5678",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/464f"
+            },
+            {
+              "category": "Veteranen B",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/a479",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/db4c"
+            },
+            {
+              "category": "Veteranen C",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/8546",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/2a4d"
+            },
+            {
+              "category": "Veteranen D",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/d347",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/be4a"
+            }
+          ]
+        },
+        {
+          "name": "Degen",
+          "rows": [
+            {
+              "category": "Kuikens (U10)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/2148",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/ad5f"
+            },
+            {
+              "category": "Benjamins (U11–U12)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/7049",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/c25c"
+            },
+            {
+              "category": "Pupillen (U13–U14)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/eb56",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/105d"
+            },
+            {
+              "category": "Cadetten (U15–U17)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/3a57",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/a55a"
+            },
+            {
+              "category": "Junioren (U18–U20)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/4f54",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/f35b"
+            },
+            {
+              "category": "U23",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/8d6a",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/bc69"
+            },
+            {
+              "category": "Senioren",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/8d4b",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/5f5e"
+            },
+            {
+              "category": "Veteranen algemeen",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/9d55",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/858"
+            },
+            {
+              "category": "Veteranen A",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/3252",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/5759"
+            },
+            {
+              "category": "Veteranen B",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/53",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/b726"
+            },
+            {
+              "category": "Veteranen C",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/9550",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/8527"
+            },
+            {
+              "category": "Veteranen D",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/e351",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/1a24"
+            }
+          ]
+        },
+        {
+          "name": "Sabel",
+          "rows": [
+            {
+              "category": "Kuikens (U10)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/b564",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/da6b"
+            },
+            {
+              "category": "Benjamins (U11–U12)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/8465",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/6f68"
+            },
+            {
+              "category": "Pupillen (U13–U14)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/1862",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/bd69"
+            },
+            {
+              "category": "Cadetten (U15–U17)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/6763",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/3976"
+            },
+            {
+              "category": "Junioren (U18–U20)",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/fc60",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/777"
+            },
+            {
+              "category": "U23",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/286c",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/db6b"
+            },
+            {
+              "category": "Senioren",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/2167",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/8c6a"
+            },
+            {
+              "category": "Veteranen algemeen",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/ca61",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/9c74"
+            },
+            {
+              "category": "Veteranen A",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/466e",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/eb75"
+            },
+            {
+              "category": "Veteranen B",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/946f",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/7f72"
+            },
+            {
+              "category": "Veteranen C",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/296c",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/4e73"
+            },
+            {
+              "category": "Veteranen D",
+              "men": "https://knas.onzeranglijsten.net/pag/8094/rls/776d",
+              "women": "https://knas.onzeranglijsten.net/pag/8094/rls/e270"
+            }
+          ]
+        }
+      ],
+      "note": "Alleen resultaten van toernooien die aan de eisen voldoen tellen mee. De beste resultaten in de relevante periode bepalen je positie.",
+      "help_title": "Op zoek naar een wedstrijd?",
+      "help_text": "In de kalender zie je alle Nederlandse wedstrijden van de komende twaalf maanden.",
+      "help_buttons": [
+        {
+          "label": "Naar de wedstrijdkalender",
+          "href": "/wedstrijden/kalender",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

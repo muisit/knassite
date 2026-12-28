@@ -1,0 +1,122 @@
+{
+  "title": "Veelgestelde vragen",
+  "description": "Antwoorden op veelgestelde vragen over beginnen met schermen, kosten, materiaal en leeftijd.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Beginnen",
+      "href": "/beginnen"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Veelgestelde vragen",
+      "eyebrow": "Praktisch",
+      "title": "Veelgestelde vragen",
+      "intro": "Alles wat je wilt weten voordat je begint met schermen: van een proefles en materiaal tot leeftijd, veiligheid en kosten.",
+      "actions": [],
+      "image": "images/fencing/fencing-08.jpg",
+      "image_alt": "Floretschermers in een partij",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "faq-main-title",
+      "menu": "",
+      "layout": "faq",
+      "background": "none",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zoek je antwoord",
+      "intro": "Open een vraag om het korte antwoord te lezen. Kom je er niet uit, vraag het dan aan de club waar je wilt kennismaken.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": true,
+          "items": [
+            {
+              "question": "Moet ik direct eigen materiaal kopen?",
+              "answer": "Nee, bijna alle verenigingen bieden uitstekend leenmateriaal aan voor beginners. Je kunt vaak de eerste maanden gratis of voor een kleine bijdrage gebruik maken van maskers, vesten, handschoenen en wapens van de club. Pas als je besluit definitief door te gaan met de sport, kun je stap voor stap je eigen uitrusting aanschaffen.",
+              "source": ""
+            },
+            {
+              "question": "Vanaf welke leeftijd kun je beginnen met schermen?",
+              "answer": "De meeste kinderen beginnen tussen de 8 en 10 jaar oud, wanneer ze de fijne motoriek en concentratie beginnen te ontwikkelen. Veel clubs bieden echter ook speciale speelse programma's aan voor jongere kinderen vanaf 6 jaar (met plastic of schuimrubberen wapens). Ook op latere leeftijd, tot ver boven de 60, kun je uitstekend instromen in recreatieve schermgroepen!",
+              "source": ""
+            },
+            {
+              "question": "Is schermen een gevaarlijke sport?",
+              "answer": "Schermen is een veilige sport wanneer je traint met goedgekeurd materiaal en de aanwijzingen van de trainer volgt. Masker, vest, handschoen en wapen beschermen je tijdens de training; clubs werken met duidelijke veiligheidsregels en leren je stap voor stap hoe je veilig beweegt, aanvalt en verdedigt.",
+              "source": ""
+            },
+            {
+              "question": "Hoe vind ik een club in de buurt?",
+              "answer": "Nederland heeft een breed netwerk van actieve schermverenigingen verspreid van Groningen tot Maastricht. Je kunt eenvoudig onze interactieve 'Vind een club' zoekfunctie gebruiken bovenaan de pagina. Vul je postcode of stad in en ontdek direct de trainingslocaties, wapens en contactgegevens van de dichtstbijzijnde club.",
+              "source": ""
+            },
+            {
+              "question": "Wat zijn de kosten voor lidmaatschap en uitrusting?",
+              "answer": "De contributie verschilt per club en hangt meestal af van je leeftijd en het aantal trainingen per week. Daarnaast betaal je via je club een bondsbijdrage aan de KNAS. Voor beginners is leenmateriaal vaak beschikbaar. Als je later eigen uitrusting wilt kopen, kun je dat stap voor stap doen; tweedehands materiaal is ook een optie.",
+              "source": ""
+            },
+            {
+              "question": "Wat gebeurt er tijdens een eerste les?",
+              "answer": "Je maakt kennis met de trainer, krijgt uitleg over veiligheid en probeert eenvoudige oefeningen met voetenwerk, afstand en houding. Daarna kun je meestal met leenmateriaal een korte oefenpartij doen.",
+              "source": ""
+            },
+            {
+              "question": "Welke kleding heb ik nodig?",
+              "answer": "Draag comfortabele sportkleding waarin je makkelijk beweegt en sportschoenen met grip. Voor een proefles hoef je meestal nog geen speciale schermkleding te hebben.",
+              "source": ""
+            },
+            {
+              "question": "Moet ik vooraf al een wapen kiezen?",
+              "answer": "Nee. Veel beginners maken eerst kennis met de basis en ontdekken daarna welk wapen bij hen past. De trainer kan je helpen kiezen op basis van tempo, tactiek en wat je leuk vindt.",
+              "source": ""
+            },
+            {
+              "question": "Moet ik aan wedstrijden meedoen?",
+              "answer": "Nee. Je kunt recreatief trainen zolang je wilt. Wie wedstrijden leuk vindt, kan via de club rustig kennismaken met lokale wedstrijden en later doorgroeien.",
+              "source": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "cta",
+      "anchor": "faq-next-title",
+      "menu": "",
+      "style": "next",
+      "background": "subtle",
+      "eyebrow": "Nog een vraag?",
+      "title": "Een club kan je verder helpen",
+      "text": "Vraag naar een proefles, trainingsgroep en de mogelijkheden bij jou in de buurt.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Vind een club",
+          "href": "/clubs",
+          "style": "primary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

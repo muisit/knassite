@@ -3,10 +3,10 @@ $showPhoto = ($item['hasOwnImage'] ?? true) !== false && !empty($item['image']);
 // Afbeeldingen en documenten in de tekst zijn relatief opgeslagen.
 $body = isset($item['contentHtml'])
     ? preg_replace_callback('~(src|href)="((?:images|docs)/[^"]*)"~', fn ($m) => $m[1] . '="' . asset(html_entity_decode($m[2])) . '"', $item['contentHtml'])
-    : implode('', array_map(
+    : (!empty($item['markup']) ? markup_blocks($item['fullContent']) : implode('', array_map(
         fn ($block) => '<p>' . e(trim((string) preg_replace('/\s+/', ' ', $block))) . '</p>',
         array_filter(preg_split('/\n\s*\n/', $item['fullContent'] ?? $item['summary']), fn ($b) => trim($b) !== '')
-    ));
+    )));
 ?>
 <div class="k-article-dialog fixed inset-0 z-[200] overflow-y-auto bg-ebony-slate/70 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="article-title" data-article>
   <div class="flex min-h-full items-start justify-center px-3 py-6 md:py-12" data-article-backdrop>

@@ -6,6 +6,9 @@ require_once APP_DIR . '/admin/session.php';
 require_once APP_DIR . '/admin/auth.php';
 require_once APP_DIR . '/admin/password.php';
 require_once APP_DIR . '/admin/manage.php';
+require_once APP_DIR . '/admin/pages.php';
+require_once APP_DIR . '/admin/media.php';
+require_once APP_DIR . '/admin/lists.php';
 
 function admin_dispatch(string $path): void
 {
@@ -27,6 +30,12 @@ function admin_dispatch(string $path): void
 function admin_route(string $path): void
 {
     $post = ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+    // Is het verzoek groter dan post_max_size, dan gooit PHP alles weg, ook het CSRF-token.
+    if ($post && !$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > ini_parse_quantity((string) ini_get('post_max_size'))) {
+        http_response_code(413);
+        admin_render('message', ['title' => 'Te groot', 'message' => 'Het bestand is te groot om te uploaden.']);
+        return;
+    }
     if ($post && !csrf_valid()) {
         http_response_code(400);
         admin_render('message', ['title' => 'Formulier verlopen', 'message' => 'Ga terug, ververs de pagina en probeer het opnieuw.']);
@@ -95,6 +104,21 @@ function admin_route(string $path): void
         }
     }
 
+    if (preg_match('~^/admin/pages(?:/([a-z0-9-]{1,64})(?:/(preview|publish|restore|blocks)(?:/(\d{1,4}))?)?)?$~D', $path, $m)
+        && pages_route($user, $m[1] ?? '', $m[2] ?? '', isset($m[3]) ? (int) $m[3] : null, $post)) {
+        return;
+    }
+
+    if (preg_match('~^/admin/media(?:/(\d{1,9}))?$~D', $path, $m)
+        && media_route($user, isset($m[1]) ? (int) $m[1] : null, $post)) {
+        return;
+    }
+
+    if (preg_match('~^/admin/lists/(clubs|news|tournaments)(?:/(new|\d{1,9}))?$~D', $path, $m)
+        && lists_route($user, $m[1], $m[2] ?? '', $post)) {
+        return;
+    }
+
     http_response_code(404);
     admin_render('message', ['title' => 'Niet gevonden', 'message' => 'Deze beheerpagina bestaat niet.', 'user' => $user]);
 }
@@ -111,13 +135,13 @@ function flash(string $message, string $type = 'notice'): void
 }
 
 /** @param array<string,mixed> $vars */
-function admin_render(string $page, array $vars): void
+function admin_render(string $template, array $vars): void
 {
     $vars += ['user' => null, 'flash' => $_SESSION['flash'] ?? null];
     unset($_SESSION['flash']);
     extract($vars);
     ob_start();
-    require TEMPLATE_DIR . "/admin/$page.php";
+    require TEMPLATE_DIR . "/admin/$template.php";
     $content = (string) ob_get_clean();
     require TEMPLATE_DIR . '/admin/layout.php';
 }

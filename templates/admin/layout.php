@@ -13,6 +13,11 @@
     <a href="<?= url('/admin') ?>">KNAS-beheer</a>
     <?php if ($user): ?>
     <nav>
+      <a href="<?= url('/admin/pages') ?>">Pagina’s</a>
+      <a href="<?= url('/admin/lists/news') ?>">Nieuws</a>
+      <a href="<?= url('/admin/lists/tournaments') ?>">Wedstrijden</a>
+      <a href="<?= url('/admin/lists/clubs') ?>">Clubs</a>
+      <a href="<?= url('/admin/media') ?>">Bestanden</a>
       <?php if ($user['role'] === 'admin'): ?><a href="<?= url('/admin/users') ?>">Gebruikers</a><?php endif ?>
       <a href="<?= url('/admin/profile') ?>">Profiel</a>
     </nav>

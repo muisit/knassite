@@ -1,0 +1,195 @@
+{
+  "title": "Lidmaatschap en tarieven",
+  "description": "Wat het lidmaatschap van de KNAS inhoudt en wat het kost.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Over de KNAS",
+      "href": "/over-de-knas"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Lidmaatschap en tarieven",
+      "eyebrow": "",
+      "title": "Lidmaatschap en tarieven",
+      "intro": "Je wordt lid via de vereniging waar je schermt. Je betaalt daar de clubcontributie; de vereniging draagt daarnaast een bondsbijdrage af aan de KNAS.",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/coach/coach-7.jpg"
+        },
+        {
+          "image": "images/epee/epee-5.jpg"
+        },
+        {
+          "image": "images/foil/foil-6.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "lid-steps-title",
+      "menu": "Zo word je lid",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo word je lid",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Kies een vereniging",
+              "text": "Zoek een club in de buurt en volg daar een proefles of training."
+            },
+            {
+              "eyebrow": "",
+              "title": "De club meldt je aan",
+              "text": "Na de introductieperiode registreert de vereniging je bij de bond."
+            },
+            {
+              "eyebrow": "",
+              "title": "Je bent aangesloten",
+              "text": "Je kunt meedoen aan wedstrijden, opleidingen en het verenigingsleven."
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Vind een club",
+              "href": "/clubs",
+              "style": "secondary",
+              "icon": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "lid-fees-title",
+      "menu": "Tarieven",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Bondsbijdrage 2026",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "table",
+          "caption": "KNAS-bondsbijdrage per jaar in 2026",
+          "head": "Soort lid | Voor wie | Per jaar",
+          "rows": [
+            "Senioren | 23 jaar en ouder | € 74,70",
+            "Jeugd | 22 jaar en jonger | € 37,35",
+            "Introductielidmaatschap | Eenmalig, 3 maanden | € 6,00",
+            "Niet-schermend lid | Bijvoorbeeld bestuursfuncties | € 12,00"
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Een introductielidmaatschap loopt automatisch af en kan één keer per persoon worden verstrekt."
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "",
+          "title": "Clubcontributie",
+          "text": "Daarnaast betaal je contributie aan je club. De hoogte verschilt per club en hangt meestal af van je leeftijd en hoe vaak je traint. Vraag het tarief op bij de club.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "lid-benefits-title",
+      "menu": "Wat krijg je ervoor?",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Wat krijg je ervoor?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": false,
+          "items": [
+            "Meedoen aan wedstrijden, competities en Nederlandse kampioenschappen",
+            "Toegang tot opleidingen voor trainers, scheidsrechters en vrijwilligers",
+            "Een collectieve aansprakelijkheids- en ongevallenverzekering tijdens het schermen",
+            "Je resultaten op de ranglijsten",
+            "Ondersteuning van de wedstrijdkalender, jeugd- en veteranenprogramma’s"
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "",
+          "title": "Overstappen, stoppen of iets wijzigen?",
+          "text": "Dat loopt via de ledenadministratie van je club.",
+          "items": [],
+          "items_icon": "",
+          "buttons": [
+            {
+              "label": "Ledenadministratie",
+              "href": "/voor-clubs/ledenadministratie",
+              "style": "secondary",
+              "icon": ""
+            },
+            {
+              "label": "Veelgestelde vragen",
+              "href": "/beginnen/veelgestelde-vragen",
+              "style": "text",
+              "icon": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

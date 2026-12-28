@@ -1,0 +1,11 @@
+# Bestanden van gebruikers: nooit uitvoeren, alleen serveren.
+Options -ExecCGI -Indexes
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(?i:php\d?|phtml|phps|phar|cgi|pl|py|sh|html?|svg|js)(\.|$)">
+    Require all denied
+</FilesMatch>
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+</IfModule>

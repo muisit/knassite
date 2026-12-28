@@ -1,0 +1,187 @@
+{
+  "title": "Topsport",
+  "description": "De weg van talent naar de internationale top: talentprogramma, selectie en internationale wedstrijden.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "layout",
+      "crumb": "Topsport",
+      "eyebrow": "Topsport",
+      "title": "Van talent naar de internationale top",
+      "intro": "De KNAS begeleidt talentvolle schermers van de club naar internationale jeugdtoernooien en de seniorentop. Senioren komen uit op World Cups, Grand Prix, EK en WK en maken deel uit van TeamNL.",
+      "actions": [
+        {
+          "label": "Titeltoernooien en selectie",
+          "href": "/topsport/titeltoernooien",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Het talentprogramma",
+          "href": "/topsport/talentprogramma",
+          "style": "secondary",
+          "icon": ""
+        }
+      ],
+      "image": "images/fencing/fencing-04.jpg",
+      "image_alt": "Een Nederlandse schermer maakt een uitval tijdens het NK",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "topsport-route-title",
+      "menu": "Route naar de top",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "De route naar de top",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Vereniging",
+              "text": "Iedere topsporter begint bij een club: structureel trainen, lessen volgen en meedoen aan nationale wedstrijden."
+            },
+            {
+              "eyebrow": "",
+              "title": "Talentprogramma",
+              "text": "Per wapen begeleidt een begeleidingsteam cadetten en junioren met stages en internationale kwalificatiewedstrijden."
+            },
+            {
+              "eyebrow": "",
+              "title": "Jeugdtitels",
+              "text": "De beste jeugd vertegenwoordigt Nederland op het EK en WK voor cadetten en junioren."
+            },
+            {
+              "eyebrow": "",
+              "title": "Senioren en TeamNL",
+              "text": "Senioren schermen World Cups, Grand Prix, EK en WK, individueel en met een equipe."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "topsport-topics-title",
+      "menu": "Meer over topsport",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Meer over topsport",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "tiles",
+          "layout": "grid",
+          "items": [
+            {
+              "icon": "sprout",
+              "title": "Talentprogramma",
+              "text": "Begeleidingsteams, intake en kosten",
+              "href": "/topsport/talentprogramma"
+            },
+            {
+              "icon": "trophy",
+              "title": "Titeltoernooien en selectie",
+              "text": "Kalender 2026-2027 en selectie-eisen",
+              "href": "/topsport/titeltoernooien"
+            },
+            {
+              "icon": "plane",
+              "title": "Internationaal aanmelden",
+              "text": "Zo schrijf je je in voor buitenlandse wedstrijden",
+              "href": "/topsport/internationaal-aanmelden"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "topsport-news-title",
+      "menu": "Uitslagen",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "head",
+      "eyebrow": "",
+      "title": "Recente internationale uitslagen",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "Alle uitslagen",
+      "button_href": "/nieuws?onderwerp=topsport",
+      "parts": [
+        {
+          "type": "topsport_news"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "topsport-athletes-title",
+      "menu": "Atletencommissie",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Atletencommissie",
+      "intro": "De atletencommissie behartigt de belangen van topsporters en adviseert het bestuur over topsportbeleid vanuit het perspectief van de sporter.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "users",
+          "title": "Leden",
+          "text": "",
+          "items": [
+            "Tristan Tulen",
+            "Teun Jans Köhneke",
+            "Marleen Buitenhuis"
+          ],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    }
+  ]
+}

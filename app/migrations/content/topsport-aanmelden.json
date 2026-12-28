@@ -1,0 +1,157 @@
+{
+  "title": "Internationaal aanmelden",
+  "description": "Zo schrijf je je via de KNAS in voor internationale wedstrijden.",
+  "class": "k-international-entries-page",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Topsport",
+      "href": "/topsport"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Internationaal aanmelden",
+      "eyebrow": "",
+      "title": "Internationaal aanmelden",
+      "intro": "Wil je meedoen aan een World Cup, een satelliettoernooi of een Europees cadetten- of U23-toernooi? Dan loopt de inschrijving via je vereniging en KNAS Internationaal.",
+      "actions": [
+        {
+          "label": "Actuele aanmeldingen (pdf)",
+          "href": "docs/topsport/internationale-aanmeldingen-actueel.pdf",
+          "style": "primary",
+          "icon": "file-text"
+        }
+      ],
+      "image": "images/fencing/fencing-06.jpg",
+      "image_alt": "Twee schermsters in een floretpartij",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "int-steps-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo werkt het",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Via je vereniging",
+              "text": "Je meldt je aan via de wedstrijdsecretaris of secretaris van je vereniging, niet zelf."
+            },
+            {
+              "eyebrow": "",
+              "title": "Uiterlijk vier weken vooraf",
+              "text": "De aanmelding moet uiterlijk vier weken voor de wedstrijd bij KNAS Internationaal binnen zijn."
+            },
+            {
+              "eyebrow": "",
+              "title": "KNAS Internationaal schrijft in",
+              "text": "KNAS Internationaal verwerkt de aanmeldingen en doet de inschrijving bij de FIE of EFC."
+            }
+          ]
+        },
+        {
+          "type": "columns",
+          "style": "grid",
+          "items": [
+            {
+              "title": "",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "note",
+                  "icon": "triangle-alert",
+                  "title": "Let op",
+                  "text": "Te late aanmeldingen, of aanmeldingen door iemand anders dan de wedstrijdsecretaris, worden niet geaccepteerd.",
+                  "items": [],
+                  "items_icon": "",
+                  "buttons": []
+                }
+              ]
+            },
+            {
+              "title": "Titeltoernooien",
+              "subtitle": true,
+              "parts": [
+                {
+                  "type": "text",
+                  "style": "plain",
+                  "text": "Voor een EK of WK meld je je niet zelf aan. Na de selectie zorgt de KNAS voor de inschrijving."
+                },
+                {
+                  "type": "link",
+                  "label": "Zo werkt de selectie",
+                  "href": "/topsport/titeltoernooien",
+                  "icon": ""
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "cta",
+      "anchor": "int-overview-title",
+      "menu": "",
+      "style": "closing",
+      "background": "subtle",
+      "eyebrow": "",
+      "title": "Wie gaat waarheen?",
+      "text": "Het overzicht van aanmeldingen laat per wedstrijd zien welke Nederlandse schermers zijn ingeschreven, met scheidsrechter en coach.",
+      "auto": "international",
+      "buttons": [
+        {
+          "label": "Actuele aanmeldingen (pdf)",
+          "href": "docs/topsport/internationale-aanmeldingen-actueel.pdf",
+          "style": "secondary",
+          "icon": "file-text"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "anchor": "int-contact-title",
+      "menu": "",
+      "style": "closing",
+      "background": "none",
+      "eyebrow": "",
+      "title": "Vraag over een aanmelding?",
+      "text": "Neem contact op met KNAS Internationaal.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Mail knasinternationaal@knas.nl",
+          "href": "mailto:knasinternationaal@knas.nl",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

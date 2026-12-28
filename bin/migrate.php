@@ -2,7 +2,8 @@
 <?php
 /**
  * Voert de nog niet uitgevoerde bestanden uit app/migrations/ uit, op naamvolgorde.
- * Elk bestand bevat precies één SQL-opdracht: MariaDB kan wijzigingen aan tabellen niet terugdraaien.
+ * Een .sql-bestand bevat precies één SQL-opdracht: MariaDB kan wijzigingen aan tabellen niet terugdraaien.
+ * Een .php-bestand wijzigt alleen gegevens; het geeft een functie terug die in één transactie draait.
  */
 declare(strict_types=1);
 
@@ -12,7 +13,7 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require __DIR__ . '/../app/bootstrap.php';
-require APP_DIR . '/db.php';
+require_once APP_DIR . '/db.php';
 
 try {
     $db = db();
@@ -27,13 +28,22 @@ try {
     $record = $db->prepare('INSERT INTO schema_migrations (name) VALUES (?)');
 
     $count = 0;
-    foreach (glob(APP_DIR . '/migrations/*.sql') as $file) {
+    $files = [...glob(APP_DIR . '/migrations/*.sql'), ...glob(APP_DIR . '/migrations/*.php')];
+    sort($files);
+    foreach ($files as $file) {
         $name = basename($file);
         if (in_array($name, $done, true)) {
             continue;
         }
-        $db->exec((string) file_get_contents($file));
-        $record->execute([$name]);
+        if (str_ends_with($name, '.php')) {
+            $db->beginTransaction();
+            (require $file)();
+            $record->execute([$name]);
+            $db->commit();
+        } else {
+            $db->exec((string) file_get_contents($file));
+            $record->execute([$name]);
+        }
         echo "Uitgevoerd: $name\n";
         $count++;
     }

@@ -3,6 +3,10 @@
 !/var/.gitkeep
 *.tmp
 
+# Geüploade foto's en bestanden.
+/public/uploads/*
+!/public/uploads/.htaccess
+
 # Instellingen met wachtwoorden.
 /config/config.php
 

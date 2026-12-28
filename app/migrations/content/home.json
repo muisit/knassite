@@ -1,0 +1,64 @@
+{
+  "title": "Koninklijke Nederlandse Algemene Schermbond",
+  "description": "De KNAS is de bond voor de schermsport in Nederland. Vind een schermclub, wedstrijden, ranglijsten en nieuws over floret, degen en sabel.",
+  "crumbs": [],
+  "blocks": [
+    {
+      "type": "hero",
+      "image": "images/fencing/fencing-03.jpg",
+      "title": "Beweeg. Denk.",
+      "accent": "Scherm.",
+      "intro": "Snelheid, tactiek en conditie op de loper. Vind een club bij jou in de buurt en probeer het zelf.",
+      "actions": [
+        {
+          "label": "Vind een club",
+          "href": "/clubs",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Hoe begin ik?",
+          "href": "/beginnen",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "type": "stats",
+      "title": "Schermsport in cijfers",
+      "items": [
+        {
+          "term": "Verenigingen",
+          "value": "{aantal-verenigingen}",
+          "note": "door heel Nederland"
+        },
+        {
+          "term": "Wapens",
+          "value": "3",
+          "note": "floret, degen en sabel"
+        },
+        {
+          "term": "Trainingslocaties",
+          "value": "{aantal-locaties}",
+          "note": "om dichtbij te schermen"
+        },
+        {
+          "term": "Actief sinds",
+          "value": "1908",
+          "note": "voor de schermsport"
+        }
+      ]
+    },
+    {
+      "type": "home_news",
+      "title": "Laatste nieuws",
+      "button": "Alle nieuws"
+    },
+    {
+      "type": "home_events",
+      "title": "Komende wedstrijden",
+      "button": "Volledige kalender"
+    }
+  ]
+}

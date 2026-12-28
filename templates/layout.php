@@ -15,6 +15,7 @@
   <link rel="icon" type="image/x-icon" href="<?= asset('images/brand/knas-favicon.ico') ?>">
   <link rel="apple-touch-icon" href="<?= asset('images/brand/knas-logo.png') ?>">
   <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
+  <?php if (empty($preview)): ?>
   <script>
     // Oude adressen met een hekje (#/pad) doorsturen naar het echte adres.
     (function redirectHash() {
@@ -22,6 +23,7 @@
       else addEventListener('hashchange', redirectHash, { once: true });
     })();
   </script>
+  <?php endif ?>
   <?php if ($page === 'verenigingen'): ?>
   <script src="<?= asset('assets/vendor/leaflet/leaflet.js') ?>" defer></script>
   <script src="<?= asset('assets/js/clubs.js') ?>" defer></script>

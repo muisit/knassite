@@ -1,0 +1,238 @@
+{
+  "title": "Vrijwilligers, veiligheid en inclusie",
+  "description": "Een veilige en open sportomgeving: vrijwilligers, gedragsafspraken en rolstoelschermen.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Voor clubs",
+      "href": "/voor-clubs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Vrijwilligers, veiligheid en inclusie",
+      "eyebrow": "",
+      "title": "Vrijwilligers, veiligheid en inclusie",
+      "intro": "Een club draait op mensen. Vrijwilligers maken trainingen en toernooien mogelijk, en een open, veilige sfeer zorgt dat iedereen zich er thuis voelt.",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/coach/coach-5.jpg"
+        },
+        {
+          "image": "images/youth/youth-2.jpg"
+        },
+        {
+          "image": "images/referees/referees-7.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "veilig-people-title",
+      "menu": "Mensen in de club",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Mensen maken de club",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "2",
+          "items": [
+            {
+              "icon": "users",
+              "eyebrow": "",
+              "title": "Vrijwilligers",
+              "figure": "",
+              "text": "Vrijwilligers zijn onmisbaar bij trainingen, toernooien en in het bestuur. Een warm welkom, duidelijke taken en waardering helpen om ze te vinden en te houden. Het vrijwilligersbeleid geeft daar handvatten voor.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "heart-handshake",
+              "eyebrow": "",
+              "title": "Iedereen welkom",
+              "figure": "",
+              "text": "Een inclusieve club maakt ruimte voor verschillen in leeftijd, gender, achtergrond, niveau en beperking. Aandacht, duidelijke afspraken en een open ontvangst maken het verschil. In het beleid diversiteit en inclusie staan de uitgangspunten van de KNAS.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "veilig-wheelchair-title",
+      "menu": "Rolstoelschermen",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Rolstoelschermen",
+      "intro": "Rolstoelschermen is een volwaardige discipline met eigen wedstrijdvormen. De rolstoel staat vast in een frame, waardoor de nadruk ligt op bovenlichaam, klingwerk en tactiek.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "subheading",
+          "title": "Waar kun je rolstoelschermen?",
+          "spaced": true
+        },
+        {
+          "type": "text",
+          "style": "plain",
+          "text": "In de clubzoeker herken je clubs die rolstoelschermen aanbieden of ondersteunen aan het rolstoelteken. Vraag bij de club naar de actuele trainingsmogelijkheden en de toegankelijkheid van de locatie."
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Clubs met rolstoelschermen",
+              "href": "/clubs?rolstoelschermen",
+              "style": "secondary",
+              "icon": "accessibility"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "accessibility",
+          "title": "Geen club in de buurt?",
+          "text": "Vraag bij een club in de buurt of je er kunt rolstoelschermen. Ook als een club het nog niet aanbiedt, kan zij soms meedenken over een passende plek.",
+          "items": [],
+          "items_icon": "",
+          "buttons": [
+            {
+              "label": "Vind een club",
+              "href": "/clubs",
+              "style": "secondary",
+              "icon": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "veilig-club-title",
+      "menu": "Veilige sfeer",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Een veilige sfeer",
+      "intro": "Een veilige club is een plek waar je jezelf kunt zijn en waar je met een vraag of zorg terechtkunt. Dit helpt:",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": false,
+          "items": [
+            "Omgangsafspraken die iedereen kent, van jeugdlid tot bestuurder",
+            "Trainers die de gedragscode voor trainers en coaches hebben ondertekend",
+            "Een vast aanspreekpunt voor nieuwe vrijwilligers",
+            "Een eigen vertrouwenscontactpersoon (VCP) die leden en ouders als eerste aanspreekpunt weten te vinden",
+            "Werken met een Verklaring Omtrent het Gedrag (VOG); de KNAS heeft daarvoor een VOG-beleid"
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "message-circle",
+          "title": "Ergens mee zitten?",
+          "text": "Je kunt terecht bij de vertrouwenscontactpersonen van de KNAS via [integriteit@knas.nl](mailto:integriteit@knas.nl), of bij het onafhankelijke Centrum Veilige Sport Nederland.",
+          "items": [],
+          "items_icon": "",
+          "buttons": [
+            {
+              "label": "Meldpunt Veilige Sport",
+              "href": "/meldpunt",
+              "style": "secondary",
+              "icon": ""
+            },
+            {
+              "label": "Centrum Veilige Sport",
+              "href": "https://centrumveiligesport.nl/contact",
+              "style": "text",
+              "icon": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "veilig-docs-title",
+      "menu": "Beleid",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Beleid",
+      "intro": "De KNAS voert beleid voor een veilige, toegankelijke en inclusieve schermsport, met aandacht voor het tegengaan van grensoverschrijdend gedrag, matchfixing en doping.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "documents",
+          "items": [
+            {
+              "label": "VOG-beleid KNAS (juli 2024)",
+              "href": "docs/policy/vog-beleid-2024.pdf",
+              "type": ""
+            },
+            {
+              "label": "Vrijwilligersbeleid 2025",
+              "href": "docs/source/vrijwilligersbeleid-2025.pdf",
+              "type": ""
+            },
+            {
+              "label": "Beleid diversiteit en inclusie 2025",
+              "href": "docs/source/beleid-diversiteit-inclusie-2025.pdf",
+              "type": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

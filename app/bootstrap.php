@@ -36,7 +36,7 @@ function url(string $path): string
 /** Verwijzing naar een bestand in public/. Externe adressen blijven ongewijzigd. */
 function asset(string $path): string
 {
-    if (preg_match('~^(https?:|mailto:|/)~', $path)) {
+    if (preg_match('~^(https?:|mailto:|tel:|#|/)~', $path)) {
         return e($path);
     }
     $version = '';

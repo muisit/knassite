@@ -1,0 +1,20 @@
+{
+  "title": "Nieuws",
+  "description": "Het laatste nieuws uit de Nederlandse schermsport: uitslagen, kampioenschappen, jeugd en de bond.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "style": "media",
+      "crumb": "Nieuws",
+      "title": "Nieuws",
+      "intro": "Uitslagen, kampioenschappen, jeugd en nieuws van de bond en de verenigingen.",
+      "image": "images/fencing/fencing-09.jpg"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Privacy op deze website",
+  "description": "Wat de website van de KNAS wel en niet met je gegevens doet: geen cookies, geen tracking.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Privacy op deze website",
+      "eyebrow": "",
+      "title": "Privacy op deze website",
+      "intro": "Wat deze website wel en niet met je gegevens doet.",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "privacy-site-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "reading",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Geen cookies en geen tracking",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "text",
+          "style": "plain",
+          "text": "Deze website plaatst geen cookies en gebruikt geen analyse- of advertentiediensten. Lettertypen, foto's, documenten, nieuws en de wedstrijdkalender worden vanaf deze website zelf geladen.\n\n## Diensten van derden\n\n- **Kaart bij Vind een club.** De kaart gebruikt kaarttegels van OpenStreetMap. Als je die pagina opent, vraagt je browser de kaarttegels op bij OpenStreetMap; daarbij ziet OpenStreetMap je IP-adres.\n- **Zoeken op plaats of postcode.** Als je bij Vind een club op Zoeken klikt met een plaats of postcode, gaat die zoekterm naar de Locatieserver van PDOK (Kadaster) om de locatie te bepalen. Zoeken op een clubnaam gebeurt alleen in je eigen browser.\n- **Links naar andere websites.** Links naar onder meer Nahouw, OnzeRelaties, onzeranglijsten.net, knas.nl, de FIE en sociale media openen een andere website. Daar geldt het privacybeleid van die website.\n- **E-mailadressen.** Een e-maillink opent je eigen e-mailprogramma. Deze website slaat zelf geen berichten of formuliergegevens op.\n\n## Privacyverklaring van de KNAS\n\nHoe de KNAS als bond persoonsgegevens verwerkt, bijvoorbeeld voor de ledenadministratie, staat in de privacyverklaring.\n\n[:file-text: Privacyverklaring KNAS (pdf)](docs/policy/privacyverklaring.pdf)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

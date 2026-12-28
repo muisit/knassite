@@ -1,0 +1,589 @@
+{
+  "title": "Wedstrijdreglement",
+  "description": "De regels op de loper samengevat: partijduur, treffers per wapen, kaarten, passiviteit, leeftijdscategorieën en materiaaleisen.",
+  "class": "k-reglement-page",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Wedstrijden",
+      "href": "/wedstrijden"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Wedstrijdreglement",
+      "eyebrow": "",
+      "title": "Wedstrijdreglement",
+      "intro": "De regels op de loper. Van de eerste groet tot de beslissende treffer.",
+      "actions": [],
+      "image": "images/fencing/fencing-07.jpg",
+      "image_alt": "Degenschermers in een partij",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "partij",
+      "menu": "Wedstrijdverloop",
+      "layout": "rules",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "01 / Op de loper",
+      "title": "De partij in het kort",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "subheading",
+          "title": "Partijduur",
+          "spaced": false
+        },
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "term": "Poule",
+              "value": "5",
+              "unit": "treffers",
+              "note": "Max. 3 minuten"
+            },
+            {
+              "term": "Directe eliminatie",
+              "value": "15",
+              "unit": "treffers",
+              "note": "3 × 3 minuten, 1 minuut pauze"
+            },
+            {
+              "term": "Veteranen (eliminatie)",
+              "value": "10",
+              "unit": "treffers",
+              "note": "2 × 3 minuten, 1 minuut pauze"
+            },
+            {
+              "term": "Gelijke eindstand",
+              "value": "+1",
+              "unit": "minuut",
+              "note": "Met vooraf gelote voorrang"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "**Sabel:** in de eliminatie stopt de eerste periode ook bij 8 treffers (veteranen: 5). Jeugdwedstrijden kunnen afwijken; kijk in de uitnodiging."
+        },
+        {
+          "type": "steps",
+          "style": "sequence",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Groet",
+              "text": "Materiaalcontrole en groet aan tegenstander, scheidsrechter en publiek."
+            },
+            {
+              "eyebrow": "",
+              "title": "Scherm",
+              "text": "Start bij “Allez”. Stop meteen bij “Halte”."
+            },
+            {
+              "eyebrow": "",
+              "title": "Sluit af",
+              "text": "Wacht op de beslissing en eindig met de schermgroet."
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Hoe werken poule en eliminatie?",
+              "answer": "**Poule.** Je schermt tegen iedereen in je groep. Daarna volgt een tussenstand: eerst telt het percentage gewonnen partijen, dan het treffersverschil (gegeven min ontvangen treffers) en dan het aantal gegeven treffers. Die stand bepaalt je plaats in het afvalschema. Bij sommige wedstrijden valt na de poules al een deel van de schermers af.\n\n**Directe eliminatie.** De hoogst geplaatste schermer treft de laagst geplaatste. Wie wint, gaat door naar de volgende ronde; wie verliest, ligt eruit.\n\n**Tijd op?** Dan wint wie de meeste treffers heeft. Staat het gelijk, dan wordt eerst geloot wie voorrang krijgt en volgt een extra minuut. De eerste treffer beslist; valt er geen treffer, dan wint de schermer met voorrang. Dit geldt in de poule en in de eliminatie.",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "text": "Bron:[FIE Technical Rules t.38–t.42](https://static.fie.org/uploads/40/204126-Technical%20rules%20August%202026%20ang.pdf#page=14)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "wapens",
+      "menu": "Treffers",
+      "layout": "rules",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "02 / Wat telt?",
+      "title": "Treffers per wapen",
+      "intro": "Het apparaat registreert. De scheidsrechter beslist.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "weapon_facts",
+          "items": [
+            {
+              "name": "Floret",
+              "facts": [
+                {
+                  "term": "Trefvlak",
+                  "value": "De romp, inclusief het geleidende deel van de maskerbaard"
+                },
+                {
+                  "term": "Hoe raak je?",
+                  "value": "Met de punt"
+                },
+                {
+                  "term": "Twee lampen",
+                  "value": "De scheidsrechter bepaalt wie voorrang had. Een correct uitgevoerde aanval gaat voor een tegenaanval; na een geslaagde parade heeft de riposte voorrang. Vallen twee aanvallen echt tegelijk, dan telt geen van beide."
+                },
+                {
+                  "term": "Buiten het trefvlak",
+                  "value": "Het witte lampje gaat aan. De actie stopt en er valt geen punt. Raakt de schermer met voorrang buiten het trefvlak, dan telt ook de geldige treffer van de tegenstander niet."
+                }
+              ]
+            },
+            {
+              "name": "Degen",
+              "facts": [
+                {
+                  "term": "Trefvlak",
+                  "value": "Het hele lichaam, van masker tot voet"
+                },
+                {
+                  "term": "Hoe raak je?",
+                  "value": "Met de punt"
+                },
+                {
+                  "term": "Twee lampen",
+                  "value": "Er is geen voorrang: alleen de tijd telt. Raken beide schermers binnen 40 tot 50 milliseconden, dan krijgen ze allebei een punt. Is het verschil groter, dan gaat alleen de lamp van de eerste treffer aan."
+                },
+                {
+                  "term": "Buiten het trefvlak",
+                  "value": "Bestaat bij degen niet, want het hele lichaam telt. Een treffer op de geaarde loper of op de kom van het wapen registreert het apparaat niet."
+                }
+              ]
+            },
+            {
+              "name": "Sabel",
+              "facts": [
+                {
+                  "term": "Trefvlak",
+                  "value": "Boven de heuplijn, inclusief hoofd en armen, maar niet de handen"
+                },
+                {
+                  "term": "Hoe raak je?",
+                  "value": "Met de punt en de snijkanten"
+                },
+                {
+                  "term": "Twee lampen",
+                  "value": "Net als bij floret bepaalt de scheidsrechter wie voorrang had: een aanval gaat voor een tegenaanval, na een parade heeft de riposte voorrang. Vallen twee aanvallen echt tegelijk, dan telt geen van beide."
+                },
+                {
+                  "term": "Buiten het trefvlak",
+                  "value": "Er is geen wit lampje: het apparaat registreert alleen geldige treffers. Een treffer buiten het trefvlak telt niet en de partij gaat gewoon door."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "text": "Bron:[FIE Technical Rules t.76–t.106 (conventies per wapen)](https://static.fie.org/uploads/40/204126-Technical%20rules%20August%202026%20ang.pdf)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "kaarten",
+      "menu": "Kaarten",
+      "layout": "rules",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "03 / Overtredingen",
+      "title": "Drie kleuren, | drie gevolgen",
+      "intro": "Niet elke overtreding begint met geel.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "penalties",
+          "items": [
+            {
+              "color": "yellow",
+              "title": "Waarschuwing",
+              "text": "Bij bepaalde overtredingen krijg je eerst geel. Herhaling kan rood opleveren."
+            },
+            {
+              "color": "red",
+              "title": "Straftreffer",
+              "text": "Je tegenstander krijgt een punt. Soms volgt direct rood, zonder waarschuwing."
+            },
+            {
+              "color": "black",
+              "title": "Uitsluiting",
+              "text": "Bij ernstige overtredingen: uitsluiting van de competitie en mogelijk verdere sancties."
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Gedrag, masker en grenzen van de loper",
+              "answer": "- Houd je masker op tot “Halte” en vraag daarna om uitleg.\n- Gevaarlijk schermen, opzettelijke botsingen en onsportief gedrag kunnen worden bestraft.\n- Met beide voeten over de achterlijn? Je tegenstander krijgt een treffer. Voor de zijlijn gelden andere regels.",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "text": "Bron:[FIE Technical Rules t.158–t.170 (sanctietabel)](https://static.fie.org/uploads/40/204126-Technical%20rules%20August%202026%20ang.pdf#page=49)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "passiviteit",
+      "menu": "Passiviteit",
+      "layout": "rules",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "04 / Actief blijven",
+      "title": "Passiviteit",
+      "intro": "Individuele directe eliminatie en equipewedstrijden. Niet in de poule.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "clock",
+          "value": "60",
+          "unit": "seconden",
+          "text": "Schermtijd zonder treffer of treffer buiten het trefvlak?",
+          "bold": "De scheidsrechter roept “Halte”."
+        },
+        {
+          "type": "passivity",
+          "items": [
+            {
+              "color": "red",
+              "moment": "Eerste keer",
+              "title": "P-rood voor beide schermers",
+              "text": "Beide tegenstanders krijgen een straftreffer. De partij gaat verder."
+            },
+            {
+              "color": "black",
+              "moment": "Tweede keer in dezelfde partij",
+              "title": "P-zwart voor één schermer",
+              "text": "Wie achterstaat, verliest de partij. Bij gelijke stand beslist de oorspronkelijke startplaatsing, niet de plaatsing na de poules. Volgens de FIE volgt die uit de FIE-ranglijst; niet-gerangschikte schermers worden onderling ingeloot."
+            }
+          ]
+        },
+        {
+          "type": "score",
+          "label": "Voorbeeld · eerste P-rood",
+          "before": "6–4",
+          "after": "7–5",
+          "note": "Beiden krijgen een straftreffer."
+        },
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Wanneer begint de minuut opnieuw?",
+              "answer": "- Na elke treffer, ook een treffer buiten het trefvlak.\n- Na elke geannuleerde treffer en elke straftreffer, dus ook na P-rood.\n- Aan het begin van elke periode, en bij equipes aan het begin van elke estafettebeurt.\n- Het gaat om schermtijd: de klok loopt alleen tussen “Allez” en “Halte”. Alleen bewegen, aanvallen of een gewone onderbreking zonder zo’n gebeurtenis zet de minuut niet opnieuw op nul.",
+              "source": "Bron:[FIE t.124.3.d: herstart van de minuut](https://static.fie.org/uploads/40/204126-Technical%20rules%20August%202026%20ang.pdf#page=41)"
+            },
+            {
+              "question": "Uitzonderingen en equipewedstrijden",
+              "answer": "- Bij 14–14 (individueel) en 44–44 (equipe) worden geen P-kaarten gegeven.\n- In de extra minuut na een gelijke eindstand geldt de regel niet.\n- P-kaarten staan los van gewone kaarten. P-zwart betekent verlies van de partij, niet de disciplinaire uitsluiting van een gewone zwarte kaart.\n- Equipes: eerst P-rood voor beide teams, bij herhaling P-zwart voor het team dat achterstaat. Bij gelijke stand verliest het team met de lagere startplaatsing op de ranglijst.\n- Nationale en jeugdwedstrijden kunnen een eerdere FIE-versie of eigen afwijkingen hanteren. Kijk in de uitnodiging.",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "source",
+          "text": "Bron:[FIE Technical Rules t.124 (augustus 2026)](https://static.fie.org/uploads/40/204126-Technical%20rules%20August%202026%20ang.pdf#page=39)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "categorieen",
+      "menu": "Categorieën",
+      "layout": "rules",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "05 / Inschrijven",
+      "title": "Leeftijds­categorieën",
+      "intro": "U staat voor “under”: jonger dan.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "ages",
+          "items": [
+            {
+              "code": "U10",
+              "title": "Kuikens",
+              "text": "7–9 jaar"
+            },
+            {
+              "code": "U12",
+              "title": "Benjamins",
+              "text": "10–11 jaar"
+            },
+            {
+              "code": "U14",
+              "title": "Pupillen",
+              "text": "12–13 jaar"
+            },
+            {
+              "code": "U17",
+              "title": "Cadetten",
+              "text": "Jonger dan 17 op de peildatum"
+            },
+            {
+              "code": "U20",
+              "title": "Junioren",
+              "text": "Jonger dan 20 op de peildatum"
+            },
+            {
+              "code": "U23",
+              "title": "Onder 23",
+              "text": "Apart circuit, bijvoorbeeld FFE: maximaal 22 jaar"
+            },
+            {
+              "code": "Open",
+              "title": "Senioren",
+              "text": "Geen maximumleeftijd"
+            },
+            {
+              "code": "40+",
+              "title": "Veteranen",
+              "text": "Groepen 40–49 · 50–59 · 60–69 · 70+"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Bij het JPT blijf je in principe het hele seizoen in dezelfde categorie. Voor FIE-cadetten en -junioren geldt 31 december van het seizoen als peildatum; veteranen worden ingedeeld naar hun leeftijd in het wedstrijdjaar. U23-circuits kunnen eigen toelatingsregels hanteren. Controleer de geboortejaren en deelname aan oudere categorieën in de uitnodiging."
+        },
+        {
+          "type": "source",
+          "text": "Bron:[Handleiding JPT (leeftijdscategorieën)](docs/source/handleiding-jeugdpuntentoernooi-2025-2026.pdf#page=7)[FIE Organisation Rules o.29 / o.114](https://static.fie.org/uploads/40/204282-Organisation%20rules%20August%202026%20ang.pdf)[Handboek Schermer 2025](docs/source/handboek-schermer-2025.pdf)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "materiaal",
+      "menu": "Materiaal",
+      "layout": "rules",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "06 / Veiligheid",
+      "title": "Materiaaleisen",
+      "intro": "KNAS-basistabel uit 2010 voor wedstrijdsport. Controleer ook de actuele wedstrijdvoorwaarden.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "table",
+          "caption": "Minimale beschermingswaarden per categorie (in newton)",
+          "head": "Categorie | Vest en broek | Ondervest | Masker | Kling",
+          "rows": [
+            "Kuikens en benjamins | 350 N | 800 N | 350 N | Normaal (maat 0)",
+            "Pupillen | 800 N | 800 N | 1600 N | Normaal (maat 5) · sabel S2000+",
+            "Cadetten, junioren en senioren | 800 N | 800 N | 1600 N | FIE-keurmerk (floret/degen) · sabel S2000+"
+          ]
+        },
+        {
+          "type": "facts",
+          "stacked": false,
+          "items": [
+            {
+              "title": "Floret",
+              "text": "Lamé (elektrisch vest), masker met geleidende keellap en fil de masque (maskerkabel)."
+            },
+            {
+              "title": "Degen",
+              "text": "Geen geleidende kleding nodig. Wel een elektrische degen en fil de corps (lichaamskabel)."
+            },
+            {
+              "title": "Sabel",
+              "text": "Lamé, elektrisch masker met fil de masque en een geleidende manchet of sabelhandschoen."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Bij alle wapens heb je een elektrisch wapen en een fil de corps nodig; neem van beide een reserve mee. **Jeugdpuntentoernooi:** voor alle leeftijden een ondervest van 800 N. Andere recreatieve wedstrijden kunnen afwijken."
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "De scheidsrechter kan materiaal afkeuren. Bij internationale wedstrijden gelden de FIE-eisen."
+        },
+        {
+          "type": "source",
+          "text": "Bron:[Veiligheids- en materiaaleisen KNAS 2010 (pdf)](https://www.knas.nl/sites/www.knas.nl/files/file/487/Veiligheids-%20en%20Materiaaleisen%202010.pdf)[FIE Material Rules augustus 2026 (pdf)](https://static.fie.org/uploads/40/204156-book%20material%20August%202026%20ang.pdf)[Handleiding JPT (materiaal)](docs/source/handleiding-jeugdpuntentoernooi-2025-2026.pdf#page=6)"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "documenten",
+      "menu": "Documenten",
+      "layout": "rules",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "De officiële basis",
+      "title": "Documenten",
+      "intro": "Deze pagina vat de regels samen. Bij twijfel gelden de officiële documenten.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "columns",
+          "style": "grid",
+          "items": [
+            {
+              "title": "KNAS",
+              "subtitle": true,
+              "parts": [
+                {
+                  "type": "documents",
+                  "items": [
+                    {
+                      "label": "Algemeen Reglement",
+                      "href": "docs/policy/algemeen-reglement-2025.pdf",
+                      "type": "2025 · PDF"
+                    },
+                    {
+                      "label": "Veiligheids- en materiaaleisen",
+                      "href": "https://www.knas.nl/sites/www.knas.nl/files/file/487/Veiligheids-%20en%20Materiaaleisen%202010.pdf",
+                      "type": "2010 · PDF"
+                    },
+                    {
+                      "label": "Handleiding jeugdpuntentoernooi",
+                      "href": "docs/source/handleiding-jeugdpuntentoernooi-2025-2026.pdf",
+                      "type": "2025–2026 · PDF"
+                    },
+                    {
+                      "label": "Handboek voor de scheidsrechter",
+                      "href": "https://www.knas.nl/sites/www.knas.nl/files/file/207/Handboek%20voor%20de%20Scheidsrechter.pdf",
+                      "type": ""
+                    },
+                    {
+                      "label": "Wedstrijdreglement reclame",
+                      "href": "https://www.knas.nl/sites/www.knas.nl/files/file/213/Wedstrijd%20Reglement%20-%20Reclame.pdf",
+                      "type": ""
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "FIE (Engelstalig)",
+              "subtitle": true,
+              "parts": [
+                {
+                  "type": "documents",
+                  "items": [
+                    {
+                      "label": "Technical Rules",
+                      "href": "https://static.fie.org/uploads/40/204126-Technical%20rules%20August%202026%20ang.pdf",
+                      "type": "aug. 2026 · PDF"
+                    },
+                    {
+                      "label": "Material Rules",
+                      "href": "https://static.fie.org/uploads/40/204156-book%20material%20August%202026%20ang.pdf",
+                      "type": "aug. 2026 · PDF"
+                    },
+                    {
+                      "label": "Organisation Rules",
+                      "href": "https://static.fie.org/uploads/40/204282-Organisation%20rules%20August%202026%20ang.pdf",
+                      "type": "aug. 2026 · PDF"
+                    },
+                    {
+                      "label": "Alle actuele FIE-regels",
+                      "href": "https://fie.org/fie/documents/rules",
+                      "type": "fie.org"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Scheidsrechters",
+              "href": "/wedstrijden/scheidsrechters",
+              "style": "secondary",
+              "icon": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

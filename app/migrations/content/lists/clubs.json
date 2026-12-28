@@ -1,0 +1,852 @@
+[
+    {
+        "name": "Schermcentrum Amsterdam",
+        "address": "Frans Otten Stadion Ijsbaanpad 43 1076 CV  Amsterdam",
+        "phone": "",
+        "email": "secretaris@schermcentrumamsterdam.nl",
+        "website": "http://www.schermcentrumamsterdam.nl/",
+        "wheelchair": true,
+        "lat": "52.33918",
+        "lng": "4.8513057"
+    },
+    {
+        "name": "s.v. Hoorn",
+        "address": "Wilhelminalaan 1 1623 MA  Hoorn",
+        "phone": "+31229756996",
+        "email": "secretariaat@svhoorn.nl",
+        "website": "http://www.svhoorn.nl/",
+        "wheelchair": false,
+        "lat": "52.6456304",
+        "lng": "5.0672912"
+    },
+    {
+        "name": "HollandSchermen",
+        "address": "Hoofdlocatie: Sportcomplex De meent Terborchlaan 301 1816 MH  Alkmaar",
+        "phone": "+31725897443",
+        "email": "secretaris@hollandschermen.nl",
+        "website": "http://www.hollandschermen.nl/",
+        "wheelchair": true,
+        "lat": "52.6334971",
+        "lng": "4.712555"
+    },
+    {
+        "name": "Fencing Club Almere",
+        "address": "Gerrit Th. Rotmanlaan 28 1336 BA  Almere-Buiten",
+        "phone": "+31629460409",
+        "email": "advdweg@xs4all.nl",
+        "website": "http://www.fencingclubalmere.nl/",
+        "wheelchair": false,
+        "lat": "52.4042268",
+        "lng": "5.3145541"
+    },
+    {
+        "name": "Zaal Amsterdam Zuid",
+        "address": "Burgerweeshuispad 54 1076 EP  Amsterdam",
+        "phone": "+31683179795",
+        "email": "maitre@zaalamsterdamzuid.com",
+        "website": "http://www.zaalamsterdamzuid.com/",
+        "wheelchair": false,
+        "lat": "52.3401044",
+        "lng": "4.8547974"
+    },
+    {
+        "name": "ASSV Esprit",
+        "address": "Science Park 306 1098 XH  Amsterdam",
+        "phone": "",
+        "email": "info@assvesprit.nl",
+        "website": "http://www.assvesprit.nl/",
+        "wheelchair": false,
+        "lat": "52.3567168",
+        "lng": "4.9552716"
+    },
+    {
+        "name": "Deventer Schermvereniging",
+        "address": "Ganzeboomsweg 5 7433 ES  Schalkhaar",
+        "phone": "+31570677793",
+        "email": "secretaris@deventerschermvereniging.nl",
+        "website": "http://www.deventerschermvereniging.nl/",
+        "wheelchair": false,
+        "lat": "52.2685806",
+        "lng": "6.1959785"
+    },
+    {
+        "name": "s.v. La Prime",
+        "address": "Hollandseweg 7 6706 KN  Wageningen",
+        "phone": "+31612910680",
+        "email": "info@laprime.nl",
+        "website": "http://www.laprime.nl/",
+        "wheelchair": false,
+        "lat": "51.98086",
+        "lng": "5.67609"
+    },
+    {
+        "name": "s.v. de Drie Musketiers",
+        "address": "Zwaluwstraat 200 6541 NP  Nijmegen",
+        "phone": "+31621162966",
+        "email": "secretaris@de-3-musketiers.nl",
+        "website": "http://www.de-3-musketiers.nl/",
+        "wheelchair": false,
+        "lat": "51.8455191",
+        "lng": "5.8470897"
+    },
+    {
+        "name": "s.v. Pallós",
+        "address": "Herculesplein 341 3584 AA  Utrecht",
+        "phone": "",
+        "email": "info@pallos.nl",
+        "website": "http://www.pallos.nl/",
+        "wheelchair": false,
+        "lat": "52.0775621",
+        "lng": "5.1469095"
+    },
+    {
+        "name": "s.v. Scaramouche",
+        "address": "Sportpark de Bakenhof Huissensestraat 287 6833 JK  Arnhem",
+        "phone": "+31653144953",
+        "email": "info@scaramouche.nl",
+        "website": "http://www.scaramouche.nl/",
+        "wheelchair": true,
+        "lat": "51.96273",
+        "lng": "5.92578"
+    },
+    {
+        "name": "Fencing Ermelo",
+        "address": "BouwSports Kerkdennen 40 a 3851 BB  Ermelo",
+        "phone": "",
+        "email": "leden@fencingermelo.nl",
+        "website": "http://www.fencingermelo.nl/",
+        "wheelchair": false,
+        "lat": "52.290242",
+        "lng": "5.6076743"
+    },
+    {
+        "name": "s.v. Valiant",
+        "address": "Victorium Sports & Health Boerendanserdijk 47 8024 AE  Zwolle",
+        "phone": "+31611940750",
+        "email": "secretaris@sv-valiant.nl",
+        "website": "http://www.sv-valiant.nl/",
+        "wheelchair": false,
+        "lat": "52.51977",
+        "lng": "6.12355"
+    },
+    {
+        "name": "W.S.S.V. de Schermutselaers",
+        "address": "Sportcentrum de Bongerd Bornsesteeg 2 6708 PE  Wageningen",
+        "phone": "+31317410094",
+        "email": "schermutselaers@wur.nl",
+        "website": "https://www.knas.nl/verenigingenlijst",
+        "wheelchair": false,
+        "lat": "51.9818821",
+        "lng": "5.6645157"
+    },
+    {
+        "name": "s.v. Surtout",
+        "address": "Gentiaanstraat 804 7322 CZ  Apeldoorn",
+        "phone": "",
+        "email": "secretaris@surtout.nl",
+        "website": "https://www.surtout.nl/",
+        "wheelchair": false,
+        "lat": "52.2295783",
+        "lng": "5.979787"
+    },
+    {
+        "name": "Maestro's KLUP-Team",
+        "address": "Hoofdvestiging Wilhelminaweg 5 6703 CC  Wageningen",
+        "phone": "+492871235836",
+        "email": "ifcb.klup79@gmail.com",
+        "website": "http://www.maestros-klup.org/",
+        "wheelchair": false,
+        "lat": "51.9662387",
+        "lng": "5.6723305"
+    },
+    {
+        "name": "NSSV Don Quichote",
+        "address": "Sportcentrum Gymnasion Heyendaalseweg 141 6525 AJ  Nijmegen",
+        "phone": "",
+        "email": "nssv.don.quichote@gmail.com",
+        "website": "https://nssv-donquichote.nl/",
+        "wheelchair": false,
+        "lat": "51.8277489",
+        "lng": "5.8699801"
+    },
+    {
+        "name": "s.v. Vívás",
+        "address": "Sportcentrum de Trits Goeman Borgesiuslaan 2 3741 CR  Baarn",
+        "phone": "",
+        "email": "sv.vivas@gmail.com",
+        "website": "https://www.vivas.nl/",
+        "wheelchair": true,
+        "lat": "52.219784",
+        "lng": "5.2860774"
+    },
+    {
+        "name": "Schermzaal Tóth",
+        "address": "Van Sminiaweg 70 9064 KE  Aldtsjerk",
+        "phone": "+31582561176",
+        "email": "andriestoth@cs.com",
+        "website": "http://www.schermzaaltoth.beweegt.nl/",
+        "wheelchair": false,
+        "lat": "53.2649674",
+        "lng": "5.8886225"
+    },
+    {
+        "name": "s.v. Desperado",
+        "address": "Hildegard van Bingenweg 8 9408 BT  Assen",
+        "phone": "+31610162280",
+        "email": "info@schermenassen.nl",
+        "website": "http://www.schermenassen.nl/",
+        "wheelchair": false,
+        "lat": "53.0049567",
+        "lng": "6.5075295"
+    },
+    {
+        "name": "GSSV Donar 1881",
+        "address": "Sportcentrum RUG en HG Blauwborgje 16 9747 AC  Groningen",
+        "phone": "",
+        "email": "secretary.gssvdonar1881@gmail.com",
+        "website": "http://www.gssvdonar1881.nl/",
+        "wheelchair": false,
+        "lat": "53.2373559",
+        "lng": "6.5318357"
+    },
+    {
+        "name": "Gascogne",
+        "address": "Performance Factory Hoge Bothofstraat 45 7511 ZA  Enschede",
+        "phone": "+31615297413",
+        "email": "bestuur@tsvgascogne.nl",
+        "website": "https://dsvgascogne.wordpress.com/",
+        "wheelchair": false,
+        "lat": "52.2232343",
+        "lng": "6.9039417"
+    },
+    {
+        "name": "Fed. s.v. Schermkring Friesland",
+        "address": "De Caleidoscoop Wilaarderburen 2 8924 JK  Leeuwarden",
+        "phone": "+31582160983",
+        "email": "secretariaat@schermkringfriesland.nl",
+        "website": "http://www.schermkringfriesland.nl/",
+        "wheelchair": false,
+        "lat": "53.20352",
+        "lng": "5.83015"
+    },
+    {
+        "name": "s.v. Ter Apel",
+        "address": "gymzaal de Vlinder Jan Westerlaan 3 9561 GN  Ter Apel",
+        "phone": "+31599582544",
+        "email": "svterapel@outlook.com",
+        "website": "http://www.schermverenigingterapel.nl/",
+        "wheelchair": false,
+        "lat": "52.877589",
+        "lng": "7.0598587"
+    },
+    {
+        "name": "s.v. d' Artagnan",
+        "address": "Gemeenschapscentrum de Witte Kerk Agnes Huijnstraat 3 5913 AA  Venlo",
+        "phone": "+31478502008",
+        "email": "info@schermenvenlo.nl",
+        "website": "http://www.schermenvenlo.nl/",
+        "wheelchair": false,
+        "lat": "51.3836346",
+        "lng": "6.1728892"
+    },
+    {
+        "name": "s.v. Axionikos",
+        "address": "Gymzaal basisschool St. Martinus De Doom 11 6419 CW  Heerlen",
+        "phone": "+31455423240",
+        "email": "info@axionikos.nl",
+        "website": "http://www.axionikos.nl/",
+        "wheelchair": false,
+        "lat": "50.8738175",
+        "lng": "5.969062"
+    },
+    {
+        "name": "s.v. Beau Geste",
+        "address": "(Hoofdlocatie) Sporthal In De Roos Commandobaan 6 4706 CL  Roosendaal",
+        "phone": "+31683913405",
+        "email": "info@svbeaugeste.nl",
+        "website": "https://www.svbeaugeste.nl/",
+        "wheelchair": false,
+        "lat": "51.53184",
+        "lng": "4.48021"
+    },
+    {
+        "name": "s.v. En Garde",
+        "address": "Norenberg 21 5508 DJ  Veldhoven",
+        "phone": "+31683552758",
+        "email": "secretaris@engardeschermen.nl",
+        "website": "https://engardeschermen.nl/",
+        "wheelchair": false,
+        "lat": "51.4254466",
+        "lng": "5.3870256"
+    },
+    {
+        "name": "s.v. Elan",
+        "address": "Putkamp 6 6049 AK  Herten",
+        "phone": "+31654303844",
+        "email": "svelan@svelan.nl",
+        "website": "http://www.svelan.nl/",
+        "wheelchair": false,
+        "lat": "51.1790592",
+        "lng": "5.9656445"
+    },
+    {
+        "name": "s.v. Pallas",
+        "address": "Gemeentelijk Sportcentrum Breda Bijster 1 4817 HX  Breda",
+        "phone": "",
+        "email": "secretariaat@svpallas.nl",
+        "website": "http://www.svpallas.nl/",
+        "wheelchair": true,
+        "lat": "51.58427",
+        "lng": "4.80409"
+    },
+    {
+        "name": "TSV Rapier",
+        "address": "Sportzaal TSV Rapier/ di 19.00 22.00 uur Dongewijkdreef 40 5045 NH  Tilburg",
+        "phone": "",
+        "email": "info@rapier.nl",
+        "website": "http://www.rapier.nl/",
+        "wheelchair": false,
+        "lat": "51.57766",
+        "lng": "4.993767"
+    },
+    {
+        "name": "schermgroep La Rapière",
+        "address": "Sportzaal de Heeg Roserije 500 6228 DN  Maastricht",
+        "phone": "+31624716890",
+        "email": "secretaris@larapiere.nl",
+        "website": "http://www.larapiere.nl/",
+        "wheelchair": false,
+        "lat": "50.8271308",
+        "lng": "5.7257113"
+    },
+    {
+        "name": "Schermclub Den Bosch",
+        "address": "FlikFlak Marathonloop 7 5235 AA  's-Hertogenbosch",
+        "phone": "",
+        "email": "secretaris@schermclubdenbosch.nl",
+        "website": "http://www.schermclubdenbosch.nl/",
+        "wheelchair": true,
+        "lat": "51.7225827",
+        "lng": "5.3166123"
+    },
+    {
+        "name": "MAS Incontro",
+        "address": "UM sports P Debyeplein 15 6229 HA  Maastricht",
+        "phone": "+31433466690",
+        "email": "bestuur@masincontro.nl",
+        "website": "http://masincontro.com/",
+        "wheelchair": false,
+        "lat": "50.8351479",
+        "lng": "5.7103643"
+    },
+    {
+        "name": "E.S.S.V. Hoc Habet",
+        "address": "Onze Lieve Vrouwestraat 1 5612 AW  Eindhoven",
+        "phone": "",
+        "email": "board@hochabet.nl",
+        "website": "http://www.hochabet.nl/",
+        "wheelchair": false,
+        "lat": "51.4523626",
+        "lng": "5.4861154"
+    },
+    {
+        "name": "s.v. ESTEC Fencing Club",
+        "address": "ESA-ESTEC, TEC-QMM Keplerlaan 1 2201 AZ  Noordwijk",
+        "phone": "+31648934712",
+        "email": "Jose.Pizarro@esa.int",
+        "website": "http://www.estecfencingclub.eu/",
+        "wheelchair": false,
+        "lat": "52.2157257",
+        "lng": "4.4176382"
+    },
+    {
+        "name": "s.v. A.E.W.",
+        "address": "Hazenboslaan 101 2343 SZ  Oegstgeest",
+        "phone": "+31628150694",
+        "email": "secretaris@aewschermen.nl",
+        "website": "http://www.aewschermen.nl/",
+        "wheelchair": false,
+        "lat": "52.1890623",
+        "lng": "4.4782679"
+    },
+    {
+        "name": "RSV E.M.M.",
+        "address": "Olmendaal 41 3075 KP  Rotterdam",
+        "phone": "+31104325652",
+        "email": "m-kranenburg@planet.nl",
+        "website": "https://www.knas.nl/verenigingenlijst",
+        "wheelchair": false,
+        "lat": "51.8883226",
+        "lng": "4.5152508"
+    },
+    {
+        "name": "Schermvereniging Zaal Kardolus",
+        "address": "Rhoonstraat 42 2729 GS  Zoetermeer",
+        "phone": "+31634595146",
+        "email": "olaffino@gmail.com",
+        "website": "http://www.kardolus-schermen.nl/",
+        "wheelchair": false,
+        "lat": "52.0642927",
+        "lng": "4.5407842"
+    },
+    {
+        "name": "s.v. Masque de Fer",
+        "address": "Onderdijk 90 3341 BM  Hendrik-Ido-Ambacht",
+        "phone": "+31622545942",
+        "email": "armin.vogelaar@gmail.com",
+        "website": "http://www.masque-de-fer.nl/",
+        "wheelchair": false,
+        "lat": "51.8520934",
+        "lng": "4.6473187"
+    },
+    {
+        "name": "s.v. O.K.K.",
+        "address": "Gymzaal Daltonschool De Vijver Kikkerbeetlaan 27 2548 WJ  Den Haag",
+        "phone": "+31703682858",
+        "email": "acaborst@gmail.com",
+        "website": "https://www.knas.nl/verenigingenlijst",
+        "wheelchair": false,
+        "lat": "52.0200962",
+        "lng": "4.3015081"
+    },
+    {
+        "name": "s.v. Prometheus",
+        "address": "Gymzaal aan de J.J. Slauerhofflaan Jan Jacob Slauerhofflaan 279 2624 JZ  Delft",
+        "phone": "",
+        "email": "bestuur@schermenindelft.nl",
+        "website": "http://www.schermenindelft.nl/",
+        "wheelchair": false,
+        "lat": "51.9900109",
+        "lng": "4.3549356"
+    },
+    {
+        "name": "s.v. l' Assaillant",
+        "address": "Sportzaal 4384 PA  Vlissingen",
+        "phone": "+31118629920",
+        "email": "badeend38@gmail.com",
+        "website": "http://www.lassaillant.nl/",
+        "wheelchair": false,
+        "lat": "51.46622",
+        "lng": "3.5540069"
+    },
+    {
+        "name": "s.v. Ter Weer",
+        "address": "Laan van Poot 363 2566 DA  Den Haag",
+        "phone": "+31642077221",
+        "email": "bestuur@terweer.nl",
+        "website": "http://www.terweer.nl/",
+        "wheelchair": true,
+        "lat": "52.0758694",
+        "lng": "4.2423746"
+    },
+    {
+        "name": "s.v. Trefpunt",
+        "address": "van Hogendorplaan 1019 3135 BK  Vlaardingen",
+        "phone": "+31620417149",
+        "email": "info@svtrefpunt.nl",
+        "website": "https://svtrefpunt.nl/",
+        "wheelchair": false,
+        "lat": "51.9156008",
+        "lng": "4.3596662"
+    },
+    {
+        "name": "Schermen Rotterdam Zaïr",
+        "address": "V. Bijnkershoekweg 97 3052 PB  Rotterdam",
+        "phone": "+31628559875",
+        "email": "info@schermenrotterdam.nl",
+        "website": "http://www.schermenrotterdam.nl/",
+        "wheelchair": false,
+        "lat": "51.9508284",
+        "lng": "4.4745177"
+    },
+    {
+        "name": "s.v. de Vrijbuiters",
+        "address": "Sporthal ‘de Zebra’ Goverwellesingel 600 2807 DZ  Gouda",
+        "phone": "+31614338444",
+        "email": "info@svvrijbuiters.nl",
+        "website": "http://www.svvrijbuiters.nl/",
+        "wheelchair": true,
+        "lat": "52.0097912",
+        "lng": "4.7463369"
+    },
+    {
+        "name": "s.v. M.V.O.",
+        "address": "Amalia van Solmsstraat 107 2595 TA  Den Haag",
+        "phone": "+31628888666",
+        "email": "rudolphfrancis@outlook.com",
+        "website": "http://www.sv-mvo.nl/",
+        "wheelchair": false,
+        "lat": "52.0816387",
+        "lng": "4.337437"
+    },
+    {
+        "name": "s.v. Delft Fencing Club",
+        "address": "Mekelweg 8 2628 CD  Delft",
+        "phone": "",
+        "email": "bestuur@delftfencingclub.com",
+        "website": "http://www.delftfencingclub.com/",
+        "wheelchair": false,
+        "lat": "51.9961691",
+        "lng": "4.3765219"
+    },
+    {
+        "name": "EPO Fencing Club Destreza",
+        "address": "Patentlaan 2 2288 EE  Rijswijk",
+        "phone": "+31646348634",
+        "email": "roltragarcia@epo.org",
+        "website": "https://www.knas.nl/verenigingenlijst",
+        "wheelchair": false,
+        "lat": "52.0402977",
+        "lng": "4.3397013"
+    },
+    {
+        "name": "K.M.S.V.",
+        "address": "Lijndonk 60 4907 XE  Oosterhout",
+        "phone": "+31653882820",
+        "email": "secretaris@kmsv.nl",
+        "website": "http://www.kmsv.nl/",
+        "wheelchair": false,
+        "lat": "51.6564826",
+        "lng": "4.8696048"
+    },
+    {
+        "name": "s.v. Tréville",
+        "address": "Gymnastiekzaal Praktijkschool Legmeerplein 55 1422 RG  Uithoorn",
+        "phone": "+31297566865",
+        "email": "info@schermschool-treville.nl",
+        "website": "http://www.schermschool-treville.nl/",
+        "wheelchair": false,
+        "lat": "52.2490208",
+        "lng": "4.8178482"
+    },
+    {
+        "name": "Schermclub Enkhuizen",
+        "address": "De Gouw 11e 1602 DN  Enkhuizen",
+        "phone": "+31622175313",
+        "email": "info@schermclubenkhuizen.nl",
+        "website": "http://www.schermclubenkhuizen.nl/",
+        "wheelchair": false,
+        "lat": "52.7076663",
+        "lng": "5.2650636"
+    },
+    {
+        "name": "s.v. Robbschermen",
+        "address": "Sporthal De Vroonhoevelaan Vroonhoevelaan 2 2408 ST  Alphen aan den Rijn",
+        "phone": "+31625135426",
+        "email": "info@robbschermen.nl",
+        "website": "http://www.robbschermen.nl/",
+        "wheelchair": false,
+        "lat": "52.1185886",
+        "lng": "4.6444569"
+    },
+    {
+        "name": "Schermclub Midden Nederland",
+        "address": "Kolbaanweg 5 3845 LJ  Harderwijk",
+        "phone": "+31620523683",
+        "email": "info@schermclubmiddennederland.nl",
+        "website": "http://Www.schermclubmiddennederland.nl/",
+        "wheelchair": false,
+        "lat": "52.3220905",
+        "lng": "5.6125945"
+    },
+    {
+        "name": "SchermCentrum Noord",
+        "address": "Van der Hoopstraat 6 9716 JM  Groningen",
+        "phone": "+31644389399",
+        "email": "Secretaris@schermcentrumnoord.nl",
+        "website": "http://www.schermcentrumnoord.nl/",
+        "wheelchair": false,
+        "lat": "53.2391867",
+        "lng": "6.5634945"
+    },
+    {
+        "name": "Lancelot Schermclub",
+        "address": "Olympus 25 6832 EL  Arnhem",
+        "phone": "+31615662806",
+        "email": "admin@lancelot-schermclub.nl",
+        "website": "https://lancelot-schermclub.nl/",
+        "wheelchair": false,
+        "lat": "51.9622142",
+        "lng": "5.9036625"
+    },
+    {
+        "name": "s.v. En Cavant",
+        "address": "Jan van Egmondstraat 16 1441 HM  Purmerend",
+        "phone": "+31648690978",
+        "email": "secretariaat@encavant.nl",
+        "website": "http://www.encavant.nl/",
+        "wheelchair": false,
+        "lat": "52.50421",
+        "lng": "4.95059"
+    },
+    {
+        "name": "Schermschool De Jordaan",
+        "address": "Palmstraat 34 1015 HS  Amsterdam",
+        "phone": "",
+        "email": "info@schermschooldejordaan.nl",
+        "website": "http://www.schermschooldejordaan.nl/",
+        "wheelchair": false,
+        "lat": "52.3817476",
+        "lng": "4.8844165"
+    },
+    {
+        "name": "s.v. Vívás",
+        "address": "Openbaar Lyceum De Amersfoortse Berg Hugo de Grootlaan 25 3818 TA  Amersfoort",
+        "phone": "",
+        "email": "sv.vivas@gmail.com",
+        "website": "https://www.vivas.nl/",
+        "wheelchair": true,
+        "lat": "52.1409346",
+        "lng": "5.3737788"
+    },
+    {
+        "name": "s.v. Vívás",
+        "address": "Lucent college Larenseweg 127 1221 CL  Hilversum",
+        "phone": "",
+        "email": "sv.vivas@gmail.com",
+        "website": "https://www.vivas.nl/",
+        "wheelchair": true,
+        "lat": "52.23124",
+        "lng": "5.18701"
+    },
+    {
+        "name": "HollandSchermen",
+        "address": "Locatie Haarlem / Heemstede Offenbachlaan 1 2102 ZL  Heemstede",
+        "phone": "+31725897443",
+        "email": "secretaris@hollandschermen.nl",
+        "website": "http://www.hollandschermen.nl/",
+        "wheelchair": true,
+        "lat": "52.3525173",
+        "lng": "4.6325441"
+    },
+    {
+        "name": "Fencing Club Almere",
+        "address": "Buurthuis Amerika Henry Stanleystraat 1 1363 LB  Almere-Poort",
+        "phone": "+31629460409",
+        "email": "advdweg@xs4all.nl",
+        "website": "http://www.fencingclubalmere.nl/",
+        "wheelchair": false,
+        "lat": "52.3537952",
+        "lng": "5.1443175"
+    },
+    {
+        "name": "s.v. Scaramouche",
+        "address": "Sportzaal Huis van Droo Fuutstraat 42-50 6922 WJ  Duiven",
+        "phone": "+31653144953",
+        "email": "info@scaramouche.nl",
+        "website": "http://www.scaramouche.nl/",
+        "wheelchair": true,
+        "lat": "51.9429678",
+        "lng": "6.0216239"
+    },
+    {
+        "name": "s.v. Tréville",
+        "address": "Gymnastiekzaal J.F. van Hengelstraat 100 1019 DC  Amsterdam",
+        "phone": "+31297566865",
+        "email": "info@schermschool-treville.nl",
+        "website": "http://www.schermschool-treville.nl/",
+        "wheelchair": false,
+        "lat": "52.3744518",
+        "lng": "4.9460567"
+    },
+    {
+        "name": "s.v. Tréville",
+        "address": "Gymnastiekzaal Laan Rozenburg 2 1181 ER  Amstelveen",
+        "phone": "+31297566865",
+        "email": "info@schermschool-treville.nl",
+        "website": "http://www.schermschool-treville.nl/",
+        "wheelchair": false,
+        "lat": "52.3160028",
+        "lng": "4.8679458"
+    },
+    {
+        "name": "s.v. de Vrijbuiters",
+        "address": "Sporthal ID College Essenlaan 3 3442 JE  Woerden",
+        "phone": "+31614338444",
+        "email": "info@svvrijbuiters.nl",
+        "website": "http://www.svvrijbuiters.nl/",
+        "wheelchair": true,
+        "lat": "52.0802901",
+        "lng": "4.8758871"
+    },
+    {
+        "name": "s.v. Surtout",
+        "address": "Gymzaal De Hoop Ottawastraat 25 7007 BC  Doetinchem",
+        "phone": "",
+        "email": "secretaris@surtout.nl",
+        "website": "https://www.surtout.nl/",
+        "wheelchair": false,
+        "lat": "51.95686",
+        "lng": "6.2807"
+    },
+    {
+        "name": "s.v. Surtout",
+        "address": "Gymzaal Jan Lighthart OBS Leeuweriklaan 17 7203 JD  Zutphen",
+        "phone": "",
+        "email": "secretaris@surtout.nl",
+        "website": "https://www.surtout.nl/",
+        "wheelchair": false,
+        "lat": "52.14854",
+        "lng": "6.20727"
+    },
+    {
+        "name": "Maestro's KLUP-Team",
+        "address": "Dependance Aalten Bevrijding 1 7121 WN  Aalten",
+        "phone": "+492871235836",
+        "email": "ifcb.klup79@gmail.com",
+        "website": "http://www.maestros-klup.org/",
+        "wheelchair": false,
+        "lat": "51.9222384",
+        "lng": "6.5916558"
+    },
+    {
+        "name": "Maestro's KLUP-Team",
+        "address": "Dependance Beverwijk Parallelweg 130 1948 NK  Beverwijk",
+        "phone": "+492871235836",
+        "email": "ifcb.klup79@gmail.com",
+        "website": "http://www.maestros-klup.org/",
+        "wheelchair": false,
+        "lat": "52.4822666",
+        "lng": "4.6729385"
+    },
+    {
+        "name": "s.v. En Garde",
+        "address": "Oirschotsedijk 14b 5651 GC  Eindhoven",
+        "phone": "+31683552758",
+        "email": "secretaris@engardeschermen.nl",
+        "website": "https://engardeschermen.nl/",
+        "wheelchair": false,
+        "lat": "51.4592461",
+        "lng": "5.4400221"
+    },
+    {
+        "name": "S.V. Zaal Treffers",
+        "address": "Opaalstraat 300 2332 TH  Leiden",
+        "phone": "+31651538764",
+        "email": "info@zaaltreffers.nl",
+        "website": "http://www.zaaltreffers.nl/",
+        "wheelchair": false,
+        "lat": "52.15869",
+        "lng": "4.46298"
+    },
+    {
+        "name": "S.V. Zaal Treffers",
+        "address": "Jac. P. Thijsselaan 69 2341 PM  Oegstgeest",
+        "phone": "+31651538764",
+        "email": "info@zaaltreffers.nl",
+        "website": "http://www.zaaltreffers.nl/",
+        "wheelchair": false,
+        "lat": "52.17741",
+        "lng": "4.49321"
+    },
+    {
+        "name": "s.v. En Garde",
+        "address": "De Leest 47 5463 JA  Veghel",
+        "phone": "+31683552758",
+        "email": "secretaris@engardeschermen.nl",
+        "website": "https://engardeschermen.nl/",
+        "wheelchair": false,
+        "lat": "51.6093442",
+        "lng": "5.5405651"
+    },
+    {
+        "name": "s.v. La Prime",
+        "address": "Verlengde Parkweg 47a 6717 GL  Ede",
+        "phone": "+31612910680",
+        "email": "info@laprime.nl",
+        "website": "http://www.laprime.nl/",
+        "wheelchair": false,
+        "lat": "52.02636",
+        "lng": "5.65473"
+    },
+    {
+        "name": "s.v. Tréville",
+        "address": "Jan van Egmondstraat 16 1441 HM  Purmerend",
+        "phone": "+31297566865",
+        "email": "info@schermschool-treville.nl",
+        "website": "http://www.schermschool-treville.nl/",
+        "wheelchair": false,
+        "lat": "52.50421",
+        "lng": "4.95059"
+    },
+    {
+        "name": "s.v. Tréville",
+        "address": "Sport en Party Centrum de Kegel Bovenkerkerweg 81 1187 XC  Amstelveen",
+        "phone": "+31297566865",
+        "email": "info@schermschool-treville.nl",
+        "website": "http://www.schermschool-treville.nl/",
+        "wheelchair": false,
+        "lat": "52.27752",
+        "lng": "4.83689"
+    },
+    {
+        "name": "s.v. Beau Geste",
+        "address": "Locatie Sporthal Boulevard De Boulevard Noord 2 4617 HD  Bergen op Zoom",
+        "phone": "+31683913405",
+        "email": "info@svbeaugeste.nl",
+        "website": "https://www.svbeaugeste.nl/",
+        "wheelchair": false,
+        "lat": "51.48613",
+        "lng": "4.27865"
+    },
+    {
+        "name": "s.v. U.S.",
+        "address": "Minister Lelylaan 10 1981 CN  Velsen-Zuid",
+        "phone": "+31619602602",
+        "email": "kees.boon@gmail.com",
+        "website": "https://www.knas.nl/verenigingenlijst",
+        "wheelchair": false,
+        "lat": "52.4590937",
+        "lng": "4.6347341"
+    },
+    {
+        "name": "s.v. Ter Apel",
+        "address": "Liniekampen 8 7873 BT  Odoorn",
+        "phone": "+31599582544",
+        "email": "svterapel@outlook.com",
+        "website": "http://www.schermverenigingterapel.nl/",
+        "wheelchair": false,
+        "lat": "52.855019",
+        "lng": "6.8485158"
+    },
+    {
+        "name": "Schermcentrum Amsterdam",
+        "address": "Apollohal Apollolaan 4 1077 RV  Amsterdam",
+        "phone": "",
+        "email": "secretaris@schermcentrumamsterdam.nl",
+        "website": "http://www.schermcentrumamsterdam.nl/",
+        "wheelchair": true,
+        "lat": "52.3480699",
+        "lng": "4.8844437"
+    },
+    {
+        "name": "Ludosport Nederland",
+        "address": "Loirestraat 7 1448 LA  Purmerend",
+        "phone": "+31653798869",
+        "email": "nederland@ludosport.net",
+        "website": "https://ludosportnederland.nl/",
+        "wheelchair": false,
+        "lat": "52.5050507",
+        "lng": "4.9427674"
+    },
+    {
+        "name": "Ludosport Nederland",
+        "address": "Aalreep 20 3192 SE  Hoogvliet Rotterdam",
+        "phone": "+31653798869",
+        "email": "nederland@ludosport.net",
+        "website": "https://ludosportnederland.nl/",
+        "wheelchair": false,
+        "lat": "51.8536737",
+        "lng": "4.3713344"
+    },
+    {
+        "name": "Ludosport Nederland",
+        "address": "Teun de Jagerdreef 1A 3561 JK  Utrecht",
+        "phone": "+31653798869",
+        "email": "nederland@ludosport.net",
+        "website": "https://ludosportnederland.nl/",
+        "wheelchair": false,
+        "lat": "52.1097219",
+        "lng": "5.1189848"
+    }
+]

@@ -1,0 +1,302 @@
+{
+  "title": "Talentprogramma",
+  "description": "Het talentprogramma van de KNAS: begeleidingsteams per wapen, intake en kosten.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Topsport",
+      "href": "/topsport"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Talentprogramma",
+      "eyebrow": "",
+      "title": "Talentprogramma",
+      "intro": "Voor talentvolle jeugd heeft de KNAS per wapen een begeleidingsteam: schermleraren van verschillende clubs die schermers helpen in hun ontwikkeling naar de senioren. De focus ligt op cadetten en junioren.",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/epee/epee-2.jpg"
+        },
+        {
+          "image": "images/foil/foil-5.jpg"
+        },
+        {
+          "image": "images/sabre/sabre-2.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "talent-teams-title",
+      "menu": "Begeleidingsteams",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Begeleidingsteams per wapen",
+      "intro": "Een begeleidingsteam organiseert trainingen en stages, kiest de kwalificatiewedstrijden, volgt je ontwikkeling en doet voorstellen voor de selectie.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "3",
+          "items": [
+            {
+              "icon": "",
+              "eyebrow": "DBT",
+              "title": "Degen Begeleidingsteam",
+              "figure": "",
+              "text": "",
+              "checks": [],
+              "links": [
+                {
+                  "label": "Kwalificatiekalender 2026-2027",
+                  "href": "docs/topsport/kwalificatiekalender-dbt-26-27.pdf"
+                },
+                {
+                  "label": "Werkwijze wedstrijdbegeleiding",
+                  "href": "docs/topsport/werkwijze-wedstrijdbegeleiding-dbt.pdf"
+                }
+              ]
+            },
+            {
+              "icon": "",
+              "eyebrow": "FBT",
+              "title": "Floret Begeleidingsteam",
+              "figure": "",
+              "text": "",
+              "checks": [],
+              "links": [
+                {
+                  "label": "Kwalificatiekalender 2026-2027",
+                  "href": "docs/topsport/kwalificatiekalender-fbt-26-27.pdf"
+                }
+              ]
+            },
+            {
+              "icon": "",
+              "eyebrow": "SBT",
+              "title": "Sabel Begeleidingsteam",
+              "figure": "",
+              "text": "",
+              "checks": [],
+              "links": [
+                {
+                  "label": "Kwalificatiekalender 2026-2027",
+                  "href": "docs/topsport/kwalificatiekalender-sbt-26-27.pdf"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "talent-join-title",
+      "menu": "Zo doe je mee",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo doe je mee",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "Augustus",
+              "title": "Uitnodiging",
+              "text": "Het begeleidingsteam nodigt schermers uit, op basis van onder meer ranglijsten, resultaten en topsportperspectief, en maakt de kwalificatiewedstrijden bekend."
+            },
+            {
+              "eyebrow": "September",
+              "title": "Intake",
+              "text": "Je vult het intakeformulier in, tekent de sportersovereenkomst en bespreekt beide met je ouders, het team en je clubtrainer. Uiterlijk 30 september."
+            },
+            {
+              "eyebrow": "Najaar",
+              "title": "Wedstrijden en stages",
+              "text": "Je schermt minimaal drie aangewezen kwalificatiewedstrijden en doet mee aan de stages van je wapen."
+            },
+            {
+              "eyebrow": "Januari tot maart",
+              "title": "Selectie",
+              "text": "De selecties voor het EK en WK voor cadetten en junioren en het EK U23 worden bekend."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Meedoen geeft geen automatisch recht op selectie. Lees hoe de [selectie voor titeltoernooien](/topsport/titeltoernooien) werkt."
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "talent-costs-title",
+      "menu": "Kosten en status",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "columns",
+          "style": "grid",
+          "items": [
+            {
+              "title": "Kosten",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "facts",
+                  "stacked": true,
+                  "items": [
+                    {
+                      "title": "Kwalificatiewedstrijden",
+                      "text": "Eigen kosten. De kosten van de trainer worden gedeeld door de deelnemers."
+                    },
+                    {
+                      "title": "EK en WK cadetten en junioren",
+                      "text": "Reis, verblijf en inschrijving zijn voor eigen rekening. De KNAS betaalt de coach."
+                    },
+                    {
+                      "title": "EK U23",
+                      "text": "Alles op eigen kosten, ook een eventuele coach."
+                    },
+                    {
+                      "title": "Help mee",
+                      "text": "Er is weinig budget. Ouders die willen helpen met organisatie of fondsenwerving zijn welkom bij het begeleidingsteam."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "Talentstatus",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "facts",
+                  "stacked": true,
+                  "items": [
+                    {
+                      "title": "Drie statussen",
+                      "text": "NOC*NSF kent de statussen Internationaal Talent, Nationaal Talent en Belofte."
+                    },
+                    {
+                      "title": "Aanvragen",
+                      "text": "Je vraagt een status aan bij de manager topsport."
+                    },
+                    {
+                      "title": "Beoordeling",
+                      "text": "De aanvraag wordt beoordeeld aan de hand van het talentprofiel (zie documenten)."
+                    },
+                    {
+                      "title": "Geldigheid",
+                      "text": "Een status geldt voor één seizoen; daarna volgt een nieuwe beoordeling."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "talent-docs-title",
+      "menu": "Documenten",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Documenten",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "documents",
+          "items": [
+            {
+              "label": "Selectie-eisen (extract Handboek Schermer)",
+              "href": "docs/topsport/extract-handboek-schermer-selectie-eisen.pdf",
+              "type": ""
+            },
+            {
+              "label": "Intakeformulier 2026-2027",
+              "href": "docs/topsport/intakeformulier-2026-2027.pdf",
+              "type": ""
+            },
+            {
+              "label": "Sportersovereenkomst 2026-2027",
+              "href": "docs/topsport/sportersovereenkomst-2026-2027.pdf",
+              "type": ""
+            },
+            {
+              "label": "Sporttakspecifiek talentprofiel 2026",
+              "href": "docs/topsport/sporttakspecifiek-talentprofiel-2026.doc",
+              "type": "Word"
+            },
+            {
+              "label": "Gedragscode voor sporters",
+              "href": "docs/topsport/gedragscode-sporters-2025.docx",
+              "type": "Word"
+            },
+            {
+              "label": "Gedragscode voor trainers, coaches en begeleiders",
+              "href": "docs/topsport/gedragscode-trainers-coaches-begeleiders-2025.docx",
+              "type": "Word"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

@@ -8,9 +8,11 @@ Installeren en beheren staat in de [README](../README.md).
 De site is omgezet van een React-applicatie (`CB-ICT/KNAS-Website`, gepubliceerd via GitHub Pages)
 naar iets dat op gewone hosting draait.
 
-- PHP 8.3 en cron, met MariaDB voor het beheer. Geen Node, Composer, framework of bouwstap.
-- De publieke site heeft geen database nodig; alleen `/admin` gebruikt er een.
-- Wat in de repository staat is wat op de server draait.
+- PHP 8.3 en cron, met MariaDB voor het beheer en de inhoud. Geen Node, Composer, framework of bouwstap.
+- De inhoudspagina's vragen een database; startpagina, nieuws, kalender en clubzoeker blijven ook
+  zonder werken.
+- Code in de repository is wat op de server draait. De inhoud van omgezette pagina's staat alleen in
+  de database.
 - Uiterlijk en inhoud zijn gelijk aan het origineel. De omzetting is geen herontwerp.
 
 ## Overzicht
@@ -45,7 +47,8 @@ naar iets dat op gewone hosting draait.
 1. `.htaccess` stuurt alles wat geen bestaand bestand is naar `public/index.php`.
 2. `dispatch()` in `app/router.php` zoekt het pad op in `app/data/routes.php`: eerst exact, dan op
    voorvoegsel. Niets gevonden betekent de 404-pagina.
-3. Het sjabloon uit `templates/pages/` wordt gebufferd en in `templates/layout.php` gezet.
+3. Het sjabloon uit `templates/pages/` wordt gebufferd en in `templates/layout.php` gezet. Is er geen
+   sjabloon, dan komt de gepubliceerde versie uit de database (503 als dat niet lukt).
 
 Elk verzoek leest de gegevens opnieuw van schijf; er is geen cache. Bij deze omvang (tientallen
 berichten en wedstrijden) is dat eenvoudiger dan cache-ongeldigheid regelen.
@@ -77,18 +80,16 @@ De gecombineerde nieuwsfilters staan in `NEWS_COMBINED_FILTERS` én in `site.js`
 delen, maar vraagt URL-herschrijving in de webserver. Oude `#/`-adressen worden in de browser
 doorgestuurd.
 
-### Statische pagina's als platte HTML
+### Inhoudspagina's als blokken in de database
 
-De meeste sjablonen in `templates/pages/` zijn eenmalig gegenereerd uit de React-componenten en
-daarna leesbaar opgemaakt. Het migratiescript zit niet in de repository: vanaf nu zijn de sjablonen
-de bron en bewerk je ze direct.
-
-**Nadeel:** herhaalde blokken (paginakop, kruimelpad, tabellen) staan per pagina uitgeschreven.
-Een wijziging in zo'n blok moet op meerdere plekken.
+De inhoudspagina's staan als blokken in de database (zie hieronder); zonder database zijn ze niet
+beschikbaar. Startpagina, nieuws, kalender en clubzoeker hebben een sjabloon in `templates/pages/`,
+omdat ze eigen logica hebben. Alleen hun vaste teksten komen uit de database. Lukt dat niet, dan tonen
+ze de automatische inhoud met korte koppen uit `app/page_texts.php`.
 
 ### Vaste inhoud in PHP-bestanden
 
-Menu, routes, clubs, redactioneel nieuws en handmatige wedstrijden staan in `app/data/`. Dat vraagt
+Menu, footer, contactgegevens, iconen en routes staan in `app/data/`. Dat vraagt
 geen database en wijzigingen zijn in git te volgen.
 **Nadeel:** alleen iemand die bestanden kan bewerken, kan de inhoud aanpassen.
 
@@ -102,6 +103,8 @@ Tailwind-hulpklassen die toen gebruikt werden, met onderaan aanvullingen voor de
 
 Lettertypen, iconen en Leaflet worden meegeleverd. Alleen kaarttegels (OpenStreetMap) en het zoeken
 op plaats of postcode (PDOK) gaan vanuit de browser naar buiten. De publieke site zet geen cookies.
+Daarnaast zoekt de server bij PDOK de coördinaten op als in het beheer een club een (nieuw) adres
+krijgt; alleen postcode en huisnummer worden verstuurd.
 
 ## Beheer
 
@@ -122,6 +125,39 @@ Uitgangspunten:
 - **Geen scripts:** de Content-Security-Policy staat geen inline JavaScript of bronnen van derden toe.
 
 De keuzes en het databaseschema staan uitgebreider in [CMS-PLAN.md](CMS-PLAN.md).
+
+## Inhoud uit de database
+
+Een pagina is een lijst blokken. Het gewone blok is een sectie met daarin onderdelen (tekst, kaarten,
+tabel, uitklaplijst enzovoort). `app/blocks.php` beschrijft per blok en onderdeel de velden; daaruit
+volgen de formulieren en controles. De opmaak staat in `templates/blocks/` en `templates/parts/`.
+"Snel naar" volgt uit de blokken. Het anker van een blok is niet te bewerken, omdat adressen in
+`routes.php` ernaar verwijzen.
+
+`pages` bewaart het concept, `page_revisions` elke gepubliceerde versie; de site toont de actuele.
+Een pagina omzetten: inhoud als JSON in `app/migrations/content/`, een PHP-migratie die `import_page()`
+aanroept, en het sjabloon plus de regel onder `meta` in `routes.php` verwijderen.
+Details en volgorde: [CMS-PLAN-PAGINAS.md](CMS-PLAN-PAGINAS.md).
+
+## Lijsten
+
+Clubs, eigen nieuwsberichten en handmatige wedstrijden staan per regel als JSON in `list_items`.
+De velden per lijst staan in `app/lists.php`; de formulieren en controles zijn dezelfde als die van
+de blokken. Anders dan bij pagina's is er geen concept en geen historie: opslaan staat direct op de
+site, en het vinkje "Zichtbaar" verbergt een regel.
+
+Een eigen nieuwsbericht of wedstrijd wijkt voor dezelfde uit de synchronisatie (zelfde kenmerk
+of adres). Zonder database ontbreken deze regels: nieuws en kalender tonen dan alleen het
+gesynchroniseerde deel, en de clubzoeker meldt dat de lijst niet beschikbaar is.
+
+## Uploads
+
+`app/media.php` slaat bestanden op in `public/uploads/`, met gegevens in de tabel `media`. Uitgangspunten:
+
+- De soort volgt uit de inhoud (`finfo`), niet uit de naam; de extensie bepalen wij.
+- Foto's worden opnieuw opgeslagen en verkleind. Daarmee verdwijnen ook gegevens zoals de locatie.
+- In de uploadmap voert de webserver niets uit (`public/uploads/.htaccess`).
+- Een bestand dat in een concept of op de site staat, kan niet worden verwijderd.
 
 ## Synchronisatie
 
@@ -157,26 +193,22 @@ de opmaak van knas.nl of nahouw.net kan het breken.
 - Een verversing is direct zichtbaar; er hoeft niets opnieuw gebouwd te worden.
 - Artikelen worden na elkaar opgehaald in plaats van vijf tegelijk.
 - Wedstrijden die niet op de Nahouw-overzichtspagina staan, zijn afgesplitst naar
-  `app/data/extra-tournaments.php`. In het origineel stonden ze in het gegenereerde kalenderbestand,
+  een eigen lijst in het beheer. In het origineel stonden ze in het gegenereerde kalenderbestand,
   waardoor de beveiliging tegen te korte lijsten elke verversing weigerde.
 - Niet overgenomen: de styleguide, de build als één HTML-bestand en de mappen `archive/` en `Content/`.
 
 ## Discussiepunten
 
-1. **Inhoudsbeheer.** Er is nu een beheerdeel met gebruikers; het bewerken van pagina's is de
-   volgende stap. Te bepalen: wat van `templates/pages/` naar de database gaat en hoe bewerken werkt.
+1. **Inhoudsbeheer.** Pagina's en lijsten staan in de database; menu, footer en contactgegevens
+   nog niet (zie [CMS-PLAN-PAGINAS.md](CMS-PLAN-PAGINAS.md)).
 2. **Uitrol.** Gesynchroniseerde bestanden staan niet in git. Na een nieuwe installatie ontbreekt
    `internationale-aanmeldingen-actueel.pdf` tot de eerste synchronisatie. Bij uitrol met rsync wordt
    het bestand overgeslagen (zie de README).
 3. **Handmatige wedstrijden.** Ze werken niet vanzelf bij en moeten na afloop opgeruimd worden. Is er
    een Nahouw-bron die ze wel bevat?
-4. **Herhaling in sjablonen.** Paginakop en kruimelpad kunnen naar `partials/`. Loont zodra er vaker
-   aan de opmaak gewerkt wordt.
-5. **Tailwind.** De resterende hulpklassen (vooral in het artikelvenster) kunnen vervangen worden
+4. **Tailwind.** De resterende hulpklassen (vooral in het artikelvenster) kunnen vervangen worden
    door gewone CSS, zodat er één manier van opmaken overblijft.
-6. **Tests.** Er zijn geen automatische tests. De synchronisatie is de eerste kandidaat: opgeslagen
+5. **Tests.** Er zijn geen automatische tests. De synchronisatie is de eerste kandidaat: opgeslagen
    voorbeeldpagina's van de bronnen met de verwachte uitvoer.
-7. **Foto's opruimen.** Nieuwsfoto's van verwijderde berichten blijven staan, net als in het origineel.
-8. **Repositorygrootte.** Afbeeldingen en documenten (ruim 20 MB) staan in git.
-9. **De oude repository.** Zolang daar nog aan gewerkt wordt, moeten wijzigingen met de hand worden
-   overgenomen. Wanneer stopt die?
+6. **Foto's opruimen.** Nieuwsfoto's van verwijderde berichten blijven staan, net als in het origineel.
+7. **Repositorygrootte.** Afbeeldingen en documenten (ruim 20 MB) staan in git.

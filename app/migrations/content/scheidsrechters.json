@@ -1,0 +1,174 @@
+{
+  "title": "Scheidsrechters",
+  "description": "Wat een scheidsrechter doet en hoe je scheidsrechter wordt bij de KNAS.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Wedstrijden",
+      "href": "/wedstrijden"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Scheidsrechters",
+      "eyebrow": "",
+      "title": "Scheidsrechters",
+      "intro": "Zonder scheidsrechters geen wedstrijd. Wat doet een scheidsrechter, en hoe word je er zelf een?",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/referees/referees-3.jpg"
+        },
+        {
+          "image": "images/referees/referees-2.jpg"
+        },
+        {
+          "image": "images/referees/referees-6.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "tasks-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "columns",
+          "style": "split",
+          "items": [
+            {
+              "title": "Wat doet een scheidsrechter?",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "checks",
+                  "icon": "check",
+                  "split": false,
+                  "items": [
+                    "Leidt de partij en geeft de commando’s",
+                    "Beoordeelt elke treffer en, bij floret en sabel, wie voorrang had",
+                    "Let op veiligheid en controleert zo nodig het materiaal",
+                    "Geeft kaarten bij overtredingen"
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "De commando’s",
+              "subtitle": false,
+              "parts": [
+                {
+                  "type": "table",
+                  "caption": "Commando’s van de scheidsrechter",
+                  "head": "Commando | Betekenis",
+                  "rows": [
+                    "En garde! | Neem je beginpositie in",
+                    "Prêts? | Zijn beide schermers klaar?",
+                    "Allez! | Begin met schermen",
+                    "Halte! | Stop direct"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "route-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Scheidsrechter worden",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Begin bij je vereniging",
+              "text": "Vraag je trainer of je kunt meekijken en oefenen bij clubwedstrijden en trainingen."
+            },
+            {
+              "eyebrow": "",
+              "title": "Volg een opleiding",
+              "text": "In een scheidsrechtersopleiding leer je de regels, de commando’s en hoe je een partij leidt."
+            },
+            {
+              "eyebrow": "",
+              "title": "Doe ervaring op",
+              "text": "Fluit eerst bij kleinere wedstrijden. Met ervaring kun je doorgroeien naar grotere toernooien."
+            }
+          ]
+        },
+        {
+          "type": "link",
+          "label": "Handboek voor de scheidsrechter (pdf)",
+          "href": "https://www.knas.nl/sites/www.knas.nl/files/file/207/Handboek%20voor%20de%20Scheidsrechter.pdf",
+          "icon": "file-text"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "cta",
+      "anchor": "ref-next-title",
+      "menu": "",
+      "style": "closing",
+      "background": "none",
+      "eyebrow": "",
+      "title": "Meer weten?",
+      "text": "De scheidsrechterscommissie helpt je op weg met opleiding en begeleiding. Of lees eerst de belangrijkste wedstrijdregels.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Mail de scheidsrechterscommissie",
+          "href": "mailto:scheidsrechters@knas.nl?subject=Scheidsrechter%20worden",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Lees het wedstrijdreglement",
+          "href": "/wedstrijden/reglementen",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

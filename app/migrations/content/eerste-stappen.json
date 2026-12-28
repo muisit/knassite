@@ -1,0 +1,206 @@
+{
+  "title": "Proefles en eerste stappen",
+  "description": "Zo ziet je eerste keer schermen eruit: van proefles tot lid worden bij een club.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Beginnen",
+      "href": "/beginnen"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Eerste stappen en proefles",
+      "eyebrow": "Eerste stappen",
+      "title": "Zo ziet je eerste keer eruit",
+      "intro": "Je hoeft geen ervaring of eigen materiaal te hebben. Een proefles is de makkelijkste manier om te ontdekken of schermen bij je past.",
+      "actions": [
+        {
+          "label": "Vind een club",
+          "href": "/clubs",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Lees eerst over schermen",
+          "href": "/beginnen",
+          "style": "secondary",
+          "icon": ""
+        },
+        {
+          "label": "Bekijk de veelgestelde vragen",
+          "href": "/beginnen/veelgestelde-vragen",
+          "style": "text",
+          "icon": ""
+        }
+      ],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/youth/youth-3.jpg"
+        },
+        {
+          "image": "images/youth/youth-1.jpg"
+        },
+        {
+          "image": "images/youth/youth-5.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "steps-title",
+      "menu": "De drie stappen",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "head",
+      "eyebrow": "In drie stappen",
+      "title": "Van nieuwsgierig naar op de loper",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": true,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Kies een club",
+              "text": "Zoek een vereniging in de buurt. Bekijk welke wapens, leeftijden en trainingsmomenten passen bij jou."
+            },
+            {
+              "eyebrow": "",
+              "title": "Plan een proefles",
+              "text": "Neem contact op met de club en vraag wanneer je kunt kennismaken. Vaak is aanmelden vooraf genoeg."
+            },
+            {
+              "eyebrow": "",
+              "title": "Probeer het uit",
+              "text": "Je krijgt uitleg, leenmateriaal en oefeningen. Een trainer begeleidt je bij je eerste stappen op de loper."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "bring-title",
+      "menu": "Wat neem je mee?",
+      "layout": "grid",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "head",
+      "eyebrow": "Praktisch",
+      "title": "Wat neem je mee?",
+      "intro": "Voor de eerste training is gewone sportkleding meestal voldoende. De club vertelt wat lokaal handig is.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "3",
+          "items": [
+            {
+              "icon": "shirt",
+              "eyebrow": "",
+              "title": "Sportkleding",
+              "figure": "",
+              "text": "Comfortabele kleding waarin je makkelijk beweegt en sportschoenen met grip.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "swords",
+              "eyebrow": "",
+              "title": "Leenmateriaal",
+              "figure": "",
+              "text": "Masker, vest, handschoen en wapen zijn bij veel clubs beschikbaar voor beginners.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "safe-title",
+      "menu": "Veilig leren",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "plain",
+      "eyebrow": "Veilig leren",
+      "title": "Je begint rustig en onder begeleiding",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": false,
+          "items": [
+            "Eerst voetenwerk, afstand en houding",
+            "Daarna eenvoudige aanval en verdediging",
+            "Altijd met uitleg van een trainer",
+            "Eigen materiaal pas wanneer je zeker weet dat je wilt doorgaan"
+          ]
+        }
+      ],
+      "split": "content",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "shield-check",
+          "title": "Vraag het aan de club",
+          "text": "Iedere vereniging heeft eigen proeflessen en trainingsgroepen. Informeer vooraf naar leeftijd, tijden en materiaal.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "anchor": "first-steps-next",
+      "menu": "",
+      "style": "next",
+      "background": "inverse",
+      "eyebrow": "Klaar om te kijken?",
+      "title": "Vind een vereniging bij jou in de buurt",
+      "text": "",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Vind een club",
+          "href": "/clubs",
+          "style": "primary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

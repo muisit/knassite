@@ -1,0 +1,33 @@
+{
+  "title": "Wedstrijdkalender",
+  "description": "Alle Nederlandse schermwedstrijden van de komende twaalf maanden, te filteren op wapen, soort en maand.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Wedstrijden",
+      "href": "/wedstrijden"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "calendar_header",
+      "image": "images/fencing/fencing-03.jpg",
+      "image_alt": "Floretschermers in actie",
+      "title": "Wedstrijdkalender",
+      "intro": "Alle Nederlandse schermwedstrijden van de komende twaalf maanden. Open een wedstrijd voor het programma, de inschrijving en na afloop de uitslag.",
+      "nk_title": "Nederlandse kampioenschappen",
+      "nk_intro": "De Nederlandse kampioenschappen voor jeugd, senioren en veteranen in de komende twaalf maanden.",
+      "nk_description": "De Nederlandse kampioenschappen schermen voor jeugd, senioren en veteranen in de komende twaalf maanden."
+    },
+    {
+      "type": "calendar_help",
+      "title": "Eerste keer naar een wedstrijd?",
+      "text": "Lees wat je moet regelen en meenemen, en hoe een wedstrijddag verloopt.",
+      "label": "Voorbereiden op een wedstrijd",
+      "href": "/wedstrijden/voorbereiden"
+    }
+  ]
+}

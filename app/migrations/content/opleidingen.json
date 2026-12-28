@@ -1,0 +1,213 @@
+{
+  "title": "Trainer worden",
+  "description": "De trainersopleidingen van de KNAS, van assistent op de club tot topsportcoach (TCS1 tot en met TCS5).",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Voor clubs",
+      "href": "/voor-clubs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Trainer worden",
+      "eyebrow": "Trainersopleidingen",
+      "title": "Trainer worden",
+      "intro": "Goede trainers zijn de basis van een sterke vereniging. De opleidingslijn Trainer-Coach Schermen (TCS) loopt in vijf niveaus van assistent op de club tot topsportcoach.",
+      "actions": [
+        {
+          "label": "Download de opleidingsgids (pdf)",
+          "href": "docs/knas-opleidingen-tcs1-5.pdf",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Mail opleidingen@knas.nl",
+          "href": "mailto:opleidingen@knas.nl",
+          "style": "secondary",
+          "icon": ""
+        }
+      ],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/coach/coach-1.jpg"
+        },
+        {
+          "image": "images/coach/coach-4.jpg"
+        },
+        {
+          "image": "images/coach/coach-3.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "tcs-path-title",
+      "menu": "Doorgroeipad",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Van clubvloer naar topsport",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "TCS1 · Assistent",
+              "text": "Je helpt de trainer op je eigen club en leert de basis van lesgeven."
+            },
+            {
+              "eyebrow": "",
+              "title": "TCS2 · Basistrainer",
+              "text": "Je geeft zelfstandig training, met een didactische basis op alle drie de wapens."
+            },
+            {
+              "eyebrow": "",
+              "title": "TCS3 · Verenigingstrainer",
+              "text": "Je begeleidt schermers in de wedstrijdsport op nationaal niveau."
+            },
+            {
+              "eyebrow": "",
+              "title": "TCS4 · Talentcoach",
+              "text": "Je begeleidt jeugdtalent richting internationale wedstrijden."
+            },
+            {
+              "eyebrow": "",
+              "title": "TCS5 · Topsportcoach",
+              "text": "Je werkt met senioren in een internationale topsportomgeving."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "tcs-overview-title",
+      "menu": "Opleidingen op een rij",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "De opleidingen op een rij",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "table",
+          "caption": "Duur, studielast, instroom en kosten per opleiding",
+          "head": "Niveau | Duur | Studielast | Instroom | Kosten | Status",
+          "rows": [
+            "TCS1 | 2–6 maanden | 40 uur | 15–18 jaar | € 30 | Open",
+            "TCS2 | 6 maanden | 250 uur | Vanaf 17,5 jaar | € 600 | Open",
+            "TCS3 | 1 jaar | 400 uur | 18+ en 1 jaar TCS2-ervaring | € 700 | Open",
+            "TCS4 | 1–1,5 jaar | 400 uur | 2 jaar TCS3-ervaring en een stageplek | € 2.600, deels vergoed via KNAS-regeling | Nog niet open",
+            "TCS5 | 2 jaar | In overleg | TCS4 en een werkplek in de topsport | Eigen bekostiging | Via Hogeschool van Amsterdam"
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "tcs-admission-title",
+      "menu": "Toelatingseisen",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Toelatingseisen TCS2 tot en met TCS4",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "table",
+          "caption": "Toelatingseisen per opleiding",
+          "head": "Eis | TCS2 | TCS3 | TCS4",
+          "rows": [
+            "Schermervaring | 3 jaar, 1 wapen | 5 jaar, 2 wapens en basis van het 3e | Nationaal en internationaal, 3 wapens",
+            "Leeftijd | Start vanaf 17,5 jaar | Minimaal 18 jaar | Minimaal 20 jaar",
+            "Gedragscode | Ondertekenen | Ondertekenen | Ondertekenen"
+          ]
+        },
+        {
+          "type": "text",
+          "style": "muted",
+          "text": "Voor vrijstellingen (EVC) en uitzonderingen geldt de meest recente opleidingsgids."
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "shield-check",
+          "title": "Zo werkt de opleiding",
+          "text": "",
+          "items": [
+            "Je leert vooral in de praktijk, op je eigen vereniging",
+            "Een praktijkbegeleider (PB) op de club begeleidt je",
+            "Een positief en veilig sportklimaat staat centraal",
+            "De niveaus sluiten aan op de Kwalificatiestructuur Sport (KSS24)"
+          ],
+          "items_icon": "check",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "anchor": "tcs-next-title",
+      "menu": "",
+      "style": "closing",
+      "background": "none",
+      "eyebrow": "",
+      "title": "Liever jureren of helpen?",
+      "text": "Een club draait ook op scheidsrechters en vrijwilligers.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Scheidsrechter worden",
+          "href": "/wedstrijden/scheidsrechters",
+          "style": "secondary",
+          "icon": ""
+        },
+        {
+          "label": "Vrijwilligers",
+          "href": "/voor-clubs/veilig-sportklimaat",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

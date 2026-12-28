@@ -1,0 +1,263 @@
+{
+  "title": "Over de KNAS",
+  "description": "De Koninklijke Nederlandse Algemene Schermbond is sinds 1908 de bond voor de schermsport in Nederland.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "layout",
+      "crumb": "Over de KNAS",
+      "eyebrow": "",
+      "title": "Over de KNAS",
+      "intro": "De Koninklijke Nederlandse Algemene Schermbond is sinds 1908 de bond voor de schermsport in Nederland. De KNAS is een vereniging van verenigingen: de aangesloten clubs vormen samen de bond.",
+      "actions": [],
+      "image": "images/fencing/fencing-11.jpg",
+      "image_alt": "Schermsters van verschillende clubs samen op de foto met hun medailles",
+      "image_position": "50% 15%",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "over-mission-title",
+      "menu": "Missie",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Nederland laten schermen",
+      "intro": "Veel, vaak, lang, goed en met plezier: zoveel mogelijk mensen, regelmatig, hun leven lang, op een goed niveau. Prestatie en plezier gaan hand in hand.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "metrics",
+          "items": [
+            {
+              "term": "Opgericht",
+              "value": "1908",
+              "unit": "",
+              "note": "als Nederlandsche Amateur Schermbond"
+            },
+            {
+              "term": "Koninklijk",
+              "value": "1923",
+              "unit": "",
+              "note": "predicaat koninklijk"
+            },
+            {
+              "term": "Verenigingen",
+              "value": "{aantal-verenigingen}",
+              "unit": "",
+              "note": "door heel Nederland"
+            },
+            {
+              "term": "Schermers",
+              "value": "2.475",
+              "unit": "",
+              "note": "aangesloten via hun club"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "De KNAS is aangesloten bij NOC*NSF en lid van de internationale schermfederaties FIE en EFC."
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "over-work-title",
+      "menu": "Waar we aan werken",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Waar we aan werken",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "features",
+          "items": [
+            {
+              "image": "images/fencing/fencing-03.jpg",
+              "title": "Verenigingen en groei",
+              "text": "Ondersteuning van clubs, het oprichten van nieuwe verenigingen en meer schermaanbod in het land.",
+              "href": "/voor-clubs"
+            },
+            {
+              "image": "images/fencing/fencing-04.jpg",
+              "title": "Wedstrijden en ranglijsten",
+              "text": "De nationale kalender, ondersteuning van organisatoren, uitslagen en de nationale ranglijsten.",
+              "href": "/wedstrijden"
+            },
+            {
+              "image": "images/fencing/fencing-06.jpg",
+              "title": "Topsport en talent",
+              "text": "Begeleidingsteams per wapen, selecties voor titeltoernooien en internationale inschrijvingen.",
+              "href": "/topsport"
+            },
+            {
+              "image": "images/fencing/fencing-10.jpg",
+              "title": "Opleidingen",
+              "text": "Opleidingen voor trainers en scheidsrechters, van assistent op de club tot topsportcoach.",
+              "href": "/voor-clubs/trainersopleidingen"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "over-org-title",
+      "menu": "Organisatie",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo werkt de bond",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "facts",
+          "stacked": true,
+          "items": [
+            {
+              "title": "Algemene ledenvergadering",
+              "text": "De aangesloten verenigingen beslissen mee; het bestuur legt hier verantwoording af."
+            },
+            {
+              "title": "Bestuur",
+              "text": "Stelt de koers en het meerjarenbeleid vast en is verantwoordelijk voor financiën en het bondsbureau."
+            },
+            {
+              "title": "Bondsbureau",
+              "text": "Het aanspreekpunt in Nieuwegein voor ledenadministratie, verenigingen, wedstrijdorganisatie en materiaal."
+            },
+            {
+              "title": "Commissies",
+              "text": "Vrijwilligers werken onderwerpen uit, zoals wedstrijden, scheidsrechters, opleidingen en topsport."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "tiles",
+          "layout": "stack",
+          "items": [
+            {
+              "icon": "users",
+              "title": "Bestuur en commissies",
+              "text": "Wie er in het bestuur en de commissies zitten",
+              "href": "/over-de-knas/bestuur"
+            },
+            {
+              "icon": "file-text",
+              "title": "Contact",
+              "text": "Bondsbureau, e-mail per onderwerp",
+              "href": "/contact"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "over-docs-title",
+      "menu": "Documenten",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Documenten",
+      "intro": "Reglementen, beleid en het Handboek Schermer van de bond.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "documents",
+          "items": [
+            {
+              "label": "Algemeen Reglement 2025",
+              "href": "docs/policy/algemeen-reglement-2025.pdf",
+              "type": ""
+            },
+            {
+              "label": "Meerjarenbeleidsplan 2025-2028",
+              "href": "docs/policy/meerjarenbeleidsplan-2025-2028.pdf",
+              "type": ""
+            },
+            {
+              "label": "Handboek Schermer 2025",
+              "href": "docs/source/handboek-schermer-2025.pdf",
+              "type": ""
+            },
+            {
+              "label": "Vrijwilligersbeleid 2025",
+              "href": "docs/source/vrijwilligersbeleid-2025.pdf",
+              "type": ""
+            },
+            {
+              "label": "Beleid diversiteit en inclusie 2025",
+              "href": "docs/source/beleid-diversiteit-inclusie-2025.pdf",
+              "type": ""
+            },
+            {
+              "label": "Privacyverklaring",
+              "href": "docs/policy/privacyverklaring.pdf",
+              "type": ""
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Documenten voor verenigingen",
+              "href": "/voor-clubs/documenten",
+              "style": "link",
+              "icon": ""
+            },
+            {
+              "label": "Wedstrijdreglementen",
+              "href": "/wedstrijden/reglementen",
+              "style": "link",
+              "icon": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

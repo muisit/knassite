@@ -1,0 +1,229 @@
+{
+  "title": "Meldpunt Veilige Sport",
+  "description": "Informatie en contact voor meldingen over ongewenst gedrag en integriteit binnen de schermsport.",
+  "class": "k-meldpunt-page",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Over de KNAS",
+      "href": "/over-de-knas"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Meldpunt Veilige Sport",
+      "eyebrow": "Veilige sport",
+      "title": "Meldpunt Veilige Sport",
+      "intro": "Een plek voor vragen en meldingen over ongewenst gedrag, integriteit, matchfixing en doping binnen de schermsport.",
+      "actions": [
+        {
+          "label": "Mail het meldpunt",
+          "href": "mailto:integriteit@knas.nl",
+          "style": "primary",
+          "icon": "message-circle"
+        },
+        {
+          "label": "Centrum Veilige Sport",
+          "href": "https://centrumveiligesport.nl/contact",
+          "style": "secondary",
+          "icon": ""
+        }
+      ],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/coach/coach-5.jpg"
+        },
+        {
+          "image": "images/youth/youth-2.jpg"
+        },
+        {
+          "image": "images/referees/referees-7.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "meldpunt-wanneer-title",
+      "menu": "Wanneer?",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Wanneer kun je hier terecht?",
+      "intro": "Is er iets gebeurd wat niet hoort, of maak je je zorgen over iemand binnen de sport? Bespreek het eerst met je vertrouwenscontactpersoon of het bestuur van je vereniging. Je kunt ook rechtstreeks contact opnemen met het KNAS-meldpunt.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "2",
+          "items": [
+            {
+              "icon": "shield-check",
+              "eyebrow": "",
+              "title": "Ongewenst gedrag",
+              "figure": "",
+              "text": "Bijvoorbeeld grensoverschrijdend gedrag, machtsmisbruik, intimidatie, agressie, geweld, racisme, discriminatie, pesten of uitsluiting.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "triangle-alert",
+              "eyebrow": "",
+              "title": "Integriteit in de sport",
+              "figure": "",
+              "text": "Ook seksuele intimidatie, matchfixing, ongewenst gokgedrag en dopingovertredingen kunnen bij het meldpunt worden gemeld.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "meldpunt-contact-title",
+      "menu": "Contact",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Vertrouwenscontactpersonen van de KNAS",
+      "intro": "De vertrouwenscontactpersonen luisteren, denken mee en verwijzen zo nodig door. Ze zijn geen hulpverlener en doen zelf geen onderzoek.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "facts",
+          "stacked": false,
+          "items": [
+            {
+              "title": "Wouter Ypma",
+              "text": "Integriteitsmanager en vertrouwenscontactpersoon"
+            },
+            {
+              "title": "Vera Aarts",
+              "text": "Vertrouwenscontactpersoon · [06 2248 7729](tel:+31622487729)"
+            },
+            {
+              "title": "E-mail",
+              "text": "[integriteit@knas.nl](mailto:integriteit@knas.nl)"
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Mail integriteit@knas.nl",
+              "href": "mailto:integriteit@knas.nl",
+              "style": "primary",
+              "icon": "message-circle"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "heart-handshake",
+          "title": "Wat gebeurt er na een melding?",
+          "text": "Het meldpunt neemt zo snel mogelijk contact met je op, in principe binnen twee werkdagen. Als dat nodig is, vraagt het om aanvullende informatie en toestemming om persoonsgegevens te verwerken.\n\nHet meldpunt geeft geen vertrouwelijk advies. Informatie moet zo nodig gedeeld kunnen worden met andere functionarissen of instanties.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "meldpunt-hulp-title",
+      "menu": "Hulp",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Hulp buiten de bond",
+      "intro": "Je kunt ook rechtstreeks contact opnemen met het Centrum Veilige Sport Nederland (CVSN), het landelijke meldpunt voor alle sporten.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "iconlist",
+          "items": [
+            {
+              "icon": "phone",
+              "text": "**CVSN:** [0900 202 55 90](tel:09002025590) op werkdagen van 8.30 tot 17.30 uur, of [info@cvsn.nl](mailto:info@cvsn.nl)."
+            },
+            {
+              "icon": "message-circle",
+              "text": "Buiten kantooruren kun je via de website van CVSN anoniem chatten."
+            },
+            {
+              "icon": "triangle-alert",
+              "text": "Bij een acute of dreigende situatie bel je [112](tel:112). Voor de politie zonder spoed bel je [0900 8844](tel:09008844)."
+            }
+          ]
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Bekijk CVSN",
+              "href": "https://centrumveiligesport.nl/contact",
+              "style": "secondary",
+              "icon": ""
+            },
+            {
+              "label": "Anoniem melden via SpeakUp",
+              "href": "https://www.speakupfeedback.eu/web/vertrouwenspuntsport",
+              "style": "text",
+              "icon": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "",
+          "title": "Voor verenigingen",
+          "text": "Een eigen vertrouwenscontactpersoon is een belangrijk eerste aanspreekpunt voor leden, ouders en vrijwilligers.",
+          "items": [],
+          "items_icon": "",
+          "buttons": [
+            {
+              "label": "Veilig sportklimaat in je club",
+              "href": "/voor-clubs/veilig-sportklimaat",
+              "style": "text",
+              "icon": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

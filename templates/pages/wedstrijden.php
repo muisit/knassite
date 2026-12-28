@@ -22,16 +22,16 @@ foreach ($all as $t) {
 }
 $count = count(array_filter($all, $matches));
 $monthLabel = fn (string $key) => MONTHS_LONG[(int) substr($key, 5, 2)] . ' ' . substr($key, 0, 4);
-$heading = $kind === 'nk' ? 'Nederlandse kampioenschappen' : 'Wedstrijdkalender';
-$intros = [
-    'nk' => 'De Nederlandse kampioenschappen voor jeugd, senioren en veteranen in de komende twaalf maanden.',
-    'alle' => 'Alle Nederlandse schermwedstrijden van de komende twaalf maanden. Open een wedstrijd voor het programma, de inschrijving en na afloop de uitslag.',
-];
+$blocks = blocks_by_type($data);
+$texts = $blocks['calendar_header'];
+$help = $blocks['calendar_help'] ?? null;
+$heading = $kind === 'nk' ? $texts['nk_title'] : $texts['title'];
+$intros = ['nk' => $texts['nk_intro'], 'alle' => $texts['intro']];
 ?>
 <div class="k-ds">
   <header class="k-page-header k-page-header--media k-on-dark">
     <figure class="k-page-header__media">
-      <img src="<?= asset('images/fencing/fencing-03.jpg') ?>" alt="Floretschermers in actie">
+      <?php if ($texts['image'] !== ''): ?><img src="<?= asset($texts['image']) ?>" alt="<?= e($texts['image_alt']) ?>"><?php endif ?>
     </figure>
     <div class="k-container">
       <nav aria-label="Kruimelpad" class="k-breadcrumb">
@@ -42,7 +42,7 @@ $intros = [
         </ol>
       </nav>
       <h1 class="k-page-header__title" data-calendar-title><?= e($heading) ?></h1>
-      <p class="k-lead k-page-header__intro" data-calendar-intro data-intro-nk="<?= e($intros['nk']) ?>" data-intro-alle="<?= e($intros['alle']) ?>"><?= e($intros[$kind === 'nk' ? 'nk' : 'alle']) ?></p>
+      <p class="k-lead k-page-header__intro" data-calendar-intro data-title-nk="<?= e($texts['nk_title']) ?>" data-title-alle="<?= e($texts['title']) ?>" data-intro-nk="<?= e($intros['nk']) ?>" data-intro-alle="<?= e($intros['alle']) ?>"><?= e($intros[$kind === 'nk' ? 'nk' : 'alle']) ?></p>
       <?php if ($synced = nl_date(calendar_synced_at())): ?>
       <p class="k-sync-note"><?= icon('refresh-cw') ?> Wedstrijdgegevens bijgewerkt op <?= e($synced) ?></p>
       <?php endif ?>
@@ -111,13 +111,15 @@ $intros = [
         <a class="k-btn k-btn--secondary" href="<?= url('/wedstrijden/kalender') ?>" data-reset><span>Wis filters</span></a>
       </div>
 
+      <?php if ($help): ?>
       <aside class="k-calendar-help" aria-label="Meer hulp">
         <div>
-          <strong>Eerste keer naar een wedstrijd?</strong>
-          <p>Lees wat je moet regelen en meenemen, en hoe een wedstrijddag verloopt.</p>
+          <strong><?= e($help['title']) ?></strong>
+          <p><?= markup($help['text']) ?></p>
         </div>
-        <a class="k-btn k-btn--secondary" href="<?= url('/wedstrijden/voorbereiden') ?>"><span>Voorbereiden op een wedstrijd</span></a>
+        <?= button_html(['label' => $help['label'], 'href' => $help['href'], 'style' => 'secondary', 'icon' => '']) ?>
       </aside>
+      <?php endif ?>
     </div>
   </section>
 </div>

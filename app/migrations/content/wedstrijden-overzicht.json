@@ -1,0 +1,67 @@
+{
+  "title": "Wedstrijden",
+  "description": "Wedstrijden vinden, je goed voorbereiden en de regels kennen.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Wedstrijden",
+      "eyebrow": "",
+      "title": "Wedstrijden",
+      "intro": "Wedstrijden vinden, je goed voorbereiden en de regels kennen.",
+      "actions": [],
+      "image": "images/fencing/fencing-06.jpg",
+      "image_alt": "Twee schermsters in een floretpartij",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "documents",
+      "style": "links",
+      "groups": [
+        {
+          "title": "Wedstrijden zoeken",
+          "items": [
+            {
+              "label": "Wedstrijdkalender",
+              "href": "/wedstrijden/kalender"
+            },
+            {
+              "label": "Nederlandse kampioenschappen",
+              "href": "/wedstrijden/nk"
+            },
+            {
+              "label": "Ranglijsten",
+              "href": "/wedstrijden/ranglijsten"
+            }
+          ]
+        },
+        {
+          "title": "Voorbereiding en regels",
+          "items": [
+            {
+              "label": "Voorbereiden op een wedstrijd",
+              "href": "/wedstrijden/voorbereiden"
+            },
+            {
+              "label": "Wedstrijdreglement",
+              "href": "/wedstrijden/reglementen"
+            },
+            {
+              "label": "Scheidsrechters",
+              "href": "/wedstrijden/scheidsrechters"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

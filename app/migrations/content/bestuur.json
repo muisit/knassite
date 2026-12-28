@@ -1,0 +1,211 @@
+{
+  "title": "Bestuur en commissies",
+  "description": "Het bestuur en de commissies van de KNAS.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Over de KNAS",
+      "href": "/over-de-knas"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Bestuur en commissies",
+      "eyebrow": "",
+      "title": "Bestuur en commissies",
+      "intro": "Het bestuur bepaalt de koers van de KNAS. Commissies van vrijwilligers werken de onderwerpen uit, van wedstrijden en scheidsrechters tot topsport en opleidingen.",
+      "actions": [],
+      "image": "images/fencing/fencing-10.jpg",
+      "image_alt": "Trainers en een schermer langs de loper tijdens een toernooi",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "org-bestuur-title",
+      "menu": "Bestuur",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Bestuur",
+      "intro": "Het bestuur stelt de koers en het meerjarenbeleid vast, is verantwoordelijk voor de financiën en het bondsbureau, en legt verantwoording af aan de algemene ledenvergadering.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "persons",
+          "items": [
+            {
+              "image": "images/board/roeland-reesinck.png",
+              "name": "Roeland Reesinck",
+              "role": "Voorzitter",
+              "email": "voorzitter@knas.nl"
+            },
+            {
+              "image": "images/board/remco-middelveld.png",
+              "name": "Remco Middelveld",
+              "role": "Secretaris",
+              "email": "secretaris@knas.nl"
+            },
+            {
+              "image": "images/board/patrice-masson.jpg",
+              "name": "Patrice Masson",
+              "role": "Penningmeester",
+              "email": "penningmeester@knas.nl"
+            },
+            {
+              "image": "images/board/jan-willem-lammers.png",
+              "name": "Jan-Willem Lammers",
+              "role": "Bestuurslid",
+              "email": "info@knas.nl"
+            },
+            {
+              "image": "images/board/claudia-bokel.png",
+              "name": "Claudia Bokel",
+              "role": "Bestuurslid",
+              "email": "info@knas.nl"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "org-commissies-title",
+      "menu": "Commissies",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Commissies",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "accordion",
+          "title": "Wedstrijden en reglementen",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Wedstrijden, Ondersteuning en Ranglijsten",
+              "answer": "Beheert de wedstrijdkalender, ondersteunt organisatoren en onderhoudt de ranglijsten.\n\n**Leden:** Christian Jansen, Henri Faber, Paul van Dam, Lars Kramer, Mark Balasz Farkas\n\n[:mail: wedstrijdzaken@knas.nl](mailto:wedstrijdzaken@knas.nl)",
+              "source": ""
+            },
+            {
+              "question": "Scheidsrechterscommissie",
+              "answer": "Ondersteunt scheidsrechters, organiseert opleidingen en verzorgt de inzet bij kampioenschappen.\n\n**Leden:** Nico Speelman, Hugo-Jan Dulfer, Katja Schober, Patrick Pieters, Niels Bosman, Daan Weber\n\n[:mail: scheidsrechters@knas.nl](mailto:scheidsrechters@knas.nl)",
+              "source": ""
+            },
+            {
+              "question": "Reglementencommissie",
+              "answer": "Werkt aan de toepassing, actualisering en uitleg van de reglementen.\n\n**Leden:** Evert Jan Smit, Nico Speelman, Tristan Tulen",
+              "source": ""
+            },
+            {
+              "question": "Materiaalcommissie",
+              "answer": "Beheert het KNAS-materiaal en regelt opslag, uitgifte en retour.\n\n**Leden:** Kees Boon, Evert Jan Smit\n\n[:mail: materiaal@knas.nl](mailto:materiaal@knas.nl)",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "title": "Topsport en internationaal",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Atletencommissie",
+              "answer": "Behartigt de belangen van topsporters en adviseert over topsportbeleid.\n\n**Leden:** Tristan Tulen, Teun Jans Köhneke, Marleen Buitenhuis",
+              "source": ""
+            },
+            {
+              "question": "KNAS Internationaal",
+              "answer": "Verwerkt informatie en inschrijvingen voor FIE- en EFC-wedstrijden.\n\n**Leden:** Anton Oskamp, Remco Middelveld\n\n[:mail: knasinternationaal@knas.nl](mailto:knasinternationaal@knas.nl)",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "title": "Opleidingen",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "KNAS Opleidingen",
+              "answer": "Ondersteunt de opleidingen voor trainers en scheidsrechters.\n\n**Leden:** Frans Posthuma\n\n[:mail: opleidingen@knas.nl](mailto:opleidingen@knas.nl)",
+              "source": ""
+            },
+            {
+              "question": "Toetsingscommissie",
+              "answer": "Bewaakt de kwaliteit van de toetsing en behandelt vrijstellingen (EVC).\n\n**Leden:** Floris Nonhebel",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "title": "Specifieke doelgroepen",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Commissie Veteranen",
+              "answer": "Adviseert over het veteranenschermen, het wedstrijdcircuit en deelname aan EK en WK.\n\n**Leden:** Paul v.d. Berg, Paul van Dam, Ans Hom, Sef Laschek",
+              "source": ""
+            },
+            {
+              "question": "Commissie Rolstoelschermen",
+              "answer": "Adviseert over de ontwikkeling en toegankelijkheid van rolstoelschermen.\n\n**Leden:** Gaby van Ertekin",
+              "source": ""
+            }
+          ]
+        },
+        {
+          "type": "accordion",
+          "title": "Advies en organisatie",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Financiële Commissie",
+              "answer": "Beoordeelt het financiële beleid en het beheer van de bondsmiddelen.\n\n**Leden:** Sef Laschek, Martijn Hengeveld, Bas von Königslöw",
+              "source": ""
+            },
+            {
+              "question": "Commissie Strategie en Innovatie",
+              "answer": "Ontwikkelt vernieuwingsvoorstellen en de koers voor de lange termijn.\n\n**Leden:** Spencer van Erven, Ineke Knape, Etienne Van Cann, Cheryl de Jong, Anton Oskamp, Siebren Tigchelaar",
+              "source": ""
+            },
+            {
+              "question": "Medische commissie",
+              "answer": "Adviseert het bestuur over medisch beleid en sportmedische onderwerpen.\n\n**Leden:** Pieter van Gilst\n\n[:mail: info@fysiotherapievangilst.nl](mailto:info@fysiotherapievangilst.nl)",
+              "source": ""
+            },
+            {
+              "question": "PR en communicatie",
+              "answer": "Verzorgt communicatie over toernooien, promotie van de schermsport, de website en sociale media.\n\n**Leden:** Paul Water, Julius Wagenaar, Sonja Lendi, Carmen Berends\n\n[:mail: media@knas.nl](mailto:media@knas.nl)",
+              "source": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

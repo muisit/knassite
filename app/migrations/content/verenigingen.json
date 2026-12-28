@@ -1,0 +1,24 @@
+{
+  "title": "Vind een club",
+  "description": "Zoek een schermvereniging bij jou in de buurt op plaats, postcode of clubnaam.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Beginnen",
+      "href": "/beginnen"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "style": "media",
+      "crumb": "Vind een club",
+      "title": "Vind een club",
+      "intro": "Er zijn {aantal-verenigingen} schermverenigingen aangesloten bij de KNAS. Zoek op plaats, postcode of clubnaam en neem contact op voor een proefles.",
+      "image": "images/fencing/fencing-04.jpg"
+    }
+  ]
+}

@@ -16,22 +16,10 @@ $synced = synced_data('news')['syncedAt'] ?? null;
 $syncedLabel = $synced ? nl_date($synced, false, false) . ' om ' . date('H:i', strtotime($synced)) : '';
 ?>
 <div class="k-ds">
-  <header class="k-page-header k-page-header--media k-on-dark">
-    <figure class="k-page-header__media">
-      <img src="<?= asset('images/fencing/fencing-09.jpg') ?>" alt="">
-    </figure>
-    <div class="k-container">
-      <nav aria-label="Kruimelpad" class="k-breadcrumb">
-        <ol class="k-breadcrumb__list">
-          <li class="k-breadcrumb__item is-parent"><a href="<?= url('/') ?>">Home</a><?= icon('chevron-right', 'k-breadcrumb__sep') ?></li>
-          <li class="k-breadcrumb__item"><span aria-current="page">Nieuws</span></li>
-        </ol>
-      </nav>
-      <h1 class="k-page-header__title">Nieuws</h1>
-      <p class="k-lead k-page-header__intro">Uitslagen, kampioenschappen, jeugd en nieuws van de bond en de verenigingen.</p>
-      <?php if ($syncedLabel): ?><p class="k-sync-note"><?= icon('refresh-cw') ?> Bijgewerkt op <?= e($syncedLabel) ?></p><?php endif ?>
-    </div>
-  </header>
+<?php
+$note = $syncedLabel ? '<p class="k-sync-note">' . icon('refresh-cw') . ' Bijgewerkt op ' . e($syncedLabel) . '</p>' : '';
+render_block(blocks_by_type($data)['header'], $data, 0, $note);
+?>
 
   <section class="k-section k-calendar-section" aria-label="Nieuwsberichten">
     <div class="k-container">

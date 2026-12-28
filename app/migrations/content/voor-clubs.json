@@ -1,0 +1,196 @@
+{
+  "title": "Voor clubs",
+  "description": "Informatie voor bestuurders, trainers en vrijwilligers van schermverenigingen.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Voor clubs",
+      "eyebrow": "",
+      "title": "Voor clubs",
+      "intro": "Verenigingen zijn het hart van de schermsport. Hier vind je wat je als bestuurder, trainer of vrijwilliger nodig hebt om je club te runnen en te laten groeien.",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/youth/youth-4.jpg"
+        },
+        {
+          "image": "images/coach/coach-2.jpg"
+        },
+        {
+          "image": "images/referees/referees-5.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "clubs-topics-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Waar kunnen we je mee helpen?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "tiles",
+          "layout": "grid",
+          "items": [
+            {
+              "icon": "users",
+              "title": "Ledenadministratie",
+              "text": "Leden aanmelden, wijzigen en overschrijven",
+              "href": "/voor-clubs/ledenadministratie"
+            },
+            {
+              "icon": "graduation-cap",
+              "title": "Trainer worden",
+              "text": "Opleidingen TCS1 tot en met TCS5",
+              "href": "/voor-clubs/trainersopleidingen"
+            },
+            {
+              "icon": "flag",
+              "title": "Scheidsrechter worden",
+              "text": "Wat een scheidsrechter doet en hoe je begint",
+              "href": "/wedstrijden/scheidsrechters"
+            },
+            {
+              "icon": "shield-check",
+              "title": "Veilig en inclusief",
+              "text": "Vrijwilligers, gedragsafspraken en rolstoelschermen",
+              "href": "/voor-clubs/veilig-sportklimaat"
+            },
+            {
+              "icon": "map-pin",
+              "title": "Een club oprichten",
+              "text": "Witte Vlekkenplan en nevenvestigingen",
+              "href": "/voor-clubs/club-oprichten"
+            },
+            {
+              "icon": "file-text",
+              "title": "Documenten en formulieren",
+              "text": "Reglementen, beleid en handleidingen",
+              "href": "/voor-clubs/documenten"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "clubs-organise-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Een wedstrijd organiseren",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "text",
+          "style": "prose",
+          "text": "Organiseert je club een toernooi? Stem de datum en opzet tijdig af met wedstrijdzaken. Alleen toernooien die voldoen aan de eisen voor wedstrijdformule en materiaal tellen mee voor de ranglijst.\n\nVoor jeugdpuntentoernooien staan de afspraken over categorieën, materiaal en puntentelling in de handleiding."
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Mail wedstrijdzaken",
+              "href": "mailto:wedstrijdzaken@knas.nl?subject=Wedstrijd%20organiseren",
+              "style": "secondary",
+              "icon": ""
+            },
+            {
+              "label": "Handleiding jeugdpuntentoernooi (pdf)",
+              "href": "docs/source/handleiding-jeugdpuntentoernooi-2025-2026.pdf",
+              "style": "text",
+              "icon": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "flag",
+          "title": "Scheidsrechters nodig",
+          "text": "Zonder scheidsrechters geen wedstrijd. Moedig ervaren leden aan om te beginnen met jureren bij clubwedstrijden.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "clubs-contact-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Vragen over je club?",
+      "intro": "Over ledenwerving, bestuur, financiën of veiligheid denkt het bondsbureau graag mee, en deelt het voorbeelden van wat bij andere clubs werkt.",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "contacts",
+          "items": [
+            {
+              "label": "Verenigingsondersteuning en algemene vragen",
+              "email": "info@knas.nl"
+            },
+            {
+              "label": "Ledenadministratie",
+              "email": "leden@knas.nl"
+            },
+            {
+              "label": "Opleidingen",
+              "email": "opleidingen@knas.nl"
+            },
+            {
+              "label": "Wedstrijdzaken en ranglijsten",
+              "email": "wedstrijdzaken@knas.nl"
+            },
+            {
+              "label": "Scheidsrechterszaken",
+              "email": "scheidsrechters@knas.nl"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

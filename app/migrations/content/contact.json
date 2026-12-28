@@ -1,0 +1,159 @@
+{
+  "title": "Contact",
+  "description": "Contactgegevens van het bondsbureau van de KNAS in Nieuwegein, per onderwerp.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Over de KNAS",
+      "href": "/over-de-knas"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "mosaic",
+      "crumb": "Contact",
+      "eyebrow": "",
+      "title": "Contact",
+      "intro": "Het bondsbureau in Nieuwegein is het aanspreekpunt voor ledenadministratie, verenigingsondersteuning, wedstrijdorganisatie en materiaal.",
+      "actions": [],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/referees/referees-4.jpg"
+        },
+        {
+          "image": "images/youth/youth-4.jpg"
+        },
+        {
+          "image": "images/referees/referees-7.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "contact-office-title",
+      "menu": "Bondsbureau",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Bondsbureau",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "facts",
+          "stacked": false,
+          "items": [
+            {
+              "title": "Bezoekadres",
+              "text": "Kelvinbaan 48, 3439 MT Nieuwegein"
+            },
+            {
+              "title": "Postadres",
+              "text": "Postbus 2650, 3430 GB Nieuwegein"
+            },
+            {
+              "title": "Telefoon en e-mail",
+              "text": "[06 4234 0974](tel:+31642340974) · [info@knas.nl](mailto:info@knas.nl)"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "contact-topics-title",
+      "menu": "Per onderwerp",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Contact per onderwerp",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "contacts",
+          "items": [
+            {
+              "label": "Algemene vragen en verenigingsondersteuning",
+              "email": "info@knas.nl"
+            },
+            {
+              "label": "Ledenadministratie",
+              "email": "leden@knas.nl"
+            },
+            {
+              "label": "Facturen en declaraties",
+              "email": "facturen@knas.nl"
+            },
+            {
+              "label": "Wedstrijdzaken en ranglijsten",
+              "email": "wedstrijdzaken@knas.nl"
+            },
+            {
+              "label": "Internationale inschrijvingen",
+              "email": "knasinternationaal@knas.nl"
+            },
+            {
+              "label": "Scheidsrechters",
+              "email": "scheidsrechters@knas.nl"
+            },
+            {
+              "label": "Opleidingen",
+              "email": "opleidingen@knas.nl"
+            },
+            {
+              "label": "Pers en media",
+              "email": "media@knas.nl"
+            },
+            {
+              "label": "Website",
+              "email": "webmaster@knas.nl"
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "cta",
+      "anchor": "contact-vacatures-title",
+      "menu": "Vrijwilligerswerk",
+      "style": "closing",
+      "background": "subtle",
+      "eyebrow": "",
+      "title": "Vrijwilligerswerk en vacatures",
+      "text": "De KNAS draait grotendeels op vrijwilligers. We zoeken regelmatig mensen voor het bestuur, commissies of projecten. Ook zonder openstaande vacature horen we graag van je.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Laat van je horen",
+          "href": "mailto:info@knas.nl?subject=Vrijwilligerswerk",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

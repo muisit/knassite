@@ -1,0 +1,286 @@
+{
+  "title": "Wat is schermen?",
+  "description": "Schermen is een snelle, tactische sport voor jong en oud. Lees over de drie wapens en hoe je begint.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Beginnen",
+      "href": "/beginnen"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "wat-is-schermen",
+      "menu": "Wat is schermen?",
+      "style": "mosaic",
+      "crumb": "Starten met schermen",
+      "eyebrow": "Starten met schermen",
+      "title": "Wat is schermen?",
+      "intro": "Een snelle, tactische sport voor jong en oud. Je leert bewegen, aanvallen en verdedigen met een wapen dat bij jou past.",
+      "actions": [
+        {
+          "label": "Vind een club",
+          "href": "/clubs",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Zo werkt een proefles",
+          "href": "/beginnen/eerste-stappen",
+          "style": "secondary",
+          "icon": ""
+        }
+      ],
+      "image": "",
+      "image_alt": "",
+      "image_position": "",
+      "mosaic": [
+        {
+          "image": "images/foil/foil-2.jpg"
+        },
+        {
+          "image": "images/epee/epee-3.jpg"
+        },
+        {
+          "image": "images/sabre/sabre-4.jpg"
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "why-fencing",
+      "menu": "Waarom schermen?",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "3",
+          "items": [
+            {
+              "icon": "zap",
+              "eyebrow": "",
+              "title": "Snelheid en focus",
+              "figure": "",
+              "text": "Elke partij combineert conditie, coördinatie, timing en het lezen van je tegenstander.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "sparkles",
+              "eyebrow": "",
+              "title": "Recreatief of wedstrijd",
+              "figure": "",
+              "text": "Je kunt ontspannen trainen of doorgroeien naar wedstrijden, op je eigen tempo.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "dumbbell",
+              "eyebrow": "",
+              "title": "Fit en alert",
+              "figure": "",
+              "text": "Je werkt aan conditie, coördinatie en kracht terwijl je voortdurend in beweging blijft.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "weapons",
+      "anchor": "weapons-start",
+      "menu": "De drie wapens",
+      "eyebrow": "Kies je stijl",
+      "title": "De drie wapens",
+      "items": [
+        {
+          "name": "Floret",
+          "kind": "Steekwapen",
+          "image": "images/fencing/fencing-08.jpg",
+          "image_alt": "Floret in actie",
+          "lead": "Het floret is een licht steekwapen waarmee je alleen punten scoort met de punt, en alleen op de romp. Bij gelijktijdige treffers bepaalt het 'recht van aanval': degene die het initiatief nam, krijgt het punt. Daardoor draait floret om zuivere techniek en het opbouwen van je aanval.",
+          "highlight_title": "Waarom dit wapen leuk is",
+          "highlight_text": "Floret beloont precisie en een slim opgebouwd spel. Wie graag nadenkt over timing en initiatief, komt hier helemaal tot zijn recht.",
+          "columns": [
+            {
+              "icon": "eye",
+              "title": "Voor beginners",
+              "text": "Floret is de klassieke instap: je leert er de kern van goed schermen, van voetenwerk tot het juiste moment van aanvallen."
+            },
+            {
+              "icon": "zap",
+              "title": "Tactische kracht",
+              "text": "Het recht van aanval traint discipline en overzicht. Je leert je aanval voorbereiden in plaats van er zomaar op los te gaan."
+            }
+          ],
+          "facts": [
+            {
+              "term": "Trefvlak",
+              "value": "Alleen de romp (met elektrisch vest)"
+            },
+            {
+              "term": "Kenmerken",
+              "value": "Technisch · Precisie · Prioriteit"
+            }
+          ]
+        },
+        {
+          "name": "Degen",
+          "kind": "Steekwapen",
+          "image": "images/fencing/fencing-07.jpg",
+          "image_alt": "Degen in actie",
+          "lead": "De degen is het zwaarste van de drie wapens en heeft het hele lichaam als trefvlak, van masker tot voet. Er is geen recht van aanval: wie als eerste raakt, scoort. Raken beide schermers vrijwel tegelijk, dan krijgen ze allebei een punt.",
+          "highlight_title": "Waarom dit wapen leuk is",
+          "highlight_text": "Degen voelt eerlijk en direct: elk raak punt telt, ongeacht wie begon. Dat maakt het geduldige, tactische spel juist zo bevredigend.",
+          "columns": [
+            {
+              "icon": "eye",
+              "title": "Voor beginners",
+              "text": "Doordat alles telt en er geen voorrangsregel is, snap je de regels meteen en kun je vanaf het begin je eigen plan volgen."
+            },
+            {
+              "icon": "zap",
+              "title": "Tactische kracht",
+              "text": "Degen draait om afstand, geduld en het uitlokken van fouten. Eén goed getimede counter kan een heel punt beslissen."
+            }
+          ],
+          "facts": [
+            {
+              "term": "Trefvlak",
+              "value": "Het gehele lichaam (inclusief masker en voeten)"
+            },
+            {
+              "term": "Kenmerken",
+              "value": "Vrij trefvlak · Duels · Geen prioriteit"
+            }
+          ]
+        },
+        {
+          "name": "Sabel",
+          "kind": "Slag- en steekwapen",
+          "image": "images/fencing/fencing-05.jpg",
+          "image_alt": "Sabel in actie",
+          "lead": "De sabel is het snelste wapen: je scoort niet alleen met de punt, maar ook met de snijkant van de kling. Het trefvlak is alles boven de gordel, inclusief armen en hoofd. Net als bij floret geldt het recht van aanval, maar dan in razend tempo.",
+          "highlight_title": "Waarom dit wapen leuk is",
+          "highlight_text": "Sabel is explosief en spectaculair. Wie houdt van tempo, durf en snelle beslissingen, voelt zich hier meteen thuis.",
+          "columns": [
+            {
+              "icon": "eye",
+              "title": "Voor beginners",
+              "text": "De actie is direct zichtbaar en aanstekelijk: aanvallen, pareren en overnemen volgen elkaar in hoog tempo op."
+            },
+            {
+              "icon": "zap",
+              "title": "Tactische kracht",
+              "text": "Sabel vraagt om lef en scherpe keuzes. Initiatief nemen en het juiste moment kiezen is vaak het verschil tussen winst en verlies."
+            }
+          ],
+          "facts": [
+            {
+              "term": "Trefvlak",
+              "value": "Alles boven de gordel (romp, armen, hoofd/masker)"
+            },
+            {
+              "term": "Kenmerken",
+              "value": "Snelheid · Agressie · Tactiek"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "first-steps-title",
+      "menu": "Je eerste keer",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "plain",
+      "eyebrow": "Je eerste keer",
+      "title": "Je begint goed begeleid",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "text",
+          "style": "prose",
+          "text": "Een trainer legt rustig uit hoe je beweegt en oefent. Je gebruikt materiaal van de club en bouwt stap voor stap vertrouwen op.\n\nBij een proefles oefen je eerst met bewegen en afstand houden, daarna probeer je een eenvoudige aanval en verdediging.\n\nSportkleding is meestal genoeg voor de eerste keer. Vraag bij de club welke schoenen en kleding handig zijn."
+        },
+        {
+          "type": "buttons",
+          "items": [
+            {
+              "label": "Bekijk de eerste stappen",
+              "href": "/beginnen/eerste-stappen",
+              "style": "secondary",
+              "icon": ""
+            },
+            {
+              "label": "Zoek een club",
+              "href": "/clubs",
+              "style": "text",
+              "icon": ""
+            },
+            {
+              "label": "Bekijk de veelgestelde vragen",
+              "href": "/beginnen/veelgestelde-vragen",
+              "style": "text",
+              "icon": ""
+            }
+          ]
+        }
+      ],
+      "split": "reverse",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "eye",
+          "title": "Goed om te weten",
+          "text": "De meeste clubs bieden materiaal aan voor beginners. Je hoeft dus niet meteen zelf een masker of wapen te kopen.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "anchor": "next-step-title",
+      "menu": "",
+      "style": "next",
+      "background": "inverse",
+      "eyebrow": "Volgende stap",
+      "title": "Ontdek een club bij jou in de buurt",
+      "text": "Zoek op plaats of postcode en neem contact op voor een proefles.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Vind een club",
+          "href": "/clubs",
+          "style": "primary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

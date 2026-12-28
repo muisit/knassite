@@ -76,77 +76,14 @@ return [
             'title' => 'Koninklijke Nederlandse Algemene Schermbond',
             'description' => 'De KNAS is de bond voor de schermsport in Nederland. Vind een schermclub, wedstrijden, ranglijsten en nieuws over floret, degen en sabel.',
         ],
-        'schermen' => [
-            'title' => 'Wat is schermen?',
-            'description' => 'Schermen is een snelle, tactische sport voor jong en oud. Lees over de drie wapens en hoe je begint.',
-        ],
-        'eerste-stappen' => [
-            'title' => 'Proefles en eerste stappen',
-            'description' => 'Zo ziet je eerste keer schermen eruit: van proefles tot lid worden bij een club.',
-        ],
-        'veelgestelde-vragen' => [
-            'title' => 'Veelgestelde vragen',
-            'description' => 'Antwoorden op veelgestelde vragen over beginnen met schermen, kosten, materiaal en leeftijd.',
-        ],
         'verenigingen' => ['title' => 'Vind een club', 'description' => 'Zoek een schermvereniging bij jou in de buurt op plaats, postcode of clubnaam.'],
-        'wedstrijden-overzicht' => ['title' => 'Wedstrijden', 'description' => 'Wedstrijden vinden, je goed voorbereiden en de regels kennen.'],
         'wedstrijden' => [
             'title' => 'Wedstrijdkalender',
             'description' => 'Alle Nederlandse schermwedstrijden van de komende twaalf maanden, te filteren op wapen, soort en maand.',
         ],
-        'wedstrijden-nk' => [
-            'title' => 'Nederlandse kampioenschappen',
-            'description' => 'De Nederlandse kampioenschappen schermen voor jeugd, senioren en veteranen in de komende twaalf maanden.',
-        ],
-        'wedstrijdinformatie' => [
-            'title' => 'Voorbereiden op een wedstrijd',
-            'description' => 'Wat je moet regelen en meenemen voor een schermwedstrijd, en hoe een wedstrijddag verloopt.',
-        ],
-        'wedstrijdregels' => [
-            'title' => 'Wedstrijdreglement',
-            'description' => 'De regels op de loper samengevat: partijduur, treffers per wapen, kaarten, passiviteit, leeftijdscategorieën en materiaaleisen.',
-        ],
-        'scheidsrechters' => ['title' => 'Scheidsrechters', 'description' => 'Wat een scheidsrechter doet en hoe je scheidsrechter wordt bij de KNAS.'],
-        'ranglijsten' => ['title' => 'Ranglijsten', 'description' => 'De nationale KNAS-ranglijsten per wapen en leeftijdscategorie.'],
-        'opleidingen' => [
-            'title' => 'Trainer worden',
-            'description' => 'De trainersopleidingen van de KNAS, van assistent op de club tot topsportcoach (TCS1 tot en met TCS5).',
-        ],
-        'voor-clubs' => ['title' => 'Voor clubs', 'description' => 'Informatie voor bestuurders, trainers en vrijwilligers van schermverenigingen.'],
-        'clubs-ledenadministratie' => ['title' => 'Ledenadministratie', 'description' => 'Leden aanmelden, wijzigen en overschrijven via OnzeRelaties.'],
-        'clubs-oprichten' => ['title' => 'Een club oprichten', 'description' => 'Zo richt je een nieuwe schermvereniging of nevenvestiging op.'],
-        'clubs-documenten' => ['title' => 'Documenten en formulieren', 'description' => 'Reglementen, beleid en handleidingen voor schermverenigingen.'],
-        'clubs-veilig' => [
-            'title' => 'Vrijwilligers, veiligheid en inclusie',
-            'description' => 'Een veilige en open sportomgeving: vrijwilligers, gedragsafspraken en rolstoelschermen.',
-        ],
-        'over-knas' => [
-            'title' => 'Over de KNAS',
-            'description' => 'De Koninklijke Nederlandse Algemene Schermbond is sinds 1908 de bond voor de schermsport in Nederland.',
-        ],
-        'bestuur' => ['title' => 'Bestuur en commissies', 'description' => 'Het bestuur en de commissies van de KNAS.'],
+        // Alleen gebruikt als de database niet bereikbaar is; anders gelden titel en omschrijving uit het beheer.
+        'wedstrijden-nk' => ['title' => 'Nederlandse kampioenschappen', 'description' => 'De Nederlandse kampioenschappen schermen.'],
         'nieuws' => ['title' => 'Nieuws', 'description' => 'Het laatste nieuws uit de Nederlandse schermsport: uitslagen, kampioenschappen, jeugd en de bond.'],
-        'contact' => ['title' => 'Contact', 'description' => 'Contactgegevens van het bondsbureau van de KNAS in Nieuwegein, per onderwerp.'],
-        'meldpunt' => [
-            'title' => 'Meldpunt Veilige Sport',
-            'description' => 'Informatie en contact voor meldingen over ongewenst gedrag en integriteit binnen de schermsport.',
-        ],
-        'topsport' => [
-            'title' => 'Topsport',
-            'description' => 'De weg van talent naar de internationale top: talentprogramma, selectie en internationale wedstrijden.',
-        ],
-        'topsport-talent' => ['title' => 'Talentprogramma', 'description' => 'Het talentprogramma van de KNAS: begeleidingsteams per wapen, intake en kosten.'],
-        'topsport-titels' => [
-            'title' => 'Titeltoernooien en selectie',
-            'description' => 'Internationale titeltoernooien en hoe de KNAS bepaalt wie Nederland vertegenwoordigt.',
-        ],
-        'topsport-aanmelden' => ['title' => 'Internationaal aanmelden', 'description' => 'Zo schrijf je je via de KNAS in voor internationale wedstrijden.'],
-        'ereleden' => ['title' => 'Ereleden en leden van verdienste', 'description' => 'Ereleden en leden van verdienste van de KNAS.'],
-        'lidmaatschap' => ['title' => 'Lidmaatschap en tarieven', 'description' => 'Wat het lidmaatschap van de KNAS inhoudt en wat het kost.'],
         'not-found' => ['title' => 'Pagina niet gevonden', 'description' => 'Deze pagina bestaat niet (meer).'],
-        'privacy' => [
-            'title' => 'Privacy op deze website',
-            'description' => 'Wat de website van de KNAS wel en niet met je gegevens doet: geen cookies, geen tracking.',
-        ],
     ],
 ];

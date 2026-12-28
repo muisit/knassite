@@ -1,0 +1,421 @@
+{
+  "title": "Titeltoernooien en selectie",
+  "description": "Internationale titeltoernooien en hoe de KNAS bepaalt wie Nederland vertegenwoordigt.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Topsport",
+      "href": "/topsport"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Titeltoernooien en selectie",
+      "eyebrow": "",
+      "title": "Titeltoernooien en selectie",
+      "intro": "Welke internationale titeltoernooien er in seizoen 2026-2027 zijn, en hoe de KNAS bepaalt wie Nederland vertegenwoordigt. De regels komen uit het Handboek Schermer.",
+      "actions": [],
+      "image": "images/fencing/fencing-08.jpg",
+      "image_alt": "Floretschermers in een partij",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "titels-calendar-title",
+      "menu": "Kalender",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Titeltoernooien 2026-2027",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "table",
+          "caption": "Internationale titeltoernooien in seizoen 2026-2027",
+          "head": "Toernooi | Datum | Plaats",
+          "rows": [
+            "EK cadetten en junioren | 7–14 februari 2027 | Rome, Italië",
+            "WK cadetten en junioren | 9–17 april 2027 | Tallinn, Estland",
+            "EK U23 | 28 april–1 mei 2027 | Podgorica, Montenegro",
+            "EK veteranen individueel | 6–9 mei 2027 | Skopje, Noord-Macedonië",
+            "EK senioren | 29 mei–9 juni 2027 | Istanbul, Turkije",
+            "WK senioren | 20–28 juli 2027 | Tasjkent, Oezbekistan",
+            "Universiade | 1–12 augustus 2027 | Chungcheong, Zuid-Korea"
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "In 2027 zijn er geen Jeugd Olympische Spelen, Olympische Spelen of EK veteranen voor teams."
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "titels-youth-title",
+      "menu": "Cadetten en junioren",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Cadetten en junioren: EK en WK",
+      "intro": "Je wordt geselecteerd op je ontwikkeling en je resultaten op de aangewezen kwalificatietoernooien, niet op een plek op de Nederlandse ranglijst.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "3",
+          "items": [
+            {
+              "icon": "target",
+              "eyebrow": "",
+              "title": "Het niveau",
+              "figure": "",
+              "text": "Je hebt een zeer grote kans om door de poule te komen en een reële kans om de eerste eliminatie te winnen. Vooral je niveau in het internationale veld telt.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "list-checks",
+              "eyebrow": "",
+              "title": "Voorwaarden",
+              "figure": "",
+              "text": "",
+              "checks": [
+                "Minimaal drie aangewezen kwalificatietoernooien",
+                "Een getekende sportersovereenkomst en intakeformulier",
+                "De Nederlandse nationaliteit"
+              ],
+              "links": []
+            },
+            {
+              "icon": "users",
+              "eyebrow": "",
+              "title": "Startplaatsen per wapen",
+              "figure": "",
+              "text": "**EK:** vier cadetten en vier junioren, plus een equipe in beide categorieën.\n\n**WK:** vier junioren en drie cadetten. Alleen de junioren hebben een equipe.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Volledige deelname aan het programma geeft geen automatisch recht op selectie, ook niet als er plaatsen over zijn."
+        },
+        {
+          "type": "subheading",
+          "title": "Meer weten",
+          "spaced": true
+        },
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Welke kwalificatietoernooien tellen?",
+              "answer": "Het begeleidingsteam van je wapen wijst ze aan in de [kwalificatiekalender](/topsport/talentprogramma).\n\n**Junioren:** de meeste kwalificatietoernooien zijn Junior World Cups.\n\n**Cadetten:** wil je ook naar het EK of WK voor junioren, dan laat je op een aantal juniorentoernooien zien dat je dat niveau hebt.",
+              "source": ""
+            },
+            {
+              "question": "Wat wordt nog meer meegewogen?",
+              "answer": "Potentieel, ontwikkeling tijdens het seizoen, gedrag op en rond toernooien, mentale weerbaarheid en coachbaarheid, inzet in het programma, blessures en fitheid, en kwaliteiten in het equipeschermen.",
+              "source": ""
+            },
+            {
+              "question": "Hoe werkt de equipe?",
+              "answer": "Ben je geselecteerd voor de individuele wedstrijd én de equipe, dan is meedoen aan de equipe verplicht; wie weigert, verliest ook de individuele plek. Om een equipe compleet te maken kunnen één of twee extra schermers worden geselecteerd die het programma volgden en minimaal één keer door de voorronde kwamen.",
+              "source": ""
+            },
+            {
+              "question": "Kan ik een afwijkend programma volgen?",
+              "answer": "Ja, in bijzondere gevallen, bijvoorbeeld als je in het buitenland woont, een deel van het seizoen hebt gemist of je voor meerdere categorieën wilt kwalificeren. Sterke cadetten kunnen ook bij de junioren worden aangewezen. Dit spreek je af met het begeleidingsteam en de manager topsport.",
+              "source": ""
+            },
+            {
+              "question": "Wat kost het?",
+              "answer": "Reis, verblijf en inschrijving zijn voor eigen rekening; de KNAS schiet het inschrijfgeld voor en betaalt de aangewezen coach.",
+              "source": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "titels-u23-title",
+      "menu": "U23",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "EK U23",
+      "intro": "Er zijn drie routes, in deze volgorde van voorrang:",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Senioren wereldbekercircuit",
+              "text": "Je schermt een volledig seniorenprogramma en bent nog geen 23 jaar."
+            },
+            {
+              "eyebrow": "",
+              "title": "U23-circuit",
+              "text": "1500 punten op de U23-ranglijst en minimaal drie kwalificatietoernooien. Vanaf 1200 punten kan het met een gemotiveerde voordracht van het begeleidingsteam."
+            },
+            {
+              "eyebrow": "",
+              "title": "Junioren wereldbekercircuit",
+              "text": "Je schermt een volledig juniorenprogramma en hebt 2000 punten op de juniorenranglijst, met minimaal drie kwalificatietoernooien."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Kosten zijn voor eigen rekening. De KNAS wijst geen coach aan, tenzij het bestuur anders besluit."
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "titels-senior-title",
+      "menu": "Senioren",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Senioren: EK en WK",
+      "intro": "Bij de senioren telt je plek op de Nederlandse seniorenranglijst.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "3",
+          "items": [
+            {
+              "icon": "award",
+              "eyebrow": "",
+              "title": "Direct geselecteerd",
+              "figure": "2500 punten",
+              "text": "Op de seniorenranglijst tot en met 30 april 2027. Zijn het er meer dan vier, dan beslist de wereldranglijst.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "user-check",
+              "eyebrow": "",
+              "title": "Met voordracht",
+              "figure": "1200 punten",
+              "text": "Plus minimaal twee wereldbekers waarin je door de voorronde kwam, en een voordracht van de manager topsport.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "users",
+              "eyebrow": "",
+              "title": "Startplaatsen per wapen",
+              "figure": "4 + 1 team",
+              "text": "Maximaal vier schermers per wapen in de individuele wedstrijd en één team.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "Het EK valt dit jaar samen met de European Games."
+        },
+        {
+          "type": "subheading",
+          "title": "Meer weten",
+          "spaced": true
+        },
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "Hoe wordt de equipe samengesteld?",
+              "answer": "Zijn er plaatsen over, dan kan de manager topsport een schermer met minimaal 1200 punten voordragen voor de equipe. Dat geeft geen recht op de individuele wedstrijd.\n\nBij heren degen zitten de beste drie in het team. De vierde wordt gekozen door de manager topsport en het bestuurslid topsport, op basis van trainingsinzet en betrokkenheid.",
+              "source": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "titels-other-title",
+      "menu": "Overige",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Overige titeltoernooien",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "accordion",
+          "title": "",
+          "exclusive": false,
+          "items": [
+            {
+              "question": "EK voor clubs",
+              "answer": "Er is geen selectie: de winnaar van het NK Equipe mag, of anders de verliezend finalist. De club meldt zich zelf aan en regelt zo nodig zelf een scheidsrechter.",
+              "source": ""
+            },
+            {
+              "question": "EK veteranen",
+              "answer": "Je hebt 1000 punten nodig (750 in de hoogste leeftijdscategorie), of deelname aan minimaal vijf wedstrijden op de ranglijst met 100 punten.",
+              "source": ""
+            },
+            {
+              "question": "Universiade",
+              "answer": "Voor studenten aan een hbo of universiteit, of wie in 2026 of 2027 is afgestudeerd, geboren tussen 1999 en 2009. Je hebt 2000 punten nodig op de senioren- of juniorenranglijst. Meld je ambitie vóór 1 januari 2027 bij de manager topsport. De kosten zijn voor eigen rekening.",
+              "source": ""
+            },
+            {
+              "question": "Olympische Spelen 2028",
+              "answer": "De kwalificatie start op 1 mei 2027 en volgt de regels van de FIE en NOC*NSF. Het Olympisch kwalificatietoernooi wordt in april 2028 verwacht; NOC*NSF vraagt daarvoor minimaal één top-8 op een World Cup of Grand Prix.",
+              "source": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "titels-process-title",
+      "menu": "Selectieproces",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo verloopt de selectie",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Voorstel",
+              "text": "Het begeleidingsteam doet een voorstel."
+            },
+            {
+              "eyebrow": "",
+              "title": "Toetsing",
+              "text": "De manager topsport en het bestuurslid topsport toetsen het voorstel."
+            },
+            {
+              "eyebrow": "",
+              "title": "Besluit",
+              "text": "Het bestuur maakt de selectie definitief."
+            },
+            {
+              "eyebrow": "",
+              "title": "Bekendmaking",
+              "text": "Alle schermers krijgen een e-mail."
+            },
+            {
+              "eyebrow": "",
+              "title": "Inschrijving",
+              "text": "KNAS Internationaal schrijft de selectie in."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "**Niet eens met de selectie?** Teken binnen twee dagen na de bekendmaking schriftelijk beroep aan bij het bestuurslid topsport."
+        },
+        {
+          "type": "subheading",
+          "title": "Belangrijke data 2026-2027",
+          "spaced": true
+        },
+        {
+          "type": "table",
+          "caption": "Belangrijke data voor de selectie per titeltoernooi",
+          "head": "Toernooi | Laatste wedstrijddag | Selectie bekend | Beroep tot",
+          "rows": [
+            "EK cadetten en junioren | 20 december | 5 januari | 7 januari",
+            "WK cadetten en junioren | 24 januari* | 15 februari | 17 februari",
+            "EK U23 | 7 maart | 23 maart | 25 maart"
+          ]
+        },
+        {
+          "type": "text",
+          "style": "note",
+          "text": "* Sabel cadetten: 31 januari."
+        },
+        {
+          "type": "link",
+          "label": "Selectie-eisen in het Handboek Schermer (pdf)",
+          "href": "docs/topsport/extract-handboek-schermer-selectie-eisen.pdf",
+          "icon": "file-text"
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

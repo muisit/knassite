@@ -1,0 +1,298 @@
+{
+  "title": "Een club oprichten",
+  "description": "Zo richt je een nieuwe schermvereniging of nevenvestiging op.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Voor clubs",
+      "href": "/voor-clubs"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Een club oprichten",
+      "eyebrow": "",
+      "title": "Een club oprichten",
+      "intro": "Schermen is nog niet overal in Nederland te beoefenen. Wil je schermen naar jouw regio brengen? De KNAS ondersteunt nieuwe verenigingen en nevenvestigingen met advies, en waar mogelijk met organisatorische en financiële hulp.",
+      "actions": [
+        {
+          "label": "Bespreek je plan",
+          "href": "mailto:info@knas.nl?subject=Een%20club%20oprichten",
+          "style": "primary",
+          "icon": ""
+        }
+      ],
+      "image": "images/fencing/fencing-10.jpg",
+      "image_alt": "Trainers en een schermer langs de loper tijdens een toernooi",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "oprichten-routes-title",
+      "menu": "Twee manieren",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Twee manieren om te beginnen",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "cards",
+          "columns": "2",
+          "items": [
+            {
+              "icon": "sprout",
+              "eyebrow": "",
+              "title": "Een nieuwe vereniging",
+              "figure": "",
+              "text": "Je start een zelfstandige club met een eigen bestuur, leden en trainingsaanbod.",
+              "checks": [],
+              "links": []
+            },
+            {
+              "icon": "git-branch",
+              "eyebrow": "",
+              "title": "Een nevenvestiging",
+              "figure": "",
+              "text": "Een bestaande club start op een nieuwe locatie. Je bouwt voort op een organisatie, trainers en materiaal die er al zijn.",
+              "checks": [],
+              "links": []
+            }
+          ]
+        },
+        {
+          "type": "subheading",
+          "title": "Voorbeeld: een hoofdvestiging met nevenvestigingen",
+          "spaced": true
+        },
+        {
+          "type": "text",
+          "style": "spaced",
+          "text": "Een club in de regio Zutphen werkte een plan uit om schermen naar omliggende plaatsen te brengen. De opzet:"
+        },
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": true,
+          "items": [
+            "Eén club is de hoofdvestiging en start nevenvestigingen in plaatsen op 15 tot 25 km afstand",
+            "Een beginnerscursus start zodra zich ongeveer 10 deelnemers hebben aangemeld",
+            "Trainers in opleiding geven les op de nevenvestiging",
+            "Een ervaren hoofdtrainer zorgt voor kennis, lesmateriaal, schermmateriaal en promotie",
+            "Het plan rekende met groei van 15 naar 25 leden per vestiging in drie jaar"
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "oprichten-needs-title",
+      "menu": "Wat heb je nodig?",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Wat heb je nodig?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": true,
+          "items": [
+            "Een initiatiefgroep en een bestuur",
+            "Een geschikte zaal met vaste trainingstijden",
+            "Een gekwalificeerde trainer",
+            "Materiaal waarmee beginners kunnen oefenen",
+            "Statuten en een ledenadministratie",
+            "Aansluiting bij de KNAS"
+          ]
+        },
+        {
+          "type": "link",
+          "label": "Bekijk de trainersopleidingen",
+          "href": "/voor-clubs/trainersopleidingen",
+          "icon": ""
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "map-pin",
+          "title": "Wat is een witte vlek?",
+          "text": "Een regio waar mensen weinig mogelijkheden hebben om te schermen: er is geen club in de buurt, of het bestaande aanbod is te klein om nieuwe groepen te ontvangen.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "wvp-steps-title",
+      "menu": "Witte Vlekkenplan",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "Witte Vlekkenplan",
+      "title": "Van idee naar aanbod",
+      "intro": "Het doel is niet alleen een nieuwe club starten, maar een bereikbaar sportaanbod opbouwen dat ook na het eerste seizoen blijft bestaan.",
+      "intro_spaced": true,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Breng de regio in kaart",
+              "text": "Welke plaatsen, scholen, sportaccommodaties en verenigingen zijn al actief? Kijk ook naar reistijd, mogelijke deelnemers en bestaande sportinitiatieven."
+            },
+            {
+              "eyebrow": "",
+              "title": "Vorm een initiatiefgroep",
+              "text": "Betrek een trainer, enkele vrijwilligers en een accommodatiepartner. Een bestaande schermvereniging, school of gemeente kan meedenken of meehelpen."
+            },
+            {
+              "eyebrow": "",
+              "title": "Start klein",
+              "text": "Begin met een kennismakingsreeks, clinics of een vaste trainingsavond. Meet de belangstelling voordat je vaste kosten en verplichtingen aangaat."
+            },
+            {
+              "eyebrow": "",
+              "title": "Regel kwaliteit en veiligheid",
+              "text": "Zorg voor bevoegde begeleiding, passend materiaal, een veilige sportomgeving, duidelijke afspraken en een haalbare vrijwilligersplanning."
+            },
+            {
+              "eyebrow": "",
+              "title": "Bouw aan continuïteit",
+              "text": "Maak afspraken over ledenadministratie, contributie, zaalhuur, trainers en materiaal, en over doorgroei naar een zelfstandige vereniging of nevenvestiging."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "wvp-plan-title",
+      "menu": "Wat staat in een plan?",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Wat staat er in een plan?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": false,
+          "items": [
+            "De regio en de doelgroep",
+            "Het verwachte aantal deelnemers en hoe zij instromen",
+            "Locatie, trainingsmomenten en benodigd materiaal",
+            "Trainers, begeleiding en vrijwilligers",
+            "Een begroting met zaalhuur, materiaal, contributie en promotie",
+            "De planning van de eerste kennismaking en het eerste seizoen",
+            "Afspraken over evaluatie en doorgroei"
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "handshake",
+          "title": "Samenwerken aan groei",
+          "text": "Een bestaande club kan een nieuw initiatief ondersteunen met kennis, materiaal, administratie en trainers. De initiatiefgroep hoeft dan niet alles vanaf dag één alleen te dragen.\n\nLeg vooraf vast wie de zaal regelt, wie de lessen geeft, hoe de ledenadministratie loopt en wanneer je samen evalueert.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "anchor": "wvp-start-title",
+      "menu": "",
+      "style": "closing",
+      "background": "none",
+      "eyebrow": "",
+      "title": "De eerste stap",
+      "text": "Plan een gesprek met de betrokken club(s), trainer(s) en de locatiepartner. Werk daarna een plan van één pagina uit met doelgroep, aanbod, kosten, verantwoordelijkheden en een startdatum. Wij denken graag mee over de mogelijkheden en de actuele ondersteuning.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Neem contact op",
+          "href": "mailto:info@knas.nl?subject=Witte%20Vlekkenplan",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "oprichten-docs-title",
+      "menu": "",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "narrow",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Lees verder",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "documents",
+          "items": [
+            {
+              "label": "Algemeen Reglement 2025",
+              "href": "docs/policy/algemeen-reglement-2025.pdf",
+              "type": ""
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    }
+  ]
+}

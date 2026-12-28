@@ -1,15 +1,16 @@
 # KNAS-website (PHP)
 
 Website van de Koninklijke Nederlandse Algemene Schermbond. PHP 8.3, zonder framework,
-Composer, Node of bouwstap: de bestanden in deze map zijn de site. Onder `/admin` zit een beheerdeel
-met een database; de publieke site werkt zonder.
+Composer, Node of bouwstap. Onder `/admin` zit een beheerdeel. De inhoud van een deel van de pagina's
+staat in de database; de overige pagina's en de gesynchroniseerde onderdelen werken zonder.
 
 Opzet en ontwerpkeuzes: [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md).
 
 ## Vereisten
 
 - PHP 8.3 of nieuwer met `json` en `openssl`
-- Voor het beheer: MariaDB, `pdo_mysql`, `mbstring`, uitgaande mail en HTTPS
+- Voor uploaden: `fileinfo`, `gd` en bij voorkeur `exif` (anders kunnen telefoonfoto's gekanteld staan)
+- Voor het beheer en de pagina's uit de database: MariaDB, `pdo_mysql`, `mbstring`, uitgaande mail en HTTPS
 - Aanbevolen voor de synchronisatie: `curl` en `gd` (zonder `gd` worden nieuwsfoto's niet verkleind)
 - Apache met `mod_rewrite` en `.htaccess` (of nginx, zie hieronder)
 - Cron
@@ -19,7 +20,9 @@ Opzet en ontwerpkeuzes: [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md).
 1. Zet de hele map op de server, bij voorkeur buiten de webroot.
 2. Laat de webroot (document root) naar `public/` wijzen.
 3. De gebruiker waaronder cron draait moet kunnen schrijven in `var/`, `public/images/news/`
-   en `public/docs/topsport/`. De webserver hoeft alleen te lezen.
+   en `public/docs/topsport/`. De webserver moet kunnen schrijven in `public/uploads/`, en hoeft de rest
+   alleen te lezen. Zet in de PHP-instellingen `upload_max_filesize` op 20M en `post_max_size` op 22M
+   (met minder kun je alleen kleinere bestanden uploaden).
 4. Zet de synchronisatie in cron, vier keer per dag:
 
    ```cron
@@ -39,6 +42,9 @@ De `.htaccess`-bestanden in de andere mappen schermen die af (alleen Apache).
 ```nginx
 root /pad/naar/knassite/public;
 index index.php;
+client_max_body_size 22m;
+# Bestanden van gebruikers nooit uitvoeren.
+location ^~ /uploads/ { try_files $uri =404; add_header X-Content-Type-Options nosniff; }
 location / { try_files $uri /index.php$is_args$args; }
 location = /index.php {
     include fastcgi_params;
@@ -52,7 +58,14 @@ location = /index.php {
 Sla de opgehaalde gegevens over, anders overschrijf je die op de server:
 
 ```sh
-rsync -av --chmod=D755,F644 --exclude=.git --exclude='/docker*' --exclude='/var/data' --exclude='/config/config.php' --exclude='*-actueel.pdf' ./ server:/pad/naar/knassite/
+rsync -av --chmod=D755,F644 --exclude=.git --exclude='/docker*' --exclude='/var/data' --include='/public/uploads/.htaccess' --exclude='/public/uploads/*' --exclude='/config/config.php' --exclude='*-actueel.pdf' ./ server:/pad/naar/knassite/
+```
+
+Rsync verwijdert op de server niets. Een sjabloon dat naar de database is verhuisd, moet daar wel weg,
+anders blijft de site het oude tonen:
+
+```sh
+rsync -av --delete --chmod=D755,F644 templates/pages/ server:/pad/naar/knassite/templates/pages/
 ```
 
 ## Lokaal draaien
@@ -71,7 +84,7 @@ docker compose down          # stoppen; met -v wordt ook de database gewist
 De site staat op <http://localhost:8080>, de database op poort 3307. Andere poorten of een andere
 gebruiker dan 1000 geef je mee met `WEB_PORT`, `DB_PORT`, `MAIL_PORT`, `HOST_UID` en `HOST_GID`.
 
-Alleen de publieke site kan ook zonder Docker:
+Zonder Docker en database kan ook; de pagina's uit de database tonen dan een foutmelding:
 
 ```sh
 php -S localhost:8000 -t public public/index.php
@@ -79,10 +92,15 @@ php -S localhost:8000 -t public public/index.php
 
 ## Database
 
-Alleen het beheer gebruikt een database (zie [doc/CMS-PLAN.md](doc/CMS-PLAN.md)). Op de server:
+Het beheer en de pagina's met inhoud uit de database gebruiken MariaDB (zie
+[doc/CMS-PLAN.md](doc/CMS-PLAN.md) en [doc/CMS-PLAN-PAGINAS.md](doc/CMS-PLAN-PAGINAS.md)). Op de server:
 
 1. Kopieer `config/config.example.php` naar `config/config.php` en vul de databasegegevens in.
 2. Maak of werk de tabellen bij: `php bin/migrate.php` (opnieuw na elke uitrol met nieuwe migraties).
+
+Zet een migratie een pagina om naar de database, draai `migrate.php` dan direct na het kopiëren van de
+bestanden. Tot die tijd toont de pagina een foutmelding. Maak een dagelijkse dump van de database:
+de inhoud van die pagina's staat niet in git. Neem ook `public/uploads/` mee in de reservekopie.
 
 Een gebruiker voor `/admin` maak je op de commandoregel:
 
@@ -100,12 +118,15 @@ In Docker zet je er `docker compose exec php php /var/www/knassite/` voor, in pl
 
 | Wat | Waar |
 |---|---|
-| Teksten van een pagina | `templates/pages/<pagina>.php` |
+| Teksten van de inhoudspagina's | in het beheer, onder `/admin/pages` |
+| Foto's en bestanden uploaden | in het beheer, onder `/admin/media` |
+| Koppen en vaste teksten van startpagina, nieuws, kalender en clubzoeker | in het beheer, onder `/admin/pages` |
+| Filters, meldingen en knoppen op die pagina's | `templates/pages/<pagina>.php` |
 | Welk adres bij welke pagina hoort, titels en omschrijvingen | `app/data/routes.php` |
 | Menu, footer, contactgegevens | `app/data/navigation.php` |
-| Clubs | `app/data/clubs.php` |
-| Wedstrijden die niet op Nahouw staan | `app/data/extra-tournaments.php` |
-| Redactionele nieuwsberichten | `app/data/editorial-news.php` |
+| Clubs | in het beheer, onder `/admin/lists/clubs` |
+| Wedstrijden die niet op Nahouw staan | in het beheer, onder `/admin/lists/tournaments` |
+| Eigen nieuwsberichten | in het beheer, onder `/admin/lists/news` |
 | Vormgeving | `public/assets/css/site.css` |
 | Interactie | `public/assets/js/` |
 

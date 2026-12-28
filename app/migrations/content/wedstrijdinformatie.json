@@ -1,0 +1,262 @@
+{
+  "title": "Voorbereiden op een wedstrijd",
+  "description": "Wat je moet regelen en meenemen voor een schermwedstrijd, en hoe een wedstrijddag verloopt.",
+  "crumbs": [
+    {
+      "label": "Home",
+      "href": "/"
+    },
+    {
+      "label": "Wedstrijden",
+      "href": "/wedstrijden"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "header",
+      "anchor": "",
+      "menu": "",
+      "style": "media",
+      "crumb": "Voorbereiden op een wedstrijd",
+      "eyebrow": "",
+      "title": "Voorbereiden op een wedstrijd",
+      "intro": "Je eerste wedstrijd of je honderdste: zo kom je goed voorbereid op de loper.",
+      "actions": [
+        {
+          "label": "Bekijk de wedstrijdkalender",
+          "href": "/wedstrijden/kalender",
+          "style": "primary",
+          "icon": ""
+        }
+      ],
+      "image": "images/fencing/fencing-05.jpg",
+      "image_alt": "Sabelschermers in een partij",
+      "image_position": "",
+      "mosaic": []
+    },
+    {
+      "type": "section",
+      "anchor": "steps-title",
+      "menu": "Zo doe je mee",
+      "layout": "normal",
+      "background": "none",
+      "tight": true,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo doe je mee",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "steps",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Kies een wedstrijd",
+              "text": "In de kalender zie je per wedstrijd het wapen, de soort en tot wanneer je kunt inschrijven."
+            },
+            {
+              "eyebrow": "",
+              "title": "Schrijf je op tijd in",
+              "text": "Open de wedstrijd en volg de inschrijving van de organisator. Na de sluitingsdatum kan het meestal niet meer."
+            },
+            {
+              "eyebrow": "",
+              "title": "Lees de uitnodiging",
+              "text": "Daarin staan het programma, de categorieën, de aanmeldtijd en de eisen aan je materiaal."
+            },
+            {
+              "eyebrow": "",
+              "title": "Kom op tijd",
+              "text": "Meld je bij de wedstrijdtafel en laat je materiaal controleren als daarom gevraagd wordt."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "checklist-title",
+      "menu": "Wat neem je mee?",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Wat neem je mee?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "checks",
+          "icon": "check",
+          "split": true,
+          "items": [
+            "Kleding en bescherming: masker, vest, ondervest, borstplaat, handschoen, schermbroek en kniekousen",
+            "Twee werkende wapens en twee fils de corps (lichaamskabels), één in gebruik en één reserve",
+            "Floret: een apart masker met geleidende keellap, een lamé (elektrisch vest) en een fil de masque (maskerkabel)",
+            "Degen: geen lamé of fil de masque nodig; degen en fil de corps zijn voldoende",
+            "Sabel: een lamé, elektrisch masker en manchette (manchet); de fil de masque verbindt het masker",
+            "Je schermpaspoort als de wedstrijd daarom vraagt",
+            "Water, eten en iets warms voor tussen de partijen"
+          ]
+        },
+        {
+          "type": "link",
+          "label": "Bekijk de FIE-materiaaleisen (pdf)",
+          "href": "https://static.fie.org/uploads/40/204156-book%20material%20August%202026%20ang.pdf",
+          "icon": "file-text"
+        }
+      ],
+      "split": "split",
+      "aside": [
+        {
+          "type": "note",
+          "icon": "lightbulb",
+          "title": "Tip voor je eerste wedstrijd",
+          "text": "Vraag je trainer welke wedstrijd bij je niveau past. Een recreatief toernooi of jeugdpuntentoernooi is een goede eerste stap.",
+          "items": [],
+          "items_icon": "",
+          "buttons": []
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "anchor": "day-title",
+      "menu": "Wedstrijddag",
+      "layout": "normal",
+      "background": "none",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Zo verloopt een wedstrijddag meestal",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "steps",
+          "style": "timeline",
+          "pad": false,
+          "items": [
+            {
+              "eyebrow": "",
+              "title": "Aankomst en aanmelden",
+              "text": "Je meldt je bij de wedstrijdtafel, haalt je startnummer op en zoekt je vereniging of kleedruimte op."
+            },
+            {
+              "eyebrow": "",
+              "title": "Materiaalcontrole en warming-up",
+              "text": "De wedstrijdleiding controleert je wapens en kleding. Daarna heb je tijd om om te kleden, op te warmen en in te schermen."
+            },
+            {
+              "eyebrow": "",
+              "title": "Poules",
+              "text": "Je schermt in een groep tegen iedereen. Een partij gaat tot 5 treffers of 3 minuten. Na de poules wordt de tussenstand opgemaakt."
+            },
+            {
+              "eyebrow": "",
+              "title": "Directe eliminatie",
+              "text": "Daarna volgt een afvalschema. Een partij gaat tot 15 treffers, in drie periodes van 3 minuten."
+            },
+            {
+              "eyebrow": "",
+              "title": "Prijsuitreiking en vertrek",
+              "text": "Na de laatste partijen volgt de prijsuitreiking. De uitslag vind je daarna bij de wedstrijd in de kalender."
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "style": "muted",
+          "text": "Bij de jongste jeugd en bij veteranen kunnen partijduur en wedstrijdvorm afwijken. De uitnodiging van de wedstrijd is altijd leidend."
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "section",
+      "anchor": "kinds-title",
+      "menu": "Soorten wedstrijden",
+      "layout": "normal",
+      "background": "subtle",
+      "tight": false,
+      "width": "normal",
+      "heading": "block",
+      "eyebrow": "",
+      "title": "Welke wedstrijden zijn er?",
+      "intro": "",
+      "intro_spaced": false,
+      "button_label": "",
+      "button_href": "",
+      "parts": [
+        {
+          "type": "kinds",
+          "items": [
+            {
+              "title": "Recreatieve toernooien",
+              "text": "Laagdrempelig en ideaal om ervaring op te doen. Voor de jongste jeugd vaak met stickers of medailles."
+            },
+            {
+              "title": "Jeugdpuntentoernooien",
+              "text": "Een reeks jeugdwedstrijden waarmee je punten verzamelt voor een klassement per wapen en leeftijd.\n\n[:file-text:Handleiding jeugdpuntentoernooi (pdf)](docs/source/handleiding-jeugdpuntentoernooi-2025-2026.pdf)"
+            },
+            {
+              "title": "Nationale en internationale toernooien",
+              "text": "Open wedstrijden, waar ook schermers uit het buitenland aan meedoen. Resultaten tellen vaak mee voor de ranglijst.\n\n[Bekijk de ranglijsten:arrow-right:](/wedstrijden/ranglijsten)"
+            },
+            {
+              "title": "Nederlandse kampioenschappen",
+              "text": "Titeltoernooien voor jeugd, senioren en veteranen, met eigen voorwaarden voor deelname.\n\n[Bekijk de kampioenschappen:arrow-right:](/wedstrijden/nk)"
+            },
+            {
+              "title": "Equipewedstrijden",
+              "text": "Teamwedstrijden waarin je met drie schermers en een reserve namens je vereniging uitkomt."
+            }
+          ]
+        }
+      ],
+      "split": "split",
+      "aside": []
+    },
+    {
+      "type": "cta",
+      "anchor": "prep-next-title",
+      "menu": "",
+      "style": "closing",
+      "background": "none",
+      "eyebrow": "",
+      "title": "Klaar voor je volgende wedstrijd?",
+      "text": "Zoek een wedstrijd in de kalender, of lees eerst de belangrijkste regels.",
+      "auto": "",
+      "buttons": [
+        {
+          "label": "Bekijk de wedstrijdkalender",
+          "href": "/wedstrijden/kalender",
+          "style": "primary",
+          "icon": ""
+        },
+        {
+          "label": "Lees het wedstrijdreglement",
+          "href": "/wedstrijden/reglementen",
+          "style": "secondary",
+          "icon": ""
+        }
+      ]
+    }
+  ]
+}

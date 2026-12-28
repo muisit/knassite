@@ -205,8 +205,8 @@
       setCount(count);
       $('[data-empty]').hidden = count > 0;
       $('.k-calendar-count [data-reset]').hidden = !(search || weapon !== 'Alle' || month !== 'alle' || kind !== 'alle');
-      $$('[data-calendar-title]').forEach((el) => { el.textContent = kind === 'nk' ? 'Nederlandse kampioenschappen' : 'Wedstrijdkalender'; });
       const intro = $('[data-calendar-intro]');
+      $$('[data-calendar-title]').forEach((el) => { el.textContent = kind === 'nk' ? intro.dataset.titleNk : intro.dataset.titleAlle; });
       intro.textContent = kind === 'nk' ? intro.dataset.introNk : intro.dataset.introAlle;
       replaceQuery(calendar.getAttribute('action'), {
         zoek: fields.zoek.value.trim(),

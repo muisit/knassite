@@ -6,22 +6,7 @@ $wheelchairOnly = isset($_GET['rolstoelschermen']) || $path === '/beginnen/rolst
 $count = count(array_filter($clubs, fn ($c) => !$wheelchairOnly || $c['wheelchair']));
 ?>
 <div class="k-ds">
-  <header class="k-page-header k-page-header--media k-on-dark">
-    <figure class="k-page-header__media">
-      <img src="<?= asset('images/fencing/fencing-04.jpg') ?>" alt="">
-    </figure>
-    <div class="k-container">
-      <nav aria-label="Kruimelpad" class="k-breadcrumb">
-        <ol class="k-breadcrumb__list">
-          <li class="k-breadcrumb__item"><a href="<?= url('/') ?>">Home</a><?= icon('chevron-right', 'k-breadcrumb__sep') ?></li>
-          <li class="k-breadcrumb__item is-parent"><a href="<?= url('/beginnen') ?>">Beginnen</a><?= icon('chevron-right', 'k-breadcrumb__sep') ?></li>
-          <li class="k-breadcrumb__item"><span aria-current="page">Vind een club</span></li>
-        </ol>
-      </nav>
-      <h1 class="k-page-header__title">Vind een club</h1>
-      <p class="k-lead k-page-header__intro">Er zijn <?= count(unique_clubs()) ?> schermverenigingen aangesloten bij de KNAS. Zoek op plaats, postcode of clubnaam en neem contact op voor een proefles.</p>
-    </div>
-  </header>
+<?php render_block(blocks_by_type($data)['header'], $data, 0); ?>
 
   <section class="k-section k-section--tight-top" aria-label="Clubs zoeken">
     <div class="k-container" data-clubfinder data-page-size="<?= CLUB_PAGE_SIZE ?>" data-marker-path="<?= url('/assets/vendor/leaflet/images/') ?>">
@@ -47,6 +32,9 @@ $count = count(array_filter($clubs, fn ($c) => !$wheelchairOnly || $c['wheelchai
         <button class="k-btn k-btn--text" type="button" data-reset hidden><?= icon('rotate-ccw') ?><span>Wis zoekopdracht</span></button>
       </div>
 
+      <?php if (!$clubs): ?>
+      <p role="status">De lijst met clubs is op dit moment niet beschikbaar. Probeer het over een paar minuten opnieuw.</p>
+      <?php endif ?>
       <div class="k-clubfinder">
         <div class="k-clubfinder__results">
           <ul class="k-clubfinder__list">
