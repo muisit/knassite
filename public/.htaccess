@@ -3,6 +3,12 @@ DirectoryIndex index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    # Altijd HTTPS, behalve bij lokaal testen. De hosting beëindigt HTTPS vóór Apache: kijk daarom
+    # naar X-Forwarded-Proto, anders ontstaat een doorverwijslus.
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
     # Bestaande bestanden (afbeeldingen, documenten, CSS, JS) direct serveren.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]

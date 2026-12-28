@@ -14,12 +14,22 @@ services:
       DB_NAME: knas_site
       DB_USER: knas_site
       DB_PASSWORD: lokaal
+      BASE_URL: http://localhost:${WEB_PORT:-8080}
+      MAIL_FROM: noreply@localhost
       # Apache draait als jouw gebruiker, zodat bestanden in var/ van jou blijven.
       APACHE_RUN_USER: "#${HOST_UID:-1000}"
       APACHE_RUN_GROUP: "#${HOST_GID:-1000}"
     depends_on:
       db:
         condition: service_healthy
+      mailpit:
+        condition: service_started
+
+  # Vangt alle mail op; te lezen op http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "127.0.0.1:${MAIL_PORT:-8025}:8025"
 
   db:
     image: mariadb:10.6

@@ -3,6 +3,9 @@
 !/var/.gitkeep
 *.tmp
 
+# Instellingen met wachtwoorden.
+/config/config.php
+
 # Door bin/sync.php opgehaalde nieuwsfoto's. De foto's bij app/seed/news.json staan wel in git.
 /public/images/news/*
 

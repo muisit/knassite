@@ -1,0 +1,20 @@
+CREATE TABLE users (
+    id                  INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    username            VARCHAR(32)  NOT NULL,
+    display_name        VARCHAR(100) NOT NULL,
+    email               VARCHAR(190) NOT NULL,
+    password_hash       VARCHAR(255) NULL,
+    role                VARCHAR(16)  NOT NULL,
+    is_active           TINYINT(1)   NOT NULL DEFAULT 1,
+    session_version     INT UNSIGNED NOT NULL DEFAULT 1,
+    last_login_at       DATETIME     NULL,
+    password_changed_at DATETIME     NULL,
+    created_at          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by          INT UNSIGNED NULL,
+    updated_at          DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_by          INT UNSIGNED NULL,
+    UNIQUE KEY users_username (username),
+    UNIQUE KEY users_email (email),
+    CONSTRAINT users_created_by FOREIGN KEY (created_by) REFERENCES users (id) ON DELETE SET NULL,
+    CONSTRAINT users_updated_by FOREIGN KEY (updated_by) REFERENCES users (id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci

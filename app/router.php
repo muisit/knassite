@@ -13,6 +13,12 @@ function dispatch(string $requestUri): void
         $path = '/';
     }
 
+    if ($path === '/admin' || str_starts_with($path, '/admin/')) {
+        require APP_DIR . '/admin/router.php';
+        admin_dispatch($path);
+        return;
+    }
+
     if (isset($routes['redirects'][$path])) {
         header('Location: ' . base_path() . $routes['redirects'][$path], true, 301);
         return;

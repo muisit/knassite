@@ -10,4 +10,8 @@ RUN apt-get update \
 RUN a2enmod rewrite expires \
  && mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
 
+# Mail gaat niet de deur uit, maar naar de Mailpit-service.
+COPY --from=axllent/mailpit /mailpit /usr/local/bin/mailpit
+RUN echo 'sendmail_path = "/usr/local/bin/mailpit sendmail --smtp-addr=mailpit:1025 -t -i"' > "$PHP_INI_DIR/conf.d/mail.ini"
+
 COPY vhost.conf /etc/apache2/sites-available/000-default.conf

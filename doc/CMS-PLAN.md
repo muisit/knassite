@@ -1,6 +1,6 @@
 # Plan: CMS, stap 1: gebruikersbeheer
 
-Status: voorstel, nog niets gebouwd.
+Status: stap 1 tot en met 5 zijn uitgevoerd; gebruikersbeheer staat op https://schermen.org/admin.
 
 ## Doel en afbakening
 
@@ -121,7 +121,7 @@ app/migrations/   001-users.sql
 templates/admin/  eigen layout en pagina's
 config/           config.php (niet in git), config.example.php, .htaccess
 bin/migrate.php
-bin/user.php      gebruiker aanmaken, herstellink tonen
+bin/user.php      gebruiker aanmaken, wachtwoord instellen, herstellink tonen
 ```
 
 `dispatch()` geeft alles onder `/admin` door aan de beheerrouter.

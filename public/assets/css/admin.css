@@ -1,0 +1,25 @@
+/* Stijl van het beheer; los van site.css. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f8f9fa; color: #191c1d; }
+header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: .75rem 1.5rem; background: #002a56; color: #fff; }
+header a { color: #fff; font-weight: 700; text-decoration: none; }
+header form { display: flex; gap: .75rem; align-items: center; }
+main { max-width: 26rem; margin: 2rem auto; padding: 0 1rem; }
+label { display: block; margin-top: 1rem; font-weight: 600; }
+input { width: 100%; padding: .5rem; font: inherit; border: 1px solid #8a9099; border-radius: 4px; }
+button { padding: .5rem 1rem; font: inherit; font-weight: 600; border: 0; border-radius: 4px; background: #002a56; color: #fff; cursor: pointer; }
+main button { margin-top: 1.5rem; }
+header button { background: #fff; color: #002a56; }
+.error { padding: .75rem 1rem; border-left: 4px solid #b3261e; background: #fdecea; }
+.notice { padding: .75rem 1rem; border-left: 4px solid #1e6b3a; background: #e7f4ec; }
+header nav { display: flex; gap: 1rem; margin-right: auto; }
+header nav a { font-weight: 400; text-decoration: underline; }
+main.wide { max-width: 60rem; }
+select { width: 100%; padding: .5rem; font: inherit; border: 1px solid #8a9099; border-radius: 4px; background: #fff; }
+input[type="checkbox"] { width: auto; margin-right: .5rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: .5rem .75rem; text-align: left; border-bottom: 1px solid #dde0e4; white-space: nowrap; }
+.muted { color: #5b6068; font-size: .875rem; }
+button.danger { background: #b3261e; }
+hr { margin: 2rem 0 0; border: 0; border-top: 1px solid #dde0e4; }

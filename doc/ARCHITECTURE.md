@@ -8,7 +8,8 @@ Installeren en beheren staat in de [README](../README.md).
 De site is omgezet van een React-applicatie (`CB-ICT/KNAS-Website`, gepubliceerd via GitHub Pages)
 naar iets dat op gewone hosting draait.
 
-- PHP 8.3, cron en verder niets: geen Node, Composer, framework, database of bouwstap.
+- PHP 8.3 en cron, met MariaDB voor het beheer. Geen Node, Composer, framework of bouwstap.
+- De publieke site heeft geen database nodig; alleen `/admin` gebruikt er een.
 - Wat in de repository staat is wat op de server draait.
 - Uiterlijk en inhoud zijn gelijk aan het origineel. De omzetting is geen herontwerp.
 
@@ -31,10 +32,13 @@ naar iets dat op gewone hosting draait.
 | `public/` | Webroot: `index.php`, CSS, JavaScript, lettertypen, afbeeldingen, documenten |
 | `app/` | Routing, inhoudslogica, synchronisatie |
 | `app/data/` | Vaste, met de hand beheerde inhoud als PHP-arrays |
+| `app/admin/` | Beheer: routing, sessie, inloggen, wachtwoordherstel, gebruikers, mail |
+| `app/migrations/` | Databaseschema, één SQL-opdracht per bestand |
+| `config/` | `config.php` met databasegegevens, niet in git |
 | `app/seed/` | Momentopname van de gesynchroniseerde gegevens |
-| `templates/` | `layout.php`, `pages/` (één per paginatype), `partials/` |
+| `templates/` | `layout.php`, `pages/` (één per paginatype), `partials/`, `admin/` |
 | `var/data/` | Door de synchronisatie geschreven, niet in git |
-| `bin/` | Commandoregel (`sync.php`) |
+| `bin/` | Commandoregel (`sync.php`, `migrate.php`, `user.php`) |
 
 ## Een verzoek
 
@@ -53,10 +57,10 @@ De site bepaalt zelf of hij in een submap staat (`base_path()`). Daarom lopen al
 
 ### Geen framework
 
-Er zijn geen formulieren die iets opslaan, geen accounts en geen database. Een router van enkele
-tientallen regels en gewone PHP-sjablonen zijn genoeg, en er valt niets bij te werken.
-**Nadeel:** escapen gaat met de hand (`e()`, `url()`, `asset()`). Een vergeten `e()` wordt niet
-vanzelf opgemerkt.
+Een router van enkele tientallen regels en gewone PHP-sjablonen zijn genoeg, ook voor het beheer,
+en er valt niets bij te werken.
+**Nadeel:** escapen gaat met de hand (`e()`, `url()`, `asset()`), en sessies, CSRF en inloggen zijn
+zelf geschreven. Een vergeten `e()` wordt niet vanzelf opgemerkt.
 
 ### Opbouw op de server, JavaScript als aanvulling
 
@@ -97,7 +101,27 @@ Tailwind-hulpklassen die toen gebruikt werden, met onderaan aanvullingen voor de
 ### Niets van derden laden, behalve de kaart
 
 Lettertypen, iconen en Leaflet worden meegeleverd. Alleen kaarttegels (OpenStreetMap) en het zoeken
-op plaats of postcode (PDOK) gaan vanuit de browser naar buiten. Er zijn geen cookies.
+op plaats of postcode (PDOK) gaan vanuit de browser naar buiten. De publieke site zet geen cookies.
+
+## Beheer
+
+`dispatch()` geeft alles onder `/admin` door aan `app/admin/router.php`. Elke pagina behalve inloggen
+en wachtwoordherstel vraagt een ingelogde gebruiker; gebruikersbeheer vraagt de rol `admin`, een
+`editor` beheert alleen het eigen profiel (en later de inhoud).
+
+Uitgangspunten:
+
+- **Elk formulier heeft een CSRF-token**; de router weigert een POST zonder.
+- **De gebruiker wordt elk verzoek opnieuw gelezen.** Uitschakelen werkt direct, en
+  `session_version` ophogen beëindigt alle sessies.
+- **Wachtwoorden** met Argon2id. Links om er een in te stellen zijn eenmalig; de database bewaart
+  alleen de hash van het token.
+- **Niets verraden:** inloggen en herstel zeggen niet of een account bestaat.
+- **Begrensd:** 5 pogingen per naam en IP-adres of 20 per IP-adres per kwartier.
+- **Tijden** staan in de database in UTC.
+- **Geen scripts:** de Content-Security-Policy staat geen inline JavaScript of bronnen van derden toe.
+
+De keuzes en het databaseschema staan uitgebreider in [CMS-PLAN.md](CMS-PLAN.md).
 
 ## Synchronisatie
 
@@ -139,8 +163,8 @@ de opmaak van knas.nl of nahouw.net kan het breken.
 
 ## Discussiepunten
 
-1. **Inhoudsbeheer.** Moeten niet-technische mensen teksten, clubs of wedstrijden kunnen wijzigen?
-   Dan is een beheerscherm of een bestaand CMS nodig, en dat verandert deze opzet wezenlijk.
+1. **Inhoudsbeheer.** Er is nu een beheerdeel met gebruikers; het bewerken van pagina's is de
+   volgende stap. Te bepalen: wat van `templates/pages/` naar de database gaat en hoe bewerken werkt.
 2. **Uitrol.** Gesynchroniseerde bestanden staan niet in git. Na een nieuwe installatie ontbreekt
    `internationale-aanmeldingen-actueel.pdf` tot de eerste synchronisatie. Bij uitrol met rsync wordt
    het bestand overgeslagen (zie de README).
