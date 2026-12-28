@@ -10,19 +10,19 @@ $photo = function () use ($block): void {
 </figure>
 <?php
 };
-$text = function () use ($block, $after): void {
+$text = function () use ($block, $path, $after): void {
     if ($block['eyebrow'] !== '') {
-        echo '<p class="k-eyebrow k-page-header__eyebrow">' . e($block['eyebrow']) . "</p>\n";
+        echo '<p class="k-eyebrow k-page-header__eyebrow">' . t("$path.eyebrow", $block['eyebrow']) . "</p>\n";
     }
-    echo '<h1 class="k-page-header__title">' . e($block['title']) . "</h1>\n";
-    echo '<p class="k-lead k-page-header__intro">' . markup($block['intro']) . "</p>\n";
+    echo '<h1 class="k-page-header__title">' . t("$path.title", $block['title']) . "</h1>\n";
+    echo '<p class="k-lead k-page-header__intro">' . m("$path.intro", $block['intro']) . "</p>\n";
     if ($block['actions']) {
-        echo '<div class="k-page-header__actions">' . implode("\n", array_map(button_html(...), $block['actions'])) . "</div>\n";
+        echo '<div class="k-page-header__actions">' . buttons_html($block['actions'], "$path.actions") . "</div>\n";
     }
     echo $after;
 };
 ?>
-<header<?= $block['menu'] !== '' ? ' id="' . e($block['anchor']) . '"' : '' ?> class="k-page-header<?= $style === 'plain' ? '' : ' k-page-header--' . ($style === 'layout' ? 'media' : e($style)) ?> k-on-dark">
+<header<?= $block['menu'] !== '' ? ' id="' . e($block['anchor']) . '"' : '' ?> class="k-page-header<?= $style === 'plain' ? '' : ' k-page-header--' . ($style === 'layout' ? 'media' : e($style)) ?> k-on-dark"<?= ed_node($path) ?>>
 <?php if ($style === 'media') { $photo(); } ?>
   <div class="k-container">
     <nav aria-label="Kruimelpad" class="k-breadcrumb">
@@ -30,7 +30,7 @@ $text = function () use ($block, $after): void {
 <?php foreach ($data['crumbs'] as $i => $crumb): ?>
         <li class="k-breadcrumb__item<?= $i === count($data['crumbs']) - 1 ? ' is-parent' : '' ?>"><a href="<?= url($crumb['href']) ?>"><?= e($crumb['label']) ?></a><?= icon('chevron-right', 'k-breadcrumb__sep') ?></li>
 <?php endforeach ?>
-        <li class="k-breadcrumb__item"><span aria-current="page"><?= e($block['crumb']) ?></span></li>
+        <li class="k-breadcrumb__item"><span aria-current="page"><?= t("$path.crumb", $block['crumb']) ?></span></li>
       </ol>
     </nav>
 <?php if ($style === 'mosaic'): ?>

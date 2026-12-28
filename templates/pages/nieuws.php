@@ -18,7 +18,8 @@ $syncedLabel = $synced ? nl_date($synced, false, false) . ' om ' . date('H:i', s
 <div class="k-ds">
 <?php
 $note = $syncedLabel ? '<p class="k-sync-note">' . icon('refresh-cw') . ' Bijgewerkt op ' . e($syncedLabel) . '</p>' : '';
-render_block(blocks_by_type($data)['header'], $data, 0, $note);
+$header = blocks_by_type($data)['header'];
+render_block($header, $data, $header['_position'] ?? 0, $note);
 ?>
 
   <section class="k-section k-calendar-section" aria-label="Nieuwsberichten">

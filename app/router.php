@@ -93,6 +93,14 @@ function render_content_page(array $vars): void
 /** @param array<string,mixed> $vars */
 function render(array $vars): void
 {
+    $content = page_content($vars);
+    extract($vars);
+    require TEMPLATE_DIR . '/layout.php';
+}
+
+/** De inhoud tussen de kop en de voet van de site. @param array<string,mixed> $vars */
+function page_content(array $vars): string
+{
     extract($vars);
     ob_start();
     if (!empty($preview)) {
@@ -103,6 +111,5 @@ function render(array $vars): void
     } else {
         render_blocks($data);
     }
-    $content = (string) ob_get_clean();
-    require TEMPLATE_DIR . '/layout.php';
+    return (string) ob_get_clean();
 }

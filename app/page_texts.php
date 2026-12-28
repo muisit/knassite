@@ -28,5 +28,9 @@ function fallback_page(string $page): array
 /** @return array<string,array<string,mixed>> De blokken van de pagina op soort. */
 function blocks_by_type(array $data): array
 {
-    return array_column(complete_page($data)['blocks'], null, 'type');
+    $blocks = [];
+    foreach (complete_page($data)['blocks'] as $i => $block) {
+        $blocks[$block['type']] = $block + ['_at' => "blocks.$i", '_position' => $i];
+    }
+    return $blocks;
 }

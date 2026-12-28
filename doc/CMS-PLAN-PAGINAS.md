@@ -1,6 +1,7 @@
 # Plan: CMS, stap 2: inhoud van pagina's
 
 Status: akkoord; stap 1 tot en met 6 zijn lokaal uitgevoerd en nog niet uitgerold. Vervolg op [CMS-PLAN.md](CMS-PLAN.md).
+De formulieren uit dit plan zijn vervangen door de editor uit [CMS-PLAN-EDITOR.md](CMS-PLAN-EDITOR.md).
 
 ## Doel en afbakening
 

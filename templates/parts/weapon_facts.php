@@ -6,10 +6,10 @@
 </div>
 <?php foreach ($part['items'] as $i => $weapon): ?>
 <dl class="k-rule-weapon-facts" data-panel="rules" data-value="<?= e($slug($weapon)) ?>"<?= $i ? ' hidden=""' : '' ?> aria-live="polite">
-<?php foreach ($weapon['facts'] as $fact): ?>
-  <div>
-    <dt><?= e($fact['term']) ?></dt>
-    <dd><?= markup($fact['value']) ?></dd>
+<?php foreach ($weapon['facts'] as $j => $fact): $p = "$path.items.$i.facts.$j"; ?>
+  <div<?= ed_node($p) ?>>
+    <dt><?= t("$p.term", $fact['term']) ?></dt>
+    <dd><?= m("$p.value", $fact['value']) ?></dd>
   </div>
 <?php endforeach ?>
 </dl>

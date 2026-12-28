@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once APP_DIR . '/lists.php';
+require_once APP_DIR . '/media.php';
 
 /** @return bool False als de lijst of regel niet bestaat. */
 function lists_route(array $user, string $list, string $target, bool $post): bool
@@ -92,4 +93,46 @@ function list_item_page(array $user, string $list, ?array $item, bool $post): vo
         'title' => $item ? $item['data'][$type['title']] : "{$type['item']} toevoegen", 'user' => $user, 'list' => $list,
         'item' => $item, 'data' => $data, 'visible' => $visible, 'version' => $version, 'errors' => $errors,
     ]);
+}
+
+/** Invulvelden voor een regel van een lijst. */
+function form_fields(array $fields, array $values): void
+{
+    $uploads = array_column(list_media(), 'title', 'path');
+    foreach ($fields as $key => $field) {
+        $input = "f[$key]";
+        $value = $values[$key] ?? default_value($field);
+        if ($field['type'] === 'hidden') {
+            echo '<input type="hidden" name="' . e($input) . '" value="' . e($value) . '">';
+            continue;
+        }
+        if ($field['type'] === 'checkbox') {
+            echo '<label><input type="checkbox" name="' . e($input) . '" value="1"' . ($value ? ' checked' : '') . '>' . e($field['label']) . '</label>';
+            continue;
+        }
+        echo '<label for="f-' . e($key) . '">' . e($field['label']) . '</label>';
+        $attributes = ' id="f-' . e($key) . '" name="' . e($input) . '"';
+        if ($field['type'] === 'textarea') {
+            $rows = max(3, min(20, substr_count($value, "\n") + 2 + intdiv(strlen($value), 45)));
+            // De extra regelovergang voorkomt dat de browser een eerste lege regel van de tekst afhaalt.
+            echo "<textarea$attributes rows=\"$rows\">\n" . e($value) . '</textarea>';
+        } elseif ($field['type'] === 'select' || $field['type'] === 'image') {
+            $options = $field['options'] ?? ['' => '(geen)'];
+            if ($field['type'] === 'image') {
+                foreach (available_images() as $image) {
+                    $options[$image] = isset($uploads[$image]) ? 'Upload: ' . $uploads[$image] : $image;
+                }
+            }
+            echo "<select$attributes>";
+            foreach ($options as $option => $label) {
+                echo '<option value="' . e((string) $option) . '"' . ((string) $option === $value ? ' selected' : '') . '>' . e($label) . '</option>';
+            }
+            echo '</select>';
+            if ($field['type'] === 'image' && $value !== '') {
+                echo '<img class="thumb" src="' . asset($value) . '" alt="">';
+            }
+        } else {
+            echo "<input$attributes value=\"" . e($value) . '"' . ($field['type'] === 'date' ? ' type="date"' : '') . '>';
+        }
+    }
 }

@@ -1,0 +1,36 @@
+/* Alleen in het iframe van de editor, bovenop site.css. */
+ed-part { display: contents; }
+ed-b { display: block; }
+ed-b > * + * { margin-top: var(--space-4); }
+ed-t { overflow-wrap: anywhere; }
+ed-empty { display: block; margin: var(--space-3) 0; padding: var(--space-4); border: 2px dashed #8a9099; border-radius: 4px; text-align: center; opacity: .7; }
+
+[data-field] { outline: 1px dashed transparent; outline-offset: 2px; cursor: text; min-width: 1ch; }
+[data-field]:hover { outline-color: #8a9099; }
+[data-field]:focus { outline: 2px solid #f19012; }
+ed-t[data-field]:empty { display: inline-block; min-width: 4ch; }
+[data-field]:empty::before { content: attr(data-label); opacity: .45; }
+ed-token { border-radius: 2px; background: rgb(241 144 18 / .2); }
+ed-token:has(> k-img) { background: none; cursor: pointer; }
+ed-token.is-selected img { outline: 3px solid #1e6fd9; outline-offset: 2px; }
+
+/* Kop en voet van de site zijn hier niet te bewerken. */
+.k-header, body > div > footer { pointer-events: none; }
+.k-header, .k-sectionnav { position: static !important; }
+/* Alles bereikbaar: alle tabbladen onder elkaar. */
+#ed-content [data-panel][hidden] { display: block !important; }
+#ed-content [data-panel] + [data-panel] { margin-top: var(--space-5); }
+.ed-placeholder { padding: var(--space-6); border: 2px dashed #8a9099; text-align: center; }
+/* Ruimte om onder het laatste blok iets neer te zetten. */
+#ed-content { min-height: 40vh; padding-bottom: 4rem; }
+body.ed-dragging ed-empty { border-color: #f19012; opacity: 1; }
+
+.ed-outline, .ed-line, .ed-tools { display: none; position: absolute; z-index: 1000; }
+.ed-outline { border: 2px solid #1e6fd9; border-radius: 2px; pointer-events: none; }
+.ed-line { background: #f19012; pointer-events: none; }
+.ed-line.is-into { border: 3px dashed #f19012; background: rgb(241 144 18 / .08); }
+.ed-tools { gap: 2px; align-items: center; padding: 3px; border-radius: 4px; background: #1e6fd9; color: #fff; font: 600 13px/1.2 system-ui, sans-serif; white-space: nowrap; }
+.ed-tools span { padding: 0 6px; }
+.ed-tools button { padding: 3px 7px; border: 0; border-radius: 3px; background: #fff; color: #002a56; font: inherit; cursor: pointer; }
+.ed-tools button:disabled { opacity: .45; cursor: default; }
+.ed-tools .ed-handle { cursor: grab; }

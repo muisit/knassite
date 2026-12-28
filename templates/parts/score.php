@@ -1,7 +1,7 @@
 <div class="k-rule-score">
-  <span><?= e($part['label']) ?></span>
-  <strong><?= e($part['before']) ?></strong>
+  <span><?= t("$path.label", $part['label']) ?></span>
+  <strong><?= t("$path.before", $part['before']) ?></strong>
   <?= icon('arrow-right') ?>
-  <strong><?= e($part['after']) ?></strong>
-  <span><?= e($part['note']) ?></span>
+  <strong><?= t("$path.after", $part['after']) ?></strong>
+  <span><?= t("$path.note", $part['note']) ?></span>
 </div>

@@ -7,6 +7,7 @@ require_once APP_DIR . '/admin/auth.php';
 require_once APP_DIR . '/admin/password.php';
 require_once APP_DIR . '/admin/manage.php';
 require_once APP_DIR . '/admin/pages.php';
+require_once APP_DIR . '/admin/editor.php';
 require_once APP_DIR . '/admin/media.php';
 require_once APP_DIR . '/admin/lists.php';
 
@@ -104,8 +105,8 @@ function admin_route(string $path): void
         }
     }
 
-    if (preg_match('~^/admin/pages(?:/([a-z0-9-]{1,64})(?:/(preview|publish|restore|blocks)(?:/(\d{1,4}))?)?)?$~D', $path, $m)
-        && pages_route($user, $m[1] ?? '', $m[2] ?? '', isset($m[3]) ? (int) $m[3] : null, $post)) {
+    if (preg_match('~^/admin/pages(?:/([a-z0-9-]{1,64})(?:/(preview|publish|restore|edit|canvas|render|save|go-live|upload))?)?$~D', $path, $m)
+        && pages_route($user, $m[1] ?? '', $m[2] ?? '', $post)) {
         return;
     }
 

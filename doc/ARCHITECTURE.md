@@ -130,7 +130,7 @@ De keuzes en het databaseschema staan uitgebreider in [CMS-PLAN.md](CMS-PLAN.md)
 
 Een pagina is een lijst blokken. Het gewone blok is een sectie met daarin onderdelen (tekst, kaarten,
 tabel, uitklaplijst enzovoort). `app/blocks.php` beschrijft per blok en onderdeel de velden; daaruit
-volgen de formulieren en controles. De opmaak staat in `templates/blocks/` en `templates/parts/`.
+volgen het eigenschappenvenster van de editor en de controles. De opmaak staat in `templates/blocks/` en `templates/parts/`.
 "Snel naar" volgt uit de blokken. Het anker van een blok is niet te bewerken, omdat adressen in
 `routes.php` ernaar verwijzen.
 
@@ -138,6 +138,23 @@ volgen de formulieren en controles. De opmaak staat in `templates/blocks/` en `t
 Een pagina omzetten: inhoud als JSON in `app/migrations/content/`, een PHP-migratie die `import_page()`
 aanroept, en het sjabloon plus de regel onder `meta` in `routes.php` verwijderen.
 Details en volgorde: [CMS-PLAN-PAGINAS.md](CMS-PLAN-PAGINAS.md).
+
+## Visuele editor
+
+`/admin/pages/{pagina}/edit` toont de pagina in een iframe, met de echte sjablonen. Code:
+`app/admin/editor.php`, `public/assets/js/editor.js` (scherm) en `editor-text.js` (opmaak).
+
+- **Alleen de server bouwt HTML.** De editor houdt de pagina als JSON bij en laat haar na een
+  wijziging in de opbouw opnieuw opbouwen. Typen past alleen het tekstveld en de JSON aan.
+- **Sjablonen wijzen hun velden aan** met de functies uit `app/edit.php` (`t()`, `m()`, `mb()`,
+  `ed_node()`). Op de publieke site voegen die niets toe. Gebruik ze ook in een nieuw sjabloon, anders
+  is de tekst alleen in het eigenschappenvenster te bewerken.
+- **Opmaak** staat als tekst in de JSON: `**vet**`, `_cursief_`, `[tekst](link)` en
+  `[tekst]{serif large orange mark-yellow}`, en een afbeelding in de tekst als
+  `![beschrijving](uploads/foto.jpg){right small}` (`left`, `center` of `right`; `small` of `large`);
+  een `\` maakt van een teken gewoon tekst. Kleuren en
+  letters zijn een vaste keuze (`TEXT_STYLES` in `app/blocks.php`, klassen in `site.css`,
+  en de werkbalk in `templates/admin/editor.php`).
 
 ## Lijsten
 

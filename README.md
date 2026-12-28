@@ -119,7 +119,7 @@ In Docker zet je er `docker compose exec php php /var/www/knassite/` voor, in pl
 
 | Wat | Waar |
 |---|---|
-| Teksten van de inhoudspagina's | in het beheer, onder `/admin/pages` |
+| Teksten, opbouw en foto's van de inhoudspagina's | in het beheer, onder `/admin/pages`, met "Bewerken" (visuele editor, op een desktop) |
 | Foto's en bestanden uploaden | in het beheer, onder `/admin/media` |
 | Koppen en vaste teksten van startpagina, nieuws, kalender en clubzoeker | in het beheer, onder `/admin/pages` |
 | Filters, meldingen en knoppen op die pagina's | `templates/pages/<pagina>.php` |

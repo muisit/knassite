@@ -25,11 +25,12 @@ $monthLabel = fn (string $key) => MONTHS_LONG[(int) substr($key, 5, 2)] . ' ' . 
 $blocks = blocks_by_type($data);
 $texts = $blocks['calendar_header'];
 $help = $blocks['calendar_help'] ?? null;
+$at = $texts['_at'] ?? 'blocks.0';
 $heading = $kind === 'nk' ? $texts['nk_title'] : $texts['title'];
 $intros = ['nk' => $texts['nk_intro'], 'alle' => $texts['intro']];
 ?>
 <div class="k-ds">
-  <header class="k-page-header k-page-header--media k-on-dark">
+  <header class="k-page-header k-page-header--media k-on-dark"<?= ed_node($at) ?>>
     <figure class="k-page-header__media">
       <?php if ($texts['image'] !== ''): ?><img src="<?= asset($texts['image']) ?>" alt="<?= e($texts['image_alt']) ?>"><?php endif ?>
     </figure>
@@ -41,8 +42,8 @@ $intros = ['nk' => $texts['nk_intro'], 'alle' => $texts['intro']];
           <li class="k-breadcrumb__item"><span aria-current="page" data-calendar-title><?= e($heading) ?></span></li>
         </ol>
       </nav>
-      <h1 class="k-page-header__title" data-calendar-title><?= e($heading) ?></h1>
-      <p class="k-lead k-page-header__intro" data-calendar-intro data-title-nk="<?= e($texts['nk_title']) ?>" data-title-alle="<?= e($texts['title']) ?>" data-intro-nk="<?= e($intros['nk']) ?>" data-intro-alle="<?= e($intros['alle']) ?>"><?= e($intros[$kind === 'nk' ? 'nk' : 'alle']) ?></p>
+      <h1 class="k-page-header__title" data-calendar-title><?= t($at . ($kind === 'nk' ? '.nk_title' : '.title'), $heading) ?></h1>
+      <p class="k-lead k-page-header__intro" data-calendar-intro data-title-nk="<?= e($texts['nk_title']) ?>" data-title-alle="<?= e($texts['title']) ?>" data-intro-nk="<?= e($intros['nk']) ?>" data-intro-alle="<?= e($intros['alle']) ?>"><?= t($at . ($kind === 'nk' ? '.nk_intro' : '.intro'), $intros[$kind === 'nk' ? 'nk' : 'alle']) ?></p>
       <?php if ($synced = nl_date(calendar_synced_at())): ?>
       <p class="k-sync-note"><?= icon('refresh-cw') ?> Wedstrijdgegevens bijgewerkt op <?= e($synced) ?></p>
       <?php endif ?>
@@ -112,10 +113,10 @@ $intros = ['nk' => $texts['nk_intro'], 'alle' => $texts['intro']];
       </div>
 
       <?php if ($help): ?>
-      <aside class="k-calendar-help" aria-label="Meer hulp">
+      <aside class="k-calendar-help" aria-label="Meer hulp"<?= ed_node($help['_at'] ?? '') ?>>
         <div>
-          <strong><?= e($help['title']) ?></strong>
-          <p><?= markup($help['text']) ?></p>
+          <strong><?= t(($help['_at'] ?? '') . '.title', $help['title']) ?></strong>
+          <p><?= m(($help['_at'] ?? '') . '.text', $help['text']) ?></p>
         </div>
         <?= button_html(['label' => $help['label'], 'href' => $help['href'], 'style' => 'secondary', 'icon' => '']) ?>
       </aside>

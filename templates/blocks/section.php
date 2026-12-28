@@ -32,53 +32,53 @@ if ($rules) {
     $container .= ' k-split';
 }
 
-$heading = function () use ($block, $anchor, $title, $reading, $rules, $grid, $faq): void {
-    $eyebrow = $block['eyebrow'] === '' ? '' : '<p class="k-eyebrow">' . e($block['eyebrow']) . "</p>\n";
+$heading = function () use ($block, $path, $anchor, $title, $reading, $rules, $grid, $faq): void {
+    $eyebrow = $block['eyebrow'] === '' ? '' : '<p class="k-eyebrow">' . t("$path.eyebrow", $block['eyebrow']) . "</p>\n";
     if ($rules) {
         // " | " in de kop wordt een nieuwe regel.
-        $broken = str_replace(' | ', '<br>', e($title));
-        echo "<div class=\"k-reglement-heading\">\n$eyebrow<h2 id=\"$anchor-title\">$broken</h2>\n" . markup_blocks($block['intro']) . "</div>\n";
+        $broken = editing() ? t("$path.title", $title) : str_replace(' | ', '<br>', e($title));
+        echo "<div class=\"k-reglement-heading\">\n$eyebrow<h2 id=\"$anchor-title\">$broken</h2>\n" . mb("$path.intro", $block['intro']) . "</div>\n";
         return;
     }
     if ($faq) {
-        echo '<div class="k-faq-intro">' . icon('circle-question-mark') . "<div>\n<h2 id=\"$anchor\">" . e($title) . "</h2>\n" . markup_blocks($block['intro']) . "</div></div>\n";
+        echo '<div class="k-faq-intro">' . icon('circle-question-mark') . "<div>\n<h2 id=\"$anchor\">" . t("$path.title", $title) . "</h2>\n" . mb("$path.intro", $block['intro']) . "</div></div>\n";
         return;
     }
     if ($block['heading'] === 'head' && $title !== '') {
-        $button = $block['button_label'] !== '' ? link_html($block['button_href'], '<span>' . e($block['button_label']) . '</span>', 'k-btn k-btn--text') : '';
+        $button = $block['button_label'] !== '' ? link_html($block['button_href'], '<span>' . t("$path.button_label", $block['button_label']) . '</span>', 'k-btn k-btn--text') : '';
         $stacked = $button === '' ? ' k-section__head--stacked' : '';
         echo "<div class=\"k-section__head$stacked" . ($grid ? ' k-first-steps-intro' : '') . "\">\n";
         echo $button === '' && !$grid ? "<div>\n" : '';
-        echo "$eyebrow<h2 id=\"$anchor\">" . e($title) . "</h2>\n" . ($grid ? markup_blocks($block['intro'], 'k-lead') : '');
+        echo "$eyebrow<h2 id=\"$anchor\">" . t("$path.title", $title) . "</h2>\n" . ($grid ? mb("$path.intro", $block['intro'], 'k-lead') : '');
         echo $button === '' && !$grid ? "</div>\n" : $button;
         echo "</div>\n";
         if (!$grid) {
-            echo markup_blocks($block['intro'], 'k-lead');
+            echo mb("$path.intro", $block['intro'], 'k-lead');
         }
         return;
     }
     echo $eyebrow;
     if ($title !== '') {
-        echo '<h2 id="' . $anchor . '"' . ($reading || $block['heading'] === 'plain' ? '' : ' class="k-block-title"') . '>' . e($title) . "</h2>\n";
+        echo '<h2 id="' . $anchor . '"' . ($reading || $block['heading'] === 'plain' ? '' : ' class="k-block-title"') . '>' . t("$path.title", $title) . "</h2>\n";
     }
-    echo markup_blocks($block['intro'], $block['intro_spaced'] ? 'k-lead k-onzerelaties-intro' : 'k-lead');
+    echo mb("$path.intro", $block['intro'], $block['intro_spaced'] ? 'k-lead k-onzerelaties-intro' : 'k-lead');
 };
 $context = ['titled' => $title !== '', 'grid' => $grid, 'faq' => $faq];
 ?>
-<section class="<?= $class ?>"<?= $attributes ?>>
+<section class="<?= $class ?>"<?= $attributes ?><?= ed_node($path) ?>>
   <div class="<?= $container ?>">
 <?php if ($rules): ?>
 <?php $heading() ?>
     <div class="k-reglement-body">
-<?php render_parts($block['parts'], $context) ?>
+<?php render_parts($block['parts'], $context, "$path.parts") ?>
     </div>
 <?php elseif ($aside): ?>
     <div<?= $content ? ' class="k-layout-content__main"' : '' ?>>
-<?php $heading(); render_parts($block['parts'], $context) ?>
+<?php $heading(); render_parts($block['parts'], $context, "$path.parts") ?>
     </div>
-<?php render_parts($aside, ['aside' => true, 'content' => $content] + $context) ?>
+<?php render_parts($aside, ['aside' => true, 'content' => $content] + $context, "$path.aside") ?>
 <?php else: ?>
-<?php $heading(); render_parts($block['parts'], $context) ?>
+<?php $heading(); render_parts($block['parts'], $context, "$path.parts") ?>
 <?php endif ?>
   </div>
 </section>

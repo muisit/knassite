@@ -15,7 +15,7 @@
   <link rel="icon" type="image/x-icon" href="<?= asset('images/brand/knas-favicon.ico') ?>">
   <link rel="apple-touch-icon" href="<?= asset('images/brand/knas-logo.png') ?>">
   <link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
-  <?php if (empty($preview)): ?>
+  <?php if (empty($preview) && !editing()): ?>
   <script>
     // Oude adressen met een hekje (#/pad) doorsturen naar het echte adres.
     (function redirectHash() {
@@ -24,11 +24,15 @@
     })();
   </script>
   <?php endif ?>
+<?php if (editing()): ?>
+  <link rel="stylesheet" href="<?= asset('assets/css/editor-canvas.css') ?>">
+<?php else: ?>
   <?php if ($page === 'verenigingen'): ?>
   <script src="<?= asset('assets/vendor/leaflet/leaflet.js') ?>" defer></script>
   <script src="<?= asset('assets/js/clubs.js') ?>" defer></script>
   <?php endif ?>
   <script src="<?= asset('assets/js/site.js') ?>" defer></script>
+<?php endif ?>
 </head>
 <body class="bg-[#f8f9fa] text-[#191c1d]"<?php if ($scrollTo): ?> data-scroll-to="<?= e($scrollTo) ?>"<?php endif ?>>
   <div class="flex flex-col min-h-screen bg-[#f8f9fa] font-sans antialiased selection:bg-royal-orange/30 selection:text-primary">

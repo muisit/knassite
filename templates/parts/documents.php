@@ -1,3 +1,3 @@
 <ul class="k-rule-documents">
-<?php array_map(render_document(...), $part['items']) ?>
+<?php foreach ($part['items'] as $i => $item) render_document($item, "$path.items.$i") ?>
 </ul>

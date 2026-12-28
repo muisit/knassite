@@ -7317,3 +7317,55 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
 /* Geen extra ruimte als een club geen afstand of kenmerk toont. */
 .k-clubfinder__meta:not(:has(> :not([hidden]))) { display: none; }
+
+/* Opmaak die redacteuren in de editor kiezen: [tekst]{...} in markup(). */
+.k-t-serif { font-family: var(--font-serif); }
+.k-t-sans { font-family: var(--font-sans); }
+.k-t-italic { font-style: italic; }
+.k-t-small { font-size: 0.85em; }
+.k-t-large { font-size: 1.25em; }
+.k-t-xlarge { font-size: 1.6em; }
+.k-t-navy { color: var(--knas-navy-800); }
+.k-t-blue { color: var(--knas-blue-700); }
+.k-t-orange { color: var(--knas-orange-700); }
+.k-t-gray { color: var(--knas-gray-600); }
+.k-t-red { color: var(--knas-red-700); }
+.k-t-green { color: var(--knas-green-700); }
+/* Op een donkere achtergrond zijn de donkere kleuren onleesbaar. */
+.k-on-dark :is(.k-t-navy, .k-t-blue, .k-t-gray) { color: var(--knas-gray-200); }
+.k-on-dark .k-t-orange { color: var(--knas-orange-500); }
+.k-on-dark .k-t-red { color: #ffb4ab; }
+.k-on-dark .k-t-green { color: #8fe3b4; }
+.k-m-yellow, .k-m-orange, .k-m-blue, .k-m-green { padding: 0 0.15em; color: var(--knas-gray-900); }
+.k-m-yellow { background: #fff1a8; }
+.k-m-orange { background: #ffd9a8; }
+.k-m-blue { background: #cfe0f5; }
+.k-m-green { background: #c7eed8; }
+
+/* Onderdeel "Afbeelding". */
+.k-figure { margin: var(--space-4) 0; }
+.k-figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.k-figure figcaption { margin-top: var(--space-2); font-size: var(--text-sm); }
+.k-figure figcaption small { opacity: 0.7; }
+.k-figure--medium { max-width: 32rem; }
+.k-figure--small { max-width: 18rem; }
+
+/* Afbeelding in de tekst: ![beschrijving](foto){right small} in markup(). */
+.k-img { display: block; width: 18rem; max-width: 100%; margin-top: var(--space-1); margin-bottom: var(--space-3); }
+.k-img img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.k-img small { display: block; font-size: var(--text-xs); line-height: 1.4; opacity: 0.7; }
+.k-img--right { float: right; margin-left: var(--space-5); }
+.k-img--left { float: left; margin-right: var(--space-5); }
+.k-img--center { margin-left: auto; margin-right: auto; }
+.k-img--small { width: 10rem; }
+.k-img--large { width: 28rem; }
+/* Naast een zwevende foto blijft plaats voor tekst, ook in een smalle kolom. */
+.k-img--right, .k-img--left { max-width: 50%; }
+.k-img--large.k-img--right, .k-img--large.k-img--left { max-width: 60%; }
+/* De foto blijft binnen haar eigen sectie. */
+:is(.k-section, .k-reglement-band, .k-accordion__answer, .k-aside-note):has(.k-img)::after { content: ""; display: block; clear: both; }
+@media (max-width: 40em) {
+  .k-img--right, .k-img--left { float: none; margin-left: auto; margin-right: auto; }
+  .k-img.k-img:not(.k-img--small) { width: 100%; max-width: 100%; }
+  .k-img--small { max-width: 100%; }
+}

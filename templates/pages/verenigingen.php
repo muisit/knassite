@@ -6,7 +6,7 @@ $wheelchairOnly = isset($_GET['rolstoelschermen']) || $path === '/beginnen/rolst
 $count = count(array_filter($clubs, fn ($c) => !$wheelchairOnly || $c['wheelchair']));
 ?>
 <div class="k-ds">
-<?php render_block(blocks_by_type($data)['header'], $data, 0); ?>
+<?php $header = blocks_by_type($data)['header']; render_block($header, $data, $header['_position'] ?? 0); ?>
 
   <section class="k-section k-section--tight-top" aria-label="Clubs zoeken">
     <div class="k-container" data-clubfinder data-page-size="<?= CLUB_PAGE_SIZE ?>" data-marker-path="<?= url('/assets/vendor/leaflet/images/') ?>">

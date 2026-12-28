@@ -3,6 +3,8 @@
 // de opmaak staat in templates/blocks/<type>.php.
 declare(strict_types=1);
 
+require_once __DIR__ . '/edit.php';
+
 /*
  * Soorten velden: text, textarea (zie markup()), select, checkbox, icon, image, link, lines (één item
  * per regel), hidden (vaste waarde, niet te bewerken), list (herhaalbare groep velden) en parts
@@ -71,6 +73,10 @@ function part_types(bool $columns = true): array
         'text' => ['label' => 'Tekst', 'fields' => [
             'style' => select_field('Uiterlijk', ['prose' => 'Lopende tekst', 'plain' => 'Gewoon', 'lead' => 'Grote inleiding', 'note' => 'Kleine toelichting', 'muted' => 'Grijze toelichting', 'spaced' => 'Inleiding met ruimte eronder']),
             'text' => area_field('Tekst', true),
+        ]],
+        'image' => ['label' => 'Afbeelding', 'fields' => [
+            'image' => image_field('Foto', true), 'alt' => text_field('Beschrijving van de foto'), 'caption' => text_field('Onderschrift'),
+            'size' => select_field('Breedte', ['full' => 'Volle breedte', 'medium' => 'Half', 'small' => 'Klein']),
         ]],
         'subheading' => ['label' => 'Tussenkop', 'fields' => ['title' => text_field('Kop', true), 'spaced' => check_field('Extra ruimte erboven')]],
         'buttons' => ['label' => 'Knoppen', 'fields' => ['items' => button_list()]],
@@ -292,17 +298,25 @@ function link_target(string $href): array
 function link_html(string $href, string $body, string $class = '', bool $announce = false): string
 {
     [$target, $new] = link_target($href);
-    return '<a' . ($class === '' ? '' : " class=\"$class\"") . " href=\"$target\"" . ($new ? ' target="_blank" rel="noopener noreferrer"' : '') . '>'
+    return '<a' . ($class === '' ? '' : " class=\"$class\"") . " href=\"$target\"" . ($new ? ' target="_blank" rel="noopener noreferrer"' : '')
+        . (editing() ? ' data-href="' . e($href) . '"' : '') . '>'
         . $body . ($new && $announce ? '<span class="k-visually-hidden"> (opent in nieuw venster)</span>' : '') . '</a>';
 }
 
-function button_html(array $button): string
+function button_html(array $button, string $path = ''): string
 {
     $icon = $button['icon'] === '' ? '' : icon($button['icon']);
-    if ($button['style'] === 'link') {
-        return link_html($button['href'], $icon . e($button['label']), 'k-inline-link', true);
-    }
-    return link_html($button['href'], $icon . '<span>' . e($button['label']) . '</span>', 'k-btn k-btn--' . $button['style'], true);
+    $label = $path === '' ? e($button['label']) : t("$path.label", $button['label']);
+    $html = $button['style'] === 'link'
+        ? link_html($button['href'], $icon . $label, 'k-inline-link', true)
+        : link_html($button['href'], $icon . '<span>' . $label . '</span>', 'k-btn k-btn--' . $button['style'], true);
+    return $path === '' ? $html : substr_replace($html, ed_node($path), 2, 0);
+}
+
+/** De knoppen van een lijst, elk op een eigen regel. */
+function buttons_html(array $buttons, string $path): string
+{
+    return implode("\n", array_map(fn ($i, $button) => button_html($button, "$path.$i"), array_keys($buttons), $buttons));
 }
 
 /** @return array<string,string> Keuzes voor een pictogramveld. */
@@ -377,7 +391,7 @@ function complete_page(array $data): array
     return $data;
 }
 
-/** Zet ingestuurde waarden om naar de vorm die het bloktype voorschrijft; onbekende velden vervallen. */
+/** Zet de waarden uit een formulier van een lijst om naar de vorm van de velden; onbekende velden vervallen. */
 function clean_fields(array $fields, mixed $input): array
 {
     $input = is_array($input) ? $input : [];
@@ -386,29 +400,12 @@ function clean_fields(array $fields, mixed $input): array
         $value = $input[$name] ?? null;
         $text = is_string($value) ? trim(str_replace("\r\n", "\n", $value)) : '';
         $result[$name] = match ($field['type']) {
-            'list' => array_map(fn ($item) => clean_fields($field['fields'], $item), is_array($value) ? array_values($value) : []),
-            'parts' => clean_parts($field, is_array($value) ? $value : []),
-            'lines' => array_values(array_filter(array_map(trim(...), explode("\n", $text)), fn ($line) => $line !== '')),
             'checkbox' => $value === '1',
             'select' => isset($field['options'][$text]) ? $text : (string) array_key_first($field['options']),
-            'icon' => isset(icon_options()[$text]) ? $text : '',
             default => $text,
         };
     }
     return $result;
-}
-
-function clean_parts(array $field, array $input): array
-{
-    $types = allowed_parts($field);
-    $parts = [];
-    foreach ($input as $part) {
-        $type = is_array($part) && is_string($part['type'] ?? null) ? $part['type'] : '';
-        if (isset($types[$type])) {
-            $parts[] = ['type' => $type] + clean_fields($types[$type]['fields'], $part);
-        }
-    }
-    return $parts;
 }
 
 /**
@@ -450,28 +447,96 @@ function field_errors(array $fields, array $data, bool $complete, string $where 
     return $errors;
 }
 
+/** Opmaak die de editor kan toekennen: [tekst]{serif large orange mark-yellow}. */
+const TEXT_STYLES = [
+    'serif', 'sans', 'small', 'large', 'xlarge', 'italic', 'navy', 'blue', 'orange', 'gray', 'red', 'green',
+    'mark-yellow', 'mark-orange', 'mark-blue', 'mark-green',
+];
+
+/** Een stuk dat de editor als één geheel behandelt en letterlijk terugschrijft. */
+function ed_token(string $source, string $html): string
+{
+    return editing() ? '<ed-token contenteditable="false" data-src="' . e($source) . '">' . $html . '</ed-token>' : $html;
+}
+
+/** ![beschrijving](uploads/foto.jpg){right small}; niet na een \, dan is het gewone tekst. */
+const INLINE_IMAGE = '~(?<!\\\\)!\[((?:\\\\.|[^\[\]\\\\\n])*)\]\(((?:uploads|images)/(?![^)]*\.\.)[\w./-]+\.(?:jpe?g|png|webp))\)(?:\{([a-z ]*)\})?~';
+
+/** Een afbeelding in de tekst. Zonder opgegeven plek staat zij rechts. */
+function inline_image(string $path, string $alt, string $options): string
+{
+    $options = explode(' ', $options);
+    $class = 'k-img';
+    $class .= ' k-img--' . (array_values(array_intersect(['left', 'center'], $options))[0] ?? 'right');
+    foreach (array_intersect(['small', 'large'], $options) as $size) {
+        $class .= " k-img--$size";
+    }
+    $credit = photo_credit($path);
+    // Een eigen element, zodat de opmaak voor span-elementen in de blokken er niet op van toepassing is.
+    return "<k-img class=\"$class\"><img src=\"" . asset($path) . '" alt="' . e($alt) . '" loading="lazy">'
+        . ($credit ? '<small>' . e($credit) . '</small>' : '') . '</k-img>';
+}
+
 /**
- * Ge-escapede tekst met **vet**, [tekst](link) en :pictogram: in de linktekst. Een link die op zijn eigen
- * staat, wordt als losse link opgemaakt. {aantal-verenigingen} en {aantal-locaties} tellen de clubs.
+ * Ge-escapede tekst met **vet**, _cursief_, [tekst](link), [tekst]{opmaak}, ![beschrijving](foto) en :pictogram: in de linktekst.
+ * Met een \ ervoor is een teken gewoon tekst. Een link die op zijn eigen staat, wordt als losse link
+ * opgemaakt. {aantal-verenigingen} en {aantal-locaties} tellen de clubs.
  */
 function markup(string $text, bool $standalone = true): string
 {
-    if (str_contains($text, '{aantal-verenigingen}')) {
-        $text = str_replace('{aantal-verenigingen}', (string) count(unique_clubs()), $text);
-    }
-    if (str_contains($text, '{aantal-locaties}')) {
-        $text = str_replace('{aantal-locaties}', (string) count(club_locations()), $text);
-    }
+    // Alles wat niet meer bewerkt mag worden, staat tijdelijk opzij.
+    $kept = [];
+    $keep = function (string $html) use (&$kept): string {
+        $kept[] = $html;
+        return "\x02" . (count($kept) - 1) . "\x02";
+    };
+    $text = str_replace("\x02", '', $text);
     $alone = $standalone && preg_match('~^\s*\[[^\]\n]+\]\([^)\s]+\)\s*$~D', $text);
-    $html = preg_replace('~\*\*(.+?)\*\*~', '<strong>$1</strong>', e($text));
-    return (string) preg_replace_callback('~\[([^\]\n]+)\]\(([^)\s]+)\)~', function ($m) use ($alone) {
-        $href = htmlspecialchars_decode($m[2], ENT_QUOTES);
-        if (!valid_link($href)) {
-            return $m[0];
+    $text = (string) preg_replace_callback(INLINE_IMAGE, function ($m) use ($keep) {
+        $alt = (string) preg_replace('~\\\\(.)~', '$1', $m[1]);
+        return $keep(ed_token($m[0], inline_image($m[2], $alt, $m[3] ?? '')));
+    }, $text);
+    $text = (string) preg_replace_callback('~\\\\([\\\\*_\[\]{}#!-])~', fn ($m) => $keep($m[1]), $text);
+
+    $html = e($text);
+    foreach (['{aantal-verenigingen}' => fn () => count(unique_clubs()), '{aantal-locaties}' => fn () => count(club_locations())] as $token => $count) {
+        if (str_contains($html, $token)) {
+            $html = str_replace($token, $keep(ed_token($token, (string) $count())), $html);
         }
-        $label = preg_replace_callback('~:([a-z0-9-]+):~', fn ($i) => isset(icon_options()[$i[1]]) ? icon($i[1]) : $i[0], $m[1]);
-        return link_html($href, (string) $label, $alone ? 'k-inline-link' : '', $alone);
-    }, (string) $html);
+    }
+
+    do {
+        $before = $html;
+        $html = (string) preg_replace_callback('~\[([^\[\]]*)\]\{([a-z -]+)\}~', function ($m) use ($keep) {
+            $classes = array_map(
+                fn ($style) => str_starts_with($style, 'mark-') ? 'k-m-' . substr($style, 5) : "k-t-$style",
+                array_intersect(explode(' ', $m[2]), TEXT_STYLES)
+            );
+            return $classes ? $keep('<span class="' . implode(' ', $classes) . '">') . $m[1] . $keep('</span>') : $m[1];
+        }, $html);
+        $html = (string) preg_replace_callback('~\[([^\[\]\n]+)\]\(([^)\s]+)\)~', function ($m) use ($alone, $keep) {
+            $href = htmlspecialchars_decode($m[2], ENT_QUOTES);
+            if (!valid_link($href)) {
+                return $m[0];
+            }
+            $label = preg_replace_callback(
+                '~:([a-z0-9-]+):~',
+                fn ($i) => isset(icon_options()[$i[1]]) ? $keep(ed_token($i[0], icon($i[1]))) : $i[0],
+                $m[1]
+            );
+            [$open, $close] = explode("\x03", link_html($href, "\x03", $alone ? 'k-inline-link' : '', $alone), 2);
+            return $keep($open) . $label . $keep($close);
+        }, $html);
+    } while ($html !== $before);
+
+    $html = (string) preg_replace('~\*\*(.+?)\*\*~', '<strong>$1</strong>', $html);
+    $html = (string) preg_replace('~(?<![\p{L}\p{N}_])_(?![\s_])(.+?)(?<![\s_])_(?![\p{L}\p{N}_])~u', '<em>$1</em>', $html);
+
+    // Een bewaard stuk kan zelf naar een eerder bewaard stuk verwijzen.
+    while (str_contains($html, "\x02")) {
+        $html = (string) preg_replace_callback('~\x02(\d+)\x02~', fn ($m) => $kept[(int) $m[1]], $html);
+    }
+    return $html;
 }
 
 /**
@@ -497,17 +562,28 @@ function markup_blocks(string $text, string $class = '', bool $bareLinks = false
     return $html;
 }
 
-/** @param array<string,mixed> $context Waar het onderdeel staat; zie templates/blocks/section.php. */
-function render_parts(array $parts, array $context = []): void
+/**
+ * @param array<string,mixed> $context Waar het onderdeel staat; zie templates/blocks/section.php.
+ * @param string $at Pad van de lijst met onderdelen.
+ */
+function render_parts(array $parts, array $context = [], string $at = ''): void
 {
     foreach ($parts as $index => $part) {
+        $path = "$at.$index";
+        // display: contents in de editor, zodat de opmaak gelijk blijft aan die van de site.
+        echo editing() ? '<ed-part data-node="' . e($path) . '" data-type="' . e($part['type']) . "\">\n" : '';
         require TEMPLATE_DIR . "/parts/{$part['type']}.php";
+        echo editing() ? "</ed-part>\n" : '';
+    }
+    if (!$parts && editing()) {
+        echo '<ed-empty data-list="' . e($at) . '">Sleep hier een onderdeel naartoe</ed-empty>';
     }
 }
 
 /** @param string $after Extra HTML van een pagina onder de tekst van de paginakop. */
 function render_block(array $block, array $data, int $position, string $after = ''): void
 {
+    $path = "blocks.$position";
     require TEMPLATE_DIR . "/blocks/{$block['type']}.php";
 }
 
@@ -542,7 +618,7 @@ function render_blocks(array $data): void
 }
 
 /** Eén regel in een documentenlijst. Zonder opgegeven soort volgt die uit het adres. */
-function render_document(array $item): void
+function render_document(array $item, string $path = ''): void
 {
     if (!valid_link($item['href'])) {
         return;
@@ -555,6 +631,6 @@ function render_document(array $item): void
             $type = 'Link';
         }
     }
-    $body = icon($internal ? 'arrow-right' : 'file-text') . '<span>' . e($item['label']) . '</span><span class="k-rule-documents__type">' . e($type) . '</span>';
-    echo '<li>' . link_html($item['href'], $body) . "</li>\n";
+    $body = icon($internal ? 'arrow-right' : 'file-text') . '<span>' . ($path === '' ? e($item['label']) : t("$path.label", $item['label'])) . '</span><span class="k-rule-documents__type">' . e($type) . '</span>';
+    echo '<li' . ($path === '' ? '' : ed_node($path)) . '>' . link_html($item['href'], $body) . "</li>\n";
 }

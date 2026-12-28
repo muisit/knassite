@@ -1,7 +1,7 @@
 <?php $slug = fn (array $weapon): string => trim((string) preg_replace('~[^a-z0-9]+~', '-', lower($weapon['name'])), '-'); ?>
-<section class="k-section k-section--tight-top" aria-labelledby="<?= e($block['anchor']) ?>">
+<section class="k-section k-section--tight-top" aria-labelledby="<?= e($block['anchor']) ?>"<?= ed_node($path) ?>>
   <div class="k-container k-container--narrow">
-    <h2 id="<?= e($block['anchor']) ?>" class="k-block-title"><?= e($block['title']) ?></h2>
+    <h2 id="<?= e($block['anchor']) ?>" class="k-block-title"><?= t("$path.title", $block['title']) ?></h2>
     <div class="k-filter-group" role="group" aria-label="Wapen">
 <?php foreach ($block['items'] as $i => $weapon): ?>
       <button data-toggle="ranking" data-value="<?= e($slug($weapon)) ?>" type="button" aria-pressed="<?= $i ? 'false' : 'true' ?>" class="<?= $i ? '' : 'is-active' ?>"><?= e($weapon['name']) ?></button>
@@ -20,9 +20,9 @@
             </tr>
           </thead>
           <tbody role="rowgroup">
-<?php foreach ($weapon['rows'] as $row): ?>
-            <tr role="row">
-              <td role="cell" data-label="Categorie" class="is-primary"><?= e($row['category']) ?></td>
+<?php foreach ($weapon['rows'] as $r => $row): ?>
+            <tr role="row"<?= ed_node("$path.items.$i.rows.$r") ?>>
+              <td role="cell" data-label="Categorie" class="is-primary"><?= t("$path.items.$i.rows.$r.category", $row['category']) ?></td>
 <?php foreach (['men' => 'Heren', 'women' => 'Dames'] as $key => $label): ?>
               <td role="cell" data-label="<?= $label ?>">
 <?php if ($row[$key] !== ''):
@@ -38,14 +38,14 @@
       </div>
     </div>
 <?php endforeach ?>
-<?= markup_blocks($block['note'], 'k-rule-note') ?>
+<?= mb("$path.note", $block['note'], 'k-rule-note') ?>
 <?php if ($block['help_title'] !== ''): ?>
     <aside class="k-calendar-help" aria-label="Meer over wedstrijden">
       <div>
-        <strong><?= e($block['help_title']) ?></strong>
-<?= markup_blocks($block['help_text']) ?>
+        <strong><?= t("$path.help_title", $block['help_title']) ?></strong>
+<?= mb("$path.help_text", $block['help_text']) ?>
       </div>
-<?= implode("\n", array_map(button_html(...), $block['help_buttons'])) ?>
+<?= buttons_html($block['help_buttons'], "$path.help_buttons") ?>
     </aside>
 <?php endif ?>
   </div>
