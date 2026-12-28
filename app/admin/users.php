@@ -65,6 +65,8 @@ function set_password(int $id, string $password, ?int $by = null): void
     db()->prepare('UPDATE users SET password_hash = ?, password_changed_at = UTC_TIMESTAMP(),
             session_version = session_version + 1, updated_at = UTC_TIMESTAMP(), updated_by = ? WHERE id = ?')
         ->execute([password_hash($password, PASSWORD_ARGON2ID), $by, $id]);
+    // Een nieuw wachtwoord na misbruik moet ook de API afsluiten.
+    db()->prepare('DELETE FROM api_keys WHERE user_id = ?')->execute([$id]);
 }
 
 /** Een regel voor de gebruiker die de ander wijzigt, is niet meer geldig. */

@@ -19,6 +19,14 @@ function dispatch(string $requestUri): void
         return;
     }
 
+    if ($path === '/api' || str_starts_with($path, '/api/')) {
+        // De API leest velden en antwoordt met dezelfde functies als het beheer, zonder sessie.
+        require_once APP_DIR . '/admin/session.php';
+        require APP_DIR . '/api/router.php';
+        api_dispatch($path);
+        return;
+    }
+
     if (isset($routes['redirects'][$path])) {
         header('Location: ' . base_path() . $routes['redirects'][$path], true, 301);
         return;

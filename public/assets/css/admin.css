@@ -4,7 +4,9 @@ body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f8f9fa; col
 header { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; padding: .75rem 1.5rem; background: #002a56; color: #fff; }
 header a { color: #fff; font-weight: 700; text-decoration: none; }
 header form { display: flex; gap: .75rem; align-items: center; }
-main { max-width: 26rem; margin: 2rem auto; padding: 0 1rem; }
+main { max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+/* Inloggen en wachtwoord instellen. */
+main.narrow { max-width: 26rem; }
 label { display: block; margin-top: 1rem; font-weight: 600; }
 input { width: 100%; padding: .5rem; font: inherit; border: 1px solid #8a9099; border-radius: 4px; }
 button { padding: .5rem 1rem; font: inherit; font-weight: 600; border: 0; border-radius: 4px; background: #002a56; color: #fff; cursor: pointer; }
@@ -14,7 +16,7 @@ header button { background: #fff; color: #002a56; }
 .notice { padding: .75rem 1rem; border-left: 4px solid #1e6b3a; background: #e7f4ec; }
 header nav { display: flex; flex-wrap: wrap; gap: 1rem; margin-right: auto; }
 header nav a { font-weight: 400; text-decoration: underline; }
-main.wide { max-width: 60rem; }
+main.wide { max-width: 90rem; }
 select { width: 100%; padding: .5rem; font: inherit; border: 1px solid #8a9099; border-radius: 4px; background: #fff; }
 input[type="checkbox"] { width: auto; margin-right: .5rem; }
 .scroll { overflow-x: auto; }

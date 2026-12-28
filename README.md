@@ -134,6 +134,19 @@ In Docker zet je er `docker compose exec php php /var/www/knassite/` voor, in pl
 `site.css` bevat ook een vaste set Tailwind-hulpklassen (uit de oorspronkelijke bouw).
 Een nieuwe Tailwind-klasse in een sjabloon doet dus niets; schrijf daarvoor gewone CSS.
 
+## API voor agents
+
+Onder `/api` zit een JSON-API om pagina's (blokken toevoegen, wijzigen, verwijderen, publiceren), nieuws,
+wedstrijden, clubs en bestanden te beheren. Gebruikersbeheer zit er niet in.
+
+1. Maak in het beheer onder **Profiel** je API-sleutel; elke gebruiker heeft er één, voor al zijn agents.
+   Het profiel toont de tekst die je aan een agent kunt geven.
+2. De agent leest `GET /api` (uitleg) en `GET /api/schema` (soorten blokken en velden). Dezelfde uitleg
+   staat in [app/api/api.md](app/api/api.md).
+
+De sleutel werkt namens de gebruiker die hem maakte. Hij blijft geldig tot je hem intrekt of je wachtwoord
+wijzigt, en werkt niet als de gebruiker is uitgeschakeld.
+
 ## Gegevens
 
 `bin/sync.php` schrijft naar `var/data/`. Zolang daar niets staat, gebruikt de site de

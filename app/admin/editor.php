@@ -87,9 +87,8 @@ function clean_value_parts(array $field, array $input, bool $keepEmpty): array
  *
  * @return ?array Null als de blokken niet bij deze pagina passen.
  */
-function editor_data(array $page, bool $keepEmpty): ?array
+function page_from_input(array $page, mixed $input, bool $keepEmpty): ?array
 {
-    $input = json_decode(post_param('data'), true, 64);
     if (!is_array($input) || !is_array($input['blocks'] ?? null)) {
         return null;
     }
@@ -117,6 +116,12 @@ function editor_data(array $page, bool $keepEmpty): ?array
     }
     $data['blocks'] = $blocks;
     return $data;
+}
+
+/** De pagina die de editor meestuurt. */
+function editor_data(array $page, bool $keepEmpty): ?array
+{
+    return page_from_input($page, json_decode(post_param('data'), true, 64), $keepEmpty);
 }
 
 /** De inhoud van de pagina met de kenmerken voor de editor. */

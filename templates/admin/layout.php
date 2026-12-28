@@ -30,7 +30,7 @@
     </form>
     <?php endif ?>
   </header>
-  <main<?= empty($wide) ? '' : ' class="wide"' ?>>
+  <main<?= !$user ? ' class="narrow"' : (empty($wide) ? '' : ' class="wide"') ?>>
     <h1><?= e($title) ?></h1>
     <?php if ($flash): ?>
     <p class="<?= e($flash[0]) ?>" role="<?= $flash[0] === 'error' ? 'alert' : 'status' ?>"><?= e($flash[1]) ?></p>

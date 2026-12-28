@@ -34,6 +34,7 @@ naar iets dat op gewone hosting draait.
 | `public/` | Webroot: `index.php`, CSS, JavaScript, lettertypen, afbeeldingen, documenten |
 | `app/` | Routing, inhoudslogica, synchronisatie |
 | `app/data/` | Vaste, met de hand beheerde inhoud als PHP-arrays |
+| `app/api/` | JSON-API voor programma's en agents, met haar beschrijving |
 | `app/admin/` | Beheer: routing, sessie, inloggen, wachtwoordherstel, gebruikers, mail |
 | `app/migrations/` | Databaseschema, één SQL-opdracht per bestand |
 | `config/` | `config.php` met databasegegevens, niet in git |
@@ -125,6 +126,23 @@ Uitgangspunten:
 - **Geen scripts:** de Content-Security-Policy staat geen inline JavaScript of bronnen van derden toe.
 
 De keuzes en het databaseschema staan uitgebreider in [CMS-PLAN.md](CMS-PLAN.md).
+
+## API
+
+`dispatch()` geeft alles onder `/api` door aan `app/api/router.php`. Uitgangspunten:
+
+- **Een sleutel in plaats van een sessie** (`Authorization: Bearer`). Elke gebruiker heeft er hooguit één. Die
+  verloopt niet en is in het profiel terug te lezen, dus de database bewaart haar leesbaar: houd reservekopieën afgeschermd.
+  Een nieuw wachtwoord trekt de sleutel in. CSRF speelt niet,
+  omdat een browser de sleutel niet vanzelf meestuurt.
+- **Dezelfde regels als het beheer.** Opslaan, controleren en publiceren gebruiken de functies van de
+  editor en de formulieren. Wel is de API strenger: onbekende velden en waarden geven een fout in
+  plaats van stil te vervallen (`app/api/input.php`).
+- **Versienummers** zijn verplicht bij wijzigen, zodat niemand ongemerkt werk van een ander overschrijft.
+- **Zelfbeschrijvend:** `GET /api` geeft `app/api/api.md`, `GET /api/schema` volgt uit `app/blocks.php`
+  en `app/lists.php`. Een nieuw bloktype werkt dus vanzelf; pas `api.md` aan als de werkwijze wijzigt.
+
+Geen gebruikersbeheer.
 
 ## Inhoud uit de database
 

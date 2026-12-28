@@ -2,6 +2,10 @@
 // Gebruikersbeheer (alleen admin) en het eigen profiel.
 declare(strict_types=1);
 
+require_once APP_DIR . '/config.php';
+
+require_once APP_DIR . '/api/keys.php';
+
 /** UTC uit de database als Nederlandse tijd. */
 function local_time(?string $utc): string
 {
@@ -132,11 +136,28 @@ function delete_user_page(array $user, array $account, bool $post): void
     admin_render('user-delete', ['title' => 'Gebruiker verwijderen', 'user' => $user, 'account' => $account, 'error' => $error]);
 }
 
+/** De API-sleutel maken of intrekken vanuit het profiel. */
+function api_key_action(array $user, string $op): void
+{
+    if ($op === 'key-revoke') {
+        delete_api_key($user['id']);
+        flash('De sleutel is ingetrokken.');
+    } else {
+        create_api_key($user['id']);
+        flash('De sleutel is gemaakt.');
+    }
+    admin_redirect('/admin/profile');
+}
+
 function profile_page(array $user, bool $post): void
 {
     $form = $user;
     $errors = [];
-    if ($post) {
+    $op = post_param('op');
+    if ($post && in_array($op, ['key-create', 'key-revoke'], true)) {
+        api_key_action($user, $op);
+        return;
+    } elseif ($post) {
         $name = trim(post_param('display_name'));
         $email = trim(post_param('email'));
         $password = post_param('password');
@@ -174,5 +195,9 @@ function profile_page(array $user, bool $post): void
             return;
         }
     }
-    admin_render('profile', ['title' => 'Profiel', 'user' => $user, 'form' => $form, 'errors' => $errors]);
+    admin_render('profile', [
+        'title' => 'Profiel', 'user' => $user, 'form' => $form, 'errors' => $errors,
+        'key' => find_api_key($user['id']),
+        'apiUrl' => rtrim(config('base_url'), '/') . '/api',
+    ]);
 }

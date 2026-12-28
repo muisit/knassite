@@ -9,6 +9,8 @@ DirectoryIndex index.php
     RewriteCond %{HTTP:X-Forwarded-Proto} !=https
     RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+    # Niet elke hosting geeft de Authorization-header door aan PHP; de API heeft haar nodig.
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
     # Bestaande bestanden (afbeeldingen, documenten, CSS, JS) direct serveren.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
