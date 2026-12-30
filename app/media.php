@@ -3,8 +3,11 @@
 declare(strict_types=1);
 
 require_once APP_DIR . '/db.php';
+require_once APP_DIR . '/media_categories.php';
 
 const UPLOAD_DIR = PUBLIC_DIR . '/uploads';
+/** Foto's van knas.nl: de synchronisatie beheert de bestanden, hier staan alleen hun gegevens. */
+const NEWS_PHOTO_PREFIX = 'uploads/news/';
 const UPLOAD_MAX = 20 * 1024 * 1024;
 const IMAGE_MAX_SIDE = 2000;
 const IMAGE_MAX_PIXELS = 30_000_000;
@@ -108,8 +111,9 @@ function save_image(string $source, string $target, string $type): void
  * @param array<string,mixed> $file Eén onderdeel van $_FILES.
  * @return int Id van het nieuwe bestand.
  */
-function store_upload(array $file, string $title, string $alt, string $credit, int $by): int
+function store_upload(array $file, string $title, string $alt, string $credit, int $by, ?int $category = null): int
 {
+    check_category($category);
     $error = $file['error'] ?? UPLOAD_ERR_NO_FILE;
     if ($error === UPLOAD_ERR_INI_SIZE || $error === UPLOAD_ERR_FORM_SIZE || ($error === UPLOAD_ERR_OK && $file['size'] > upload_limit())) {
         throw new UploadException('Het bestand is groter dan ' . format_size(upload_limit()) . '.');
@@ -147,8 +151,8 @@ function store_upload(array $file, string $title, string $alt, string $credit, i
         }
         chmod($target, 0644);
         $title = mb_substr($title !== '' ? $title : pathinfo($original, PATHINFO_FILENAME), 0, 150);
-        db()->prepare('INSERT INTO media (path, kind, title, alt, credit, size, created_by) VALUES (?, ?, ?, ?, ?, ?, ?)')
-            ->execute(["uploads/$name", $kind, $title, mb_substr($alt, 0, 250), mb_substr($credit, 0, 100), filesize($target), $by]);
+        db()->prepare('INSERT INTO media (path, kind, title, alt, credit, size, created_by, category_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?)')
+            ->execute(["uploads/$name", $kind, $title, mb_substr($alt, 0, 250), mb_substr($credit, 0, 100), filesize($target), $by, $category]);
     } catch (Throwable $error) {
         if (is_file($target)) {
             unlink($target);
@@ -162,6 +166,57 @@ function store_upload(array $file, string $title, string $alt, string $credit, i
 function list_media(): array
 {
     return db()->query('SELECT * FROM media ORDER BY id DESC')->fetchAll();
+}
+
+/** @param list<int> $ids Bestanden die naar een categorie gaan; null is 'zonder categorie'. */
+function move_media(array $ids, ?int $category): int
+{
+    check_category($category);
+    if (!$ids) {
+        return 0;
+    }
+    $places = implode(',', array_fill(0, count($ids), '?'));
+    db()->prepare("UPDATE media SET category_id = ? WHERE id IN ($places)")->execute([$category, ...$ids]);
+    return count($ids);
+}
+
+function is_news_photo(string $path): bool
+{
+    return str_starts_with($path, NEWS_PHOTO_PREFIX);
+}
+
+/**
+ * Meldt nieuwsfoto's die nog niet in Bestanden staan aan, in de categorie met de markering 'Nieuws'.
+ * De titel komt van het bericht, de beschrijving van de foto in de tekst.
+ *
+ * @param list<array<string,mixed>> $items De berichten van knas.nl.
+ * @return int Aantal nieuw aangemelde foto's.
+ */
+function register_news_photos(array $items): int
+{
+    $titles = array_column($items, 'title', 'nodeId');
+    $alts = [];
+    foreach ($items as $item) {
+        preg_match_all('~<img src="([^"]*)" alt="([^"]*)"~', $item['contentHtml'] ?? '', $images, PREG_SET_ORDER);
+        foreach ($images as [, $src, $alt]) {
+            $alts[html_entity_decode($src, ENT_QUOTES | ENT_HTML5)] = html_entity_decode($alt, ENT_QUOTES | ENT_HTML5);
+        }
+    }
+    $known = array_flip(db()->query("SELECT path FROM media WHERE path LIKE 'uploads/news/%'")->fetchAll(PDO::FETCH_COLUMN));
+    $category = marked_category('news');
+    $insert = db()->prepare("INSERT IGNORE INTO media (path, kind, title, alt, size, category_id) VALUES (?, 'image', ?, ?, ?, ?)");
+    $count = 0;
+    foreach (glob(PUBLIC_DIR . '/' . NEWS_PHOTO_PREFIX . '*.{jpg,png,gif,webp}', GLOB_BRACE) ?: [] as $file) {
+        $path = NEWS_PHOTO_PREFIX . basename($file);
+        if (isset($known[$path])) {
+            continue;
+        }
+        // De bestandsnaam begint met het nummer van het bericht.
+        $title = $titles[(int) basename($file)] ?? pathinfo($file, PATHINFO_FILENAME);
+        $insert->execute([$path, mb_substr($title, 0, 150), mb_substr($alts[$path] ?? '', 0, 250), filesize($file), $category]);
+        $count += $insert->rowCount();
+    }
+    return $count;
 }
 
 function find_media(int $id): ?array

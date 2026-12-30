@@ -107,6 +107,7 @@ function api_media_row(array $media): array
     return [
         'id' => (int) $media['id'], 'path' => $media['path'], 'kind' => $media['kind'], 'title' => $media['title'],
         'alt' => $media['alt'], 'credit' => $media['credit'], 'size' => (int) $media['size'],
+        'category_id' => $media['category_id'] === null ? null : (int) $media['category_id'],
     ];
 }
 
@@ -137,20 +138,33 @@ function api_media_upload(array $user): void
         throw new ApiError(413, 'Het bestand is groter dan ' . format_size(upload_limit()) . '.');
     }
     $text = fn (string $key) => trim(post_param($key));
-    $id = store_upload($_FILES['file'] ?? [], $text('title'), $text('alt'), $text('credit'), $user['id']);
+    $category = $text('category_id');
+    if ($category !== '' && !preg_match('~^\d{1,9}$~D', $category)) {
+        throw new ApiError(422, 'category_id is het nummer van een categorie.');
+    }
+    $id = store_upload($_FILES['file'] ?? [], $text('title'), $text('alt'), $text('credit'), $user['id'], $category === '' ? null : (int) $category);
     json_response(api_media_row(find_media($id)), 201);
 }
 
 function api_media_update(array $media, array $body): void
 {
+    $move = array_key_exists('category_id', $body);
+    $category = $body['category_id'] ?? null;
+    if ($category !== null && !is_int($category)) {
+        throw new ApiError(422, 'category_id is het nummer van een categorie, of null.');
+    }
+    unset($body['category_id']);
     foreach ($body as $key => $value) {
         if (!in_array($key, ['title', 'alt', 'credit'], true) || !is_string($value)) {
-            throw new ApiError(422, 'Alleen title, alt en credit zijn te wijzigen, als tekst.');
+            throw new ApiError(422, 'Alleen title, alt, credit (als tekst) en category_id zijn te wijzigen.');
         }
     }
     $new = array_map(trim(...), $body) + $media;
     if ($new['title'] === '') {
         throw new ApiError(422, 'Vul een titel in.');
+    }
+    if ($move) {
+        move_media([(int) $media['id']], $category);
     }
     update_media((int) $media['id'], $new['title'], $new['alt'], $new['credit']);
     json_response(api_media_row(find_media((int) $media['id'])));
@@ -158,9 +172,60 @@ function api_media_update(array $media, array $body): void
 
 function api_media_delete(array $media): void
 {
+    if (is_news_photo($media['path'])) {
+        throw new ApiError(409, 'Een nieuwsfoto van knas.nl kan niet worden verwijderd.');
+    }
     if (media_usage($media['path']) || list_usage($media['path'])) {
         throw new ApiError(409, 'Dit bestand wordt nog gebruikt en kan niet worden verwijderd.');
     }
     delete_media($media);
     json_response(['deleted' => (int) $media['id']]);
+}
+
+function api_category_row(array $category): array
+{
+    return array_intersect_key($category, array_flip(['id', 'parent_id', 'name', 'mark', 'keywords', 'path', 'files']));
+}
+
+function api_categories(string $method, ?int $id): void
+{
+    $tree = category_tree();
+    if ($id === null && $method === 'GET') {
+        json_response(['items' => array_values(array_map(api_category_row(...), $tree))]);
+        return;
+    }
+    if ($id === null) {
+        $method === 'POST' || api_method_not_allowed();
+        api_category_save(null, ['name' => '', 'parent_id' => null, 'mark' => null, 'keywords' => ''], api_body());
+        return;
+    }
+    $category = $tree[$id] ?? throw new ApiError(404, "Categorie $id bestaat niet.");
+    switch ($method) {
+        case 'GET':
+            json_response(api_category_row($category));
+            return;
+        case 'PATCH':
+            api_category_save($id, $category, api_body());
+            return;
+        case 'DELETE':
+            delete_category($id);
+            json_response(['deleted' => $id]);
+            return;
+        default:
+            api_method_not_allowed();
+    }
+}
+
+function api_category_save(?int $id, array $old, array $body): void
+{
+    $new = $body + $old;
+    if (array_diff(array_keys($body), ['name', 'parent_id', 'mark', 'keywords'])
+        || !is_string($new['keywords'])
+        || !is_string($new['name'])
+        || ($new['parent_id'] !== null && !is_int($new['parent_id']))
+        || ($new['mark'] !== null && !is_string($new['mark']))) {
+        throw new ApiError(422, 'Geef name (tekst), parent_id (nummer of null), mark ("news", "collection" of null) en keywords (tekst).');
+    }
+    $saved = save_category($id, $new['name'], $new['parent_id'], $new['mark'], $new['keywords']);
+    json_response(api_category_row(category_tree()[$saved]), $id === null ? 201 : 200);
 }

@@ -31,7 +31,7 @@ function api_dispatch(string $path): void
             header('WWW-Authenticate: Bearer');
         }
         json_response(['error' => $error->getMessage()] + $error->extra, $error->status);
-    } catch (UploadException $error) {
+    } catch (UploadException | CategoryException $error) {
         json_response(['error' => $error->getMessage()], 422);
     } catch (Throwable $error) {
         error_log('API: ' . $error);
@@ -63,6 +63,10 @@ function api_route(string $path): void
     }
     if (preg_match('~^/api/lists/(clubs|news|tournaments)(?:/(\d{1,9}))?$~D', $path, $m)) {
         api_lists($user, $method, $m[1], isset($m[2]) ? (int) $m[2] : null);
+        return;
+    }
+    if (preg_match('~^/api/media-categories(?:/(\d{1,9}))?$~D', $path, $m)) {
+        api_categories($method, isset($m[1]) ? (int) $m[1] : null);
         return;
     }
     if (preg_match('~^/api/media(?:/(\d{1,9}))?$~D', $path, $m)) {

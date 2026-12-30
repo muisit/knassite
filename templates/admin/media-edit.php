@@ -14,10 +14,14 @@
   <input id="alt" name="alt" value="<?= e($media['alt']) ?>" maxlength="250">
   <label for="credit">Fotograaf</label>
   <input id="credit" name="credit" value="<?= e($media['credit']) ?>" maxlength="100">
+  <label for="category">Categorie</label>
+  <?php category_select('category', $tree, $media['category_id'] === null ? null : (int) $media['category_id']) ?>
   <button type="submit">Opslaan</button>
 </form>
 <hr>
-<?php if ($usage): ?>
+<?php if ($newsPhoto): ?>
+<p class="muted">Deze foto komt uit het nieuws van knas.nl en wordt door de synchronisatie beheerd. Verwijderen kan niet.</p>
+<?php elseif ($usage): ?>
 <p>Verwijderen kan niet, want dit bestand wordt gebruikt op:</p>
 <ul>
   <?php foreach ($usage as $page): ?>

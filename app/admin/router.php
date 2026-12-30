@@ -10,6 +10,7 @@ require_once APP_DIR . '/admin/pages.php';
 require_once APP_DIR . '/admin/editor.php';
 require_once APP_DIR . '/admin/media.php';
 require_once APP_DIR . '/admin/lists.php';
+require_once APP_DIR . '/admin/news_photos.php';
 
 function admin_dispatch(string $path): void
 {
@@ -110,8 +111,18 @@ function admin_route(string $path): void
         return;
     }
 
+    if (preg_match('~^/admin/media/categories(?:/(\d{1,9}))?$~D', $path, $m)
+        && categories_route($user, isset($m[1]) ? (int) $m[1] : null, $post)) {
+        return;
+    }
+
     if (preg_match('~^/admin/media(?:/(\d{1,9}))?$~D', $path, $m)
         && media_route($user, isset($m[1]) ? (int) $m[1] : null, $post)) {
+        return;
+    }
+
+    if ($path === '/admin/news-photos') {
+        news_photos_page($user, $post);
         return;
     }
 

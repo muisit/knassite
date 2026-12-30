@@ -21,7 +21,7 @@ naar iets dat op gewone hosting draait.
                           cron
                            │
   knas.nl, nahouw.net ──► bin/sync.php ──► var/data/*.json
-                                      └──► public/images/news/, PDF in public/docs/
+                                      └──► public/uploads/news/, PDF in public/docs/
                                                   │
   bezoeker ──► public/index.php ──► app/router.php ──► templates/ ──► HTML
                                        │
@@ -187,13 +187,26 @@ gesynchroniseerde deel, en de clubzoeker meldt dat de lijst niet beschikbaar is.
 
 ## Uploads
 
-`app/media.php` slaat bestanden op in `public/uploads/`, met gegevens in de tabel `media`. Uitgangspunten:
+`app/media.php` slaat bestanden op in `public/uploads/`, met gegevens in de tabel `media`.
+
+Bestanden zijn in te delen in categorieën met subcategorieën (`app/media_categories.php`, tabel
+`media_categories`); een bestand staat in hooguit één categorie. Eén categorie kan gemarkeerd zijn als
+'Nieuws' en één als 'Collectie'. De foto's van knas.nl staan ook in `media`, in de categorie 'Nieuws':
+de synchronisatie zet ze in `public/uploads/news/` en meldt ze aan. In `public/images/news/` staan alleen
+nog de foto's bij `app/seed/news.json`.
+
+Een nieuwsbericht zonder eigen foto krijgt een foto uit 'Collectie', gekozen op de trefwoorden van de
+categorieën (`app/news_photos.php`). De synchronisatie legt de keuze vast (tabel `news_photo_links`); in
+het beheer is zij per bericht aan te passen (`/admin/news-photos`). Die foto staat op de kaart, niet in het geopende
+artikel. Zonder database of zonder foto's in de collectie blijft de reservefoto uit `images/fencing/`.
+
+Uitgangspunten:
 
 - De soort volgt uit de inhoud (`finfo`), niet uit de naam; de extensie bepalen wij.
 - Foto's worden opnieuw opgeslagen en verkleind. Daarmee verdwijnen ook gegevens zoals de locatie.
 - In de uploadmap voert de webserver niets uit (`public/uploads/.htaccess`).
 - Ook alle foto's voor pagina's en lijsten staan hier, niet in git (migratie 012). In
-  `public/images/` blijven de logo's, de nieuwsfoto's van de synchronisatie en `fencing-01` t/m `-10`,
+  `public/images/` blijven de logo's, de nieuwsfoto's bij `app/seed/` en `fencing-01` t/m `-10`,
   die de synchronisatie als reservefoto gebruikt. Bij een nieuwe installatie komen de foto's uit de
   reservekopie van `public/uploads/`: zet ze terug vóór `bin/migrate.php`.
 - Een bestand dat in een concept of op de site staat, kan niet worden verwijderd.
@@ -249,5 +262,6 @@ de opmaak van knas.nl of nahouw.net kan het breken.
    door gewone CSS, zodat er één manier van opmaken overblijft.
 5. **Tests.** Er zijn geen automatische tests. De synchronisatie is de eerste kandidaat: opgeslagen
    voorbeeldpagina's van de bronnen met de verwachte uitvoer.
-6. **Foto's opruimen.** Nieuwsfoto's van verwijderde berichten blijven staan, net als in het origineel.
+6. **Foto's opruimen.** Nieuwsfoto's van verwijderde berichten blijven staan, net als in het origineel. Ze
+   blijven ook in Bestanden staan en zijn daar niet te verwijderen.
 7. **Repositorygrootte.** Afbeeldingen en documenten (ruim 20 MB) staan in git.

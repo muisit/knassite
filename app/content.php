@@ -145,6 +145,8 @@ function all_news(): array
         $item['category'] = news_category($item);
     }
     unset($item);
+    require_once APP_DIR . '/news_photos.php';
+    $news = with_collection_photos($news);
     usort($news, fn ($a, $b) => strcmp($b['dateISO'] ?? '', $a['dateISO'] ?? ''));
     return $news;
 }
@@ -182,13 +184,14 @@ function article_path(string $id): string
     return '/nieuws/' . rawurlencode($id);
 }
 
-/** De naam onder een foto: bij uploads de fotograaf uit Bestanden. */
+/** De naam onder een foto: bij uploads en nieuwsfoto's de fotograaf uit Bestanden. */
 function photo_credit(?string $src): ?string
 {
     if (!$src) {
         return null;
     }
-    if (str_starts_with($src, 'uploads/')) {
+    // Ook bij nieuwsfoto's kan in Bestanden een fotograaf ingevuld zijn; die bij app/seed/ staan in images/news/.
+    if (str_starts_with($src, 'uploads/') || str_starts_with($src, 'images/news/')) {
         static $credits = null;
         if ($credits === null) {
             try {
@@ -200,8 +203,8 @@ function photo_credit(?string $src): ?string
         }
         return isset($credits[$src]) ? "Foto: {$credits[$src]}" : null;
     }
-    // De foto's die bij de code horen; nieuwsfoto's en logo's krijgen geen naam.
-    return str_starts_with($src, 'images/') && !str_starts_with($src, 'images/news/') && !str_starts_with($src, 'images/brand/')
+    // De foto's die bij de code horen; logo's krijgen geen naam.
+    return str_starts_with($src, 'images/') && !str_starts_with($src, 'images/brand/')
         ? 'Foto: Emmie' : null;
 }
 

@@ -182,6 +182,9 @@ function editor_links(): array
         $links[] = ['href' => $path, 'title' => ($titles[$name] ?? $name) . " ($path)"];
     }
     foreach (list_media() as $media) {
+        if (is_news_photo($media['path'])) {
+            continue;
+        }
         $links[] = ['href' => $media['path'], 'title' => 'Upload: ' . $media['title']];
     }
     foreach (glob(PUBLIC_DIR . '/docs/{,*/}*.{pdf,doc,docx}', GLOB_BRACE) ?: [] as $file) {

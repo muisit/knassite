@@ -19,7 +19,7 @@ Opzet en ontwerpkeuzes: [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md).
 
 1. Zet de hele map op de server, bij voorkeur buiten de webroot.
 2. Laat de webroot (document root) naar `public/` wijzen.
-3. De gebruiker waaronder cron draait moet kunnen schrijven in `var/`, `public/images/news/`
+3. De gebruiker waaronder cron draait moet kunnen schrijven in `var/`, `public/uploads/news/`
    en `public/docs/topsport/`. De webserver moet kunnen schrijven in `public/uploads/`, en hoeft de rest
    alleen te lezen. Zet in de PHP-instellingen `upload_max_filesize` op 20M en `post_max_size` op 22M
    (met minder kun je alleen kleinere bestanden uploaden).
@@ -121,6 +121,7 @@ In Docker zet je er `docker compose exec php php /var/www/knassite/` voor, in pl
 |---|---|
 | Teksten, opbouw en foto's van de inhoudspagina's | in het beheer, onder `/admin/pages`, met "Bewerken" (visuele editor, op een desktop) |
 | Foto's en bestanden uploaden | in het beheer, onder `/admin/media` |
+| Categorieën van foto's en bestanden | in het beheer, onder `/admin/media/categories` |
 | Koppen en vaste teksten van startpagina, nieuws, kalender en clubzoeker | in het beheer, onder `/admin/pages` |
 | Filters, meldingen en knoppen op die pagina's | `templates/pages/<pagina>.php` |
 | Welk adres bij welke pagina hoort, titels en omschrijvingen | `app/data/routes.php` |

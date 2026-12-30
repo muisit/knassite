@@ -74,8 +74,8 @@ Datums zijn `jjjj-mm-dd`. De coördinaten van een club worden bij het adres opge
 | Verzoek | Doet |
 |---|---|
 | `GET /api/media` | Alle geüploade bestanden |
-| `POST /api/media` | Upload als `multipart/form-data`: `file`, en optioneel `title`, `alt`, `credit` |
-| `PATCH /api/media/{id}` | `{title?, alt?, credit?}` |
+| `POST /api/media` | Upload als `multipart/form-data`: `file`, en optioneel `title`, `alt`, `credit`, `category_id` |
+| `PATCH /api/media/{id}` | `{title?, alt?, credit?, category_id?}`; `category_id: null` haalt het bestand uit zijn categorie |
 | `DELETE /api/media/{id}` | Verwijdert een bestand dat nergens meer gebruikt wordt |
 
 Toegestaan: JPG, PNG, WebP, PDF, Word, Excel en PowerPoint. Gebruik daarna `path` uit het antwoord
@@ -84,3 +84,25 @@ in een afbeeldingsveld of link.
 ```sh
 curl -H "Authorization: Bearer $KNAS_KEY" -F file=@foto.jpg -F alt="Twee schermers" {base}/api/media
 ```
+
+Foto's met een `path` onder `uploads/news/` komen van knas.nl. De synchronisatie voegt ze toe; ze zijn niet
+te verwijderen.
+
+### Categorieën
+
+Een bestand staat in hooguit één categorie. Categorieën kunnen subcategorieën hebben.
+
+| Verzoek | Doet |
+|---|---|
+| `GET /api/media-categories` | Alle categorieën in boomvolgorde: `id`, `parent_id`, `name`, `mark`, `keywords`, `path`, `files` |
+| `POST /api/media-categories` | `{name, parent_id?, mark?, keywords?}` |
+| `GET /api/media-categories/{id}` | Eén categorie |
+| `PATCH /api/media-categories/{id}` | `{name?, parent_id?, mark?, keywords?}` |
+| `DELETE /api/media-categories/{id}` | Alleen zonder markering en subcategorieën; de bestanden blijven, zonder categorie |
+
+`mark` is `"news"` (hier komen de foto's van knas.nl), `"collection"` of `null`. Elke markering hoort bij
+hooguit één categorie: geef je haar aan een andere, dan verhuist ze.
+
+`keywords` is tekst, gescheiden door komma's. Een nieuwsbericht zonder eigen foto krijgt een foto uit de
+categorie onder 'Collectie' waarvan de trefwoorden het vaakst in titel en tekst staan; zonder duidelijke
+winnaar uit een categorie zonder trefwoorden.

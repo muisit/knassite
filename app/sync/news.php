@@ -8,9 +8,9 @@ const TRACKER_URL = KNAS_URL . '/tracker';
 const TRACKER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36';
 const FEED_AGENT = 'KNAS-website-news-sync/1.0 (+https://www.knas.nl)';
 const MAX_ITEMS = 60;
-const IMAGE_DIR = PUBLIC_DIR . '/images/news';
+const IMAGE_DIR = PUBLIC_DIR . '/uploads/news';
 const MAX_IMAGE_WIDTH = 1600;
-const IMAGE_TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
+const NEWS_IMAGE_TYPES = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/gif' => 'gif', 'image/webp' => 'webp'];
 const TAG_MAP = [
     'p' => 'p', 'br' => 'br', 'strong' => 'strong', 'b' => 'strong', 'em' => 'em', 'i' => 'em',
     'ul' => 'ul', 'ol' => 'ol', 'li' => 'li', 'blockquote' => 'blockquote', 'a' => 'a', 'img' => 'img', 'hr' => 'hr',
@@ -139,19 +139,19 @@ function download_image(string $url, int $nodeId): string
 
     foreach (glob(IMAGE_DIR . "/$nodeId-$safe.*") ?: [] as $existing) {
         if (!str_ends_with($existing, '.tmp')) {
-            return 'images/news/' . basename($existing);
+            return 'uploads/news/' . basename($existing);
         }
     }
 
     $response = http_get_ok($url, FEED_AGENT);
     $type = strtolower(trim(explode(';', $response['type'])[0]));
-    $ext = IMAGE_TYPES[$type] ?? null;
+    $ext = NEWS_IMAGE_TYPES[$type] ?? null;
     if (!$ext) {
         throw new RuntimeException('geen ondersteund afbeeldingstype (' . ($type ?: 'onbekend') . ')');
     }
     [$data, $ext] = optimize_image($response['body'], $ext);
     write_atomic(IMAGE_DIR . "/$nodeId-$safe.$ext", $data);
-    return "images/news/$nodeId-$safe.$ext";
+    return "uploads/news/$nodeId-$safe.$ext";
 }
 
 // --- HTML opschonen ----------------------------------------------------------
@@ -567,5 +567,23 @@ function sync_news(): void
     sync_log(sprintf('[knas-nieuws] %d nieuw, %d verwijderd, %d totaal opgeslagen.', count($new), $removed, count($result)));
     foreach ($new as $item) {
         sync_log("  + {$item['title']}");
+    }
+
+    // Het nieuws zelf werkt zonder database; lukt het aanmelden niet, dan volgt het een volgende keer.
+    try {
+        require_once APP_DIR . '/media.php';
+        if ($count = register_news_photos($result)) {
+            sync_log("[knas-nieuws] $count foto's toegevoegd aan Bestanden.");
+        }
+    } catch (Throwable $error) {
+        sync_warn("[knas-nieuws] Foto's niet toegevoegd aan Bestanden ({$error->getMessage()}).");
+    }
+    try {
+        require_once APP_DIR . '/news_photos.php';
+        if ($count = assign_news_photos()) {
+            sync_log("[knas-nieuws] $count berichten zonder foto kregen er een uit de collectie.");
+        }
+    } catch (Throwable $error) {
+        sync_warn("[knas-nieuws] Geen foto's uit de collectie vastgelegd ({$error->getMessage()}).");
     }
 }
