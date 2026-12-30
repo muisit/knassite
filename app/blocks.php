@@ -336,12 +336,9 @@ function available_images(): array
 {
     static $images = null;
     if ($images === null) {
-        $files = [
-            ...glob(PUBLIC_DIR . '/uploads/*.{jpg,png,webp}', GLOB_BRACE) ?: [],
-            ...glob(PUBLIC_DIR . '/images/*/*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: [],
-        ];
+        // Alleen de uploads: images/ hoort bij de vormgeving van de site.
+        $files = glob(PUBLIC_DIR . '/uploads/*.{jpg,png,webp}', GLOB_BRACE) ?: [];
         $images = array_map(fn ($file) => substr($file, strlen(PUBLIC_DIR) + 1), $files);
-        $images = array_values(array_filter($images, fn ($image) => !str_starts_with($image, 'images/news/')));
     }
     return $images;
 }

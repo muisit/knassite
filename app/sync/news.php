@@ -449,7 +449,6 @@ function parse_article(string $title, int $nodeId, ?int $published, string $auth
     $rubriek = $terms['taxonomy-vocabulary-6'] ?? [];
     $doelgroep = $terms['taxonomy-vocabulary-1'] ?? [];
     $category = $rubriek[0] ?? (preg_match('/^NKE\b/i', $title) ? 'NK Equipe' : ($doelgroep[0] ?? 'Nieuws'));
-    $fallback = sprintf('images/fencing/fencing-%02d.jpg', $nodeId % 10 + 1);
 
     return array_filter([
         'id' => $id,
@@ -461,7 +460,7 @@ function parse_article(string $title, int $nodeId, ?int $published, string $auth
         'author' => $author !== '' ? $author : null,
         'summary' => make_summary($content, $title),
         'contentHtml' => $content,
-        'image' => $cover ?? $fallback,
+        'image' => $cover,
         'hasOwnImage' => $cover !== null,
         // Heeft het bericht op knas.nl een eigen foto, ook als die hier vervangen is?
         'replacedImage' => $clean['skipped'] !== null ? true : null,
@@ -628,6 +627,10 @@ function sync_news(): void
     }
     try {
         require_once APP_DIR . '/news_photos.php';
+        require_once APP_DIR . '/news_override.php';
+        if ($count = drop_local_versions($gone)) {
+            sync_log("[knas-nieuws] $count lokale versies van verdwenen berichten verwijderd.");
+        }
         drop_automatic_links($gone);
         if ($count = assign_news_photos()) {
             sync_log("[knas-nieuws] $count berichten zonder foto kregen er een uit de collectie.");

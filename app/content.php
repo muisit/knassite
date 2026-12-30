@@ -124,23 +124,30 @@ function editorial_news(): array
         'author' => $item['author'],
         'sourceUrl' => $item['source_url'],
         'markup' => true,
-    ], list_entries('news'));
+        'text' => $item['text'],
+    ] + ($item['html'] !== '' ? ['contentHtml' => $item['html']] : []), list_entries('news'));
 }
 
-/** Alle berichten, nieuwste eerst: automatisch van knas.nl aangevuld met redactionele berichten. */
+/** Alle berichten, nieuwste eerst: van knas.nl, met de lokale versies en redactionele berichten. */
 function all_news(): array
 {
     static $news = null;
     if ($news !== null) {
         return $news;
     }
+    require_once APP_DIR . '/news_override.php';
     $news = synced_data('news')['items'] ?? [];
     $ids = array_flip(array_column($news, 'id'));
     foreach (editorial_news() as $item) {
-        if (!isset($ids[$item['id']])) {
+        // Een eigen bericht met het kenmerk van een bericht van knas.nl is de lokale versie ervan.
+        if (isset($ids[$item['id']])) {
+            $news[$ids[$item['id']]] = merge_news($news[$ids[$item['id']]], $item);
+        } else {
             $news[] = $item;
         }
     }
+    $hidden = hidden_news();
+    $news = array_values(array_filter($news, fn ($item) => !isset($hidden[$item['id']])));
     foreach ($news as &$item) {
         $item['category'] = news_category($item);
     }

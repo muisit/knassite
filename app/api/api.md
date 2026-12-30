@@ -69,6 +69,11 @@ beginnen opsommingen met `- ` en een tussenkop met `## `. Geen HTML. Links begin
 Datums zijn `jjjj-mm-dd`. De coördinaten van een club worden bij het adres opgezocht.
 `visible: false` verbergt een regel zonder haar te verwijderen.
 
+Een regel in `news` met `data.ref` (bijvoorbeeld `news-4001`) is de lokale versie van dat bericht van knas.nl en
+wordt in plaats daarvan getoond; met `visible: false` staat het bericht helemaal niet op de site. De synchronisatie verwijdert haar als het bericht niet meer bij de 60 nieuwste
+hoort. Zo'n versie maak je in het beheer; `ref` is via de API niet te zetten. `data.html` is de tekst uit de
+tekstverwerker; geef je `text` mee, dan vervangt die tekst haar.
+
 ## Bestanden
 
 | Verzoek | Doet |

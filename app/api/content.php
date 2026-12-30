@@ -80,6 +80,10 @@ function api_list_save(array $user, string $list, ?array $item, array $body): vo
             $data[$name] = $old[$name] ?? '';
         }
     }
+    // Nieuwe tekst vervangt de opgemaakte tekst uit het beheer, anders zou zij niet te zien zijn.
+    if ($list === 'news' && array_key_exists('text', $given)) {
+        $data['html'] = '';
+    }
     $errors = field_errors($fields, $data, true);
     if ($list === 'clubs' && !$errors) {
         [$data, $problem] = locate_club($data, $old);
@@ -94,11 +98,17 @@ function api_list_save(array $user, string $list, ?array $item, array $body): vo
     $visible = $body['visible'] ?? (bool) ($item['visible'] ?? true);
     if (!$item) {
         $id = create_list_item($list, $data, $visible, $user['id']);
+        if ($list === 'news') {
+            local_image_chosen(null, $data);
+        }
         json_response(api_list_row(find_list_item($list, $id)), 201);
         return;
     }
     if (!update_list_item((int) $item['id'], $data, $visible, $body['version'], $user['id'])) {
         throw new ApiError(409, 'Deze regel is intussen gewijzigd. Lees haar opnieuw.', ['version' => (int) $item['version']]);
+    }
+    if ($list === 'news') {
+        local_image_chosen($old, $data);
     }
     json_response(api_list_row(find_list_item($list, (int) $item['id'])));
 }

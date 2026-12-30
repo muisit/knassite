@@ -133,3 +133,40 @@ for (const select of document.querySelectorAll('select[data-save]')) {
     });
   });
 }
+
+// Tekstverwerker voor de lokale versie van een bericht. Zonder script blijft het tekstveld met HTML staan.
+const editor = document.querySelector('.editor');
+if (editor) {
+  const area = editor.querySelector('.editor-area');
+  const field = document.getElementById('article');
+  editor.hidden = false;
+  field.hidden = true;
+  document.execCommand('defaultParagraphSeparator', false, 'p');
+  document.execCommand('styleWithCSS', false, false);
+  const sync = () => { field.value = area.innerHTML; };
+  area.addEventListener('input', sync);
+  field.form.addEventListener('submit', sync);
+
+  area.addEventListener('paste', (event) => {
+    event.preventDefault();
+    document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+  });
+  // Een link in de tekst openen zou het bewerken onderbreken.
+  area.addEventListener('click', (event) => { if (event.target.closest('a')) event.preventDefault(); });
+
+  for (const button of editor.querySelectorAll('[data-command]')) {
+    // De selectie in de tekst moet blijven bestaan.
+    button.addEventListener('mousedown', (event) => event.preventDefault());
+    button.addEventListener('click', () => {
+      const { command } = button.dataset;
+      let { value } = button.dataset;
+      area.focus();
+      if (command === 'createLink') {
+        value = window.prompt('Adres van de link (https://…, mailto:… of /pagina)')?.trim();
+        if (!value) return;
+      }
+      document.execCommand(command, false, value);
+      sync();
+    });
+  }
+}

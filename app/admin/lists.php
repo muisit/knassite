@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once APP_DIR . '/lists.php';
 require_once APP_DIR . '/media.php';
+require_once APP_DIR . '/news_override.php';
 
 /** @return bool False als de lijst of regel niet bestaat. */
 function lists_route(array $user, string $list, string $target, bool $post): bool
@@ -29,7 +30,19 @@ function lists_overview(array $user, string $list): void
         'news' => fn ($a, $b) => strcmp($b['data']['date'], $a['data']['date']),
         'tournaments' => fn ($a, $b) => strcmp($a['data']['date'], $b['data']['date']),
     });
-    admin_render('list', ['title' => list_types()[$list]['label'], 'user' => $user, 'list' => $list, 'items' => $items, 'wide' => true]);
+    // Per bericht van knas.nl de regel met de lokale versie. Die staat bij het bericht, niet bij de eigen berichten.
+    $knas = $list === 'news' ? knas_news() : [];
+    $versions = [];
+    foreach ($knas ? $items : [] as $key => $item) {
+        if (isset($knas[$item['data']['ref']])) {
+            $versions[$item['data']['ref']] = $item;
+            unset($items[$key]);
+        }
+    }
+    admin_render('list', [
+        'title' => $list === 'news' ? 'Nieuws' : list_types()[$list]['label'], 'user' => $user, 'list' => $list, 'items' => $items, 'wide' => true,
+        'knas' => $knas, 'versions' => $versions,
+    ]);
 }
 
 /** Vult de coördinaten van een club aan als die ontbreken of het adres is gewijzigd. */
@@ -57,9 +70,24 @@ function list_item_page(array $user, string $list, ?array $item, bool $post): vo
     $visible = (bool) ($item['visible'] ?? true);
     $version = (int) ($item['version'] ?? 0);
     $errors = [];
+    // Een lokale versie van een bericht van knas.nl: een bestaande, of een nieuwe via ?ref=.
+    $knas = $list === 'news' ? knas_news()[$item ? $data['ref'] : ($post ? (string) ($_POST['f']['ref'] ?? '') : query_param('ref'))] ?? null : null;
+    if ($knas && !$item) {
+        foreach (admin_list_items($list) as $existing) {
+            if ($existing['data']['ref'] === $knas['id']) {
+                admin_redirect("/admin/lists/$list/{$existing['id']}");
+                return;
+            }
+        }
+        $data = [
+            'ref' => $knas['id'], 'title' => $knas['title'], 'date' => substr($knas['dateISO'], 0, 10), 'time' => substr($knas['dateISO'], 11, 8),
+            'category' => news_category($knas), 'summary' => $knas['summary'], 'author' => $knas['author'] ?? '',
+            'source_url' => $knas['sourceUrl'] ?? '',
+        ] + $data;
+    }
     if ($post && $item && post_param('op') === 'delete') {
         delete_list_item($item['id']);
-        flash("{$data[$type['title']]} is verwijderd.");
+        flash($knas ? 'De lokale versie is verwijderd. De site toont weer die van knas.nl.' : "{$data[$type['title']]} is verwijderd.");
         admin_redirect("/admin/lists/$list");
         return;
     }
@@ -67,6 +95,12 @@ function list_item_page(array $user, string $list, ?array $item, bool $post): vo
         $data = clean_fields($type['fields'], $_POST['f'] ?? []);
         $visible = post_param('visible') === '1';
         $version = (int) post_param('version');
+        if ($knas) {
+            // Ongewijzigde tekst niet vastleggen: dan komen verbeteringen op knas.nl nog door.
+            $html = sanitize_article($data['html']);
+            $data['html'] = $html === sanitize_article($knas['contentHtml'] ?? '') ? '' : $html;
+            $data['text'] = '';
+        }
         $errors = field_errors($type['fields'], $data, true);
         if ($list === 'clubs' && !$errors) {
             [$data, $problem] = locate_club($data, $item['data'] ?? null);
@@ -77,11 +111,17 @@ function list_item_page(array $user, string $list, ?array $item, bool $post): vo
         if (!$errors) {
             if (!$item) {
                 create_list_item($list, $data, $visible, $user['id']);
+                if ($list === 'news') {
+                    local_image_chosen(null, $data);
+                }
                 flash('Toegevoegd.' . ($visible ? ' Het staat direct op de site.' : ''));
                 admin_redirect("/admin/lists/$list");
                 return;
             }
             if (update_list_item($item['id'], $data, $visible, $version, $user['id'])) {
+                if ($list === 'news') {
+                    local_image_chosen($item['data'], $data);
+                }
                 flash('Opgeslagen.');
                 admin_redirect("/admin/lists/$list/{$item['id']}");
                 return;
@@ -89,8 +129,11 @@ function list_item_page(array $user, string $list, ?array $item, bool $post): vo
             $errors[] = 'Niet opgeslagen: iemand anders heeft deze regel intussen gewijzigd. Open haar opnieuw.';
         }
     }
+    // Wat de tekstverwerker toont: de lokale tekst, en zolang die er niet is die van knas.nl.
+    $article = !$knas ? '' : ($data['html'] !== '' ? $data['html'] : ($data['text'] !== '' ? markup_blocks($data['text']) : ($knas['contentHtml'] ?? '')));
     admin_render('list-item', [
-        'title' => $item ? $item['data'][$type['title']] : "{$type['item']} toevoegen", 'user' => $user, 'list' => $list,
+        'knas' => $knas, 'article' => sanitize_article($article),
+        'title' => $item ? $item['data'][$type['title']] : ($knas ? 'Bericht van knas.nl aanpassen' : "{$type['item']} toevoegen"), 'user' => $user, 'list' => $list,
         'item' => $item, 'data' => $data, 'visible' => $visible, 'version' => $version, 'errors' => $errors,
     ]);
 }
@@ -120,7 +163,7 @@ function form_fields(array $fields, array $values): void
             $options = $field['options'] ?? ['' => '(geen)'];
             if ($field['type'] === 'image') {
                 foreach (available_images() as $image) {
-                    $options[$image] = isset($uploads[$image]) ? 'Upload: ' . $uploads[$image] : $image;
+                    $options[$image] = $uploads[$image] ?? $image;
                 }
             }
             echo "<select$attributes>";

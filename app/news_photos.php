@@ -278,20 +278,20 @@ function drop_automatic_links(array $ids): void
 function news_photo_usage(): array
 {
     $links = news_photo_links();
-    $items = array_column(synced_data('news')['items'] ?? [], null, 'id');
-    $items += array_column(editorial_news(), null, 'id');
     $usage = [];
-    foreach ($items as $id => $item) {
+    // Van een aangepast bericht tellen beide versies: zonder de lokale geldt die van knas.nl weer.
+    foreach ([...synced_data('news')['items'] ?? [], ...editorial_news()] as $item) {
+        $id = $item['id'];
         $paths = [$links[$id]['path'] ?? $item['image'] ?? ''];
         preg_match_all('~<img src="([^"]*)"~', $item['contentHtml'] ?? '', $images);
         foreach ($images[1] as $src) {
             $paths[] = html_entity_decode($src, ENT_QUOTES | ENT_HTML5);
         }
-        foreach (array_unique(array_filter($paths)) as $path) {
-            $usage[$path][] = ['id' => (string) $id, 'title' => $item['title']];
+        foreach (array_filter($paths) as $path) {
+            $usage[$path][$id] = ['id' => (string) $id, 'title' => $item['title']];
         }
     }
-    return $usage;
+    return array_map(array_values(...), $usage);
 }
 
 /**

@@ -39,6 +39,8 @@ function list_types(): array
             'category' => text_field('Onderwerp', true),
             'summary' => area_field('Samenvatting', true),
             'text' => area_field('Tekst (leeg: alleen de samenvatting)'),
+            // De opgemaakte tekst van een aangepast bericht van knas.nl.
+            'html' => $hidden('Opgemaakte tekst'),
             'image' => image_field('Foto'),
             'author' => text_field('Auteur'),
             'source_url' => $url('Adres van de bron'),
@@ -156,17 +158,6 @@ function geocode(string $address): ?array
         return null;
     }
     return preg_match('~^POINT\((-?[\d.]+) (-?[\d.]+)\)$~', $found['centroide_ll'] ?? '', $point) ? [$point[2], $point[1]] : null;
-}
-
-/** Staat dit eigen bericht nu ook in het nieuws van knas.nl? Dan toont de site die versie. */
-function replaced_by_synced(string $list, array $data): bool
-{
-    static $ids = null;
-    if ($list !== 'news' || $data['ref'] === '') {
-        return false;
-    }
-    $ids ??= array_flip(array_column(synced_data('news')['items'] ?? [], 'id'));
-    return isset($ids[$data['ref']]);
 }
 
 /** @return list<array{path:string,title:string}> Regels die een geüpload bestand gebruiken. */

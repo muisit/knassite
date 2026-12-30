@@ -4,7 +4,7 @@
  * en de verwijzingen in pagina's en lijsten gaan mee, ook in eerdere versies.
  *
  * Logo's (brand/) en de opgehaalde nieuwsfoto's (news/) blijven staan. fencing-01 t/m -10 worden
- * gekopieerd: de nieuwssynchronisatie gebruikt ze als reservefoto.
+ * gekopieerd, niet verplaatst.
  *
  * De foto's staan niet meer in git. Ontbreekt er een, dan blijft de verwijzing zoals ze was. Opnieuw
  * uitvoeren na een mislukte poging kan: wat al in uploads/ staat, wordt daar gebruikt.

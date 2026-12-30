@@ -199,7 +199,7 @@ Een nieuwsbericht zonder eigen foto krijgt een foto uit 'Collectie', gekozen op 
 categorieën (`app/news_photos.php`). De synchronisatie legt de keuze vast (tabel `news_photo_links`); in
 het beheer is zij per bericht aan te passen (`/admin/news-photos`), ook bij berichten met een eigen foto. Een
 vervanging van een eigen foto staat op de kaart en in het artikel; de synchronisatie haalt de vervangen
-foto dan niet meer op. Een foto bij een bericht zonder eigen foto staat alleen op de kaart. Zonder database of zonder foto's in de collectie blijft de reservefoto uit `images/fencing/`.
+foto dan niet meer op. Een foto bij een bericht zonder eigen foto staat alleen op de kaart. Zonder database of zonder foto's in de collectie heeft zo'n bericht geen foto.
 
 Uitgangspunten:
 
@@ -263,6 +263,8 @@ de opmaak van knas.nl of nahouw.net kan het breken.
    door gewone CSS, zodat er één manier van opmaken overblijft.
 5. **Tests.** Er zijn geen automatische tests. De synchronisatie is de eerste kandidaat: opgeslagen
    voorbeeldpagina's van de bronnen met de verwachte uitvoer.
+   Een bericht van knas.nl is lokaal aan te passen (`app/news_override.php`): een eigen bericht met hetzelfde
+   kenmerk gaat voor, en de synchronisatie verwijdert het samen met het origineel.
 6. **Opruimen.** De synchronisatie bewaart de 60 nieuwste berichten van knas.nl en verwijdert daarna de foto's
    in de categorie 'Nieuws' die nergens meer bij horen. Eigen nieuws uit het beheer blijft staan.
 7. **Repositorygrootte.** Afbeeldingen en documenten (ruim 20 MB) staan in git.
