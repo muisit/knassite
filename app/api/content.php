@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once APP_DIR . '/admin/lists.php';
 require_once APP_DIR . '/admin/media.php';
+require_once APP_DIR . '/news_photos.php';
 
 function api_schema(): void
 {
@@ -104,7 +105,10 @@ function api_list_save(array $user, string $list, ?array $item, array $body): vo
 
 function api_media_row(array $media): array
 {
+    static $usage = null;
+    $usage ??= news_photo_usage();
     return [
+        'news' => array_column($usage[$media['path']] ?? [], 'id'),
         'id' => (int) $media['id'], 'path' => $media['path'], 'kind' => $media['kind'], 'title' => $media['title'],
         'alt' => $media['alt'], 'credit' => $media['credit'], 'size' => (int) $media['size'],
         'category_id' => $media['category_id'] === null ? null : (int) $media['category_id'],
@@ -172,8 +176,8 @@ function api_media_update(array $media, array $body): void
 
 function api_media_delete(array $media): void
 {
-    if (is_news_photo($media['path'])) {
-        throw new ApiError(409, 'Een nieuwsfoto van knas.nl kan niet worden verwijderd.');
+    if (is_news_photo($media['path']) && ($news = news_photo_usage()[$media['path']] ?? [])) {
+        throw new ApiError(409, 'Deze foto hoort nog bij een nieuwsbericht en kan niet worden verwijderd.', ['news' => $news]);
     }
     if (media_usage($media['path']) || list_usage($media['path'])) {
         throw new ApiError(409, 'Dit bestand wordt nog gebruikt en kan niet worden verwijderd.');

@@ -125,7 +125,8 @@ for (const select of document.querySelectorAll('select[data-save]')) {
         if (!response.ok || !(await response.json()).saved) throw new Error();
         shown.value = choice;
         status.textContent = 'Opgeslagen';
-        cell.closest('tr').querySelector('.hand').hidden = false;
+        // De eigen foto van het bericht is geen eigen keuze.
+        cell.closest('tr').querySelector('.hand').hidden = choice === '';
       } catch {
         status.textContent = 'Niet opgeslagen. Ververs de pagina.';
       }

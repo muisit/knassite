@@ -154,13 +154,43 @@ function download_image(string $url, int $nodeId): string
     return "uploads/news/$nodeId-$safe.$ext";
 }
 
+/**
+ * Berichten waarvoor in het beheer of automatisch een andere foto is vastgelegd. Hun eigen voorste foto
+ * hoeft dan niet meer opgehaald te worden.
+ *
+ * @return array<string,true> Op id van het bericht.
+ */
+function linked_news(): array
+{
+    static $ids = null;
+    if ($ids === null) {
+        try {
+            require_once APP_DIR . '/news_photos.php';
+            $ids = array_fill_keys(array_keys(news_photo_links()), true);
+        } catch (Throwable $error) {
+            sync_warn("[knas-nieuws] Vastgelegde foto's niet gelezen ({$error->getMessage()}).");
+            $ids = [];
+        }
+    }
+    return $ids;
+}
+
+/** @return array<string,string> Per bericht het adres van de voorste foto zoals die eerder is gezien. */
+function known_covers(): array
+{
+    static $covers = null;
+    return $covers ??= array_column(synced_data('news')['items'] ?? [], 'coverSource', 'id');
+}
+
 // --- HTML opschonen ----------------------------------------------------------
 
 /**
  * Bouwt de HTML opnieuw op uit een whitelist van tags en attributen; alle tekst wordt ge-escaped,
  * zodat er geen onveilige markup van de bron in de site terechtkomt.
+ *
+ * Met $skipCover wordt de voorste foto niet opgehaald: die met adres $cover, of anders de eerste.
  */
-function sanitize_body(string $raw, int $nodeId): array
+function sanitize_body(string $raw, int $nodeId, bool $skipCover = false, ?string $cover = null): array
 {
     $html = rx('~<!--.*?-->~s', '', $raw);
     $html = rx('~<(script|style|noscript|object|embed|form|svg)\b.*?</\1\s*>~is', '', $html);
@@ -178,6 +208,8 @@ function sanitize_body(string $raw, int $nodeId): array
     $stack = [];
     $images = [];
     $attachments = [];
+    $skipped = null;
+    $coverSource = null;
     $pushText = function (string $text) use (&$out): void {
         $clean = rx('/[\s\x{00a0}]+/u', ' ', decode_entities($text));
         if ($clean !== '') {
@@ -215,8 +247,13 @@ function sanitize_body(string $raw, int $nodeId): array
             if (!$src || str_starts_with($src, 'mailto:')) {
                 continue;
             }
+            if ($skipCover && ($cover === null ? $skipped === null : $src === $cover)) {
+                $skipped = $src;
+                continue;
+            }
             try {
                 $local = download_image($src, $nodeId);
+                $coverSource ??= $src;
                 $images[] = $local;
                 $out[] = '<img src="' . escape_html($local) . '" alt="' . escape_html(get_attr($attrs, 'alt') ?? '') . '" loading="lazy">';
             } catch (Throwable $error) {
@@ -269,7 +306,10 @@ function sanitize_body(string $raw, int $nodeId): array
     foreach ($videos as $video) {
         $result .= '<p><a href="' . escape_html($video) . '" target="_blank" rel="noopener noreferrer">Bekijk de video</a></p>';
     }
-    return ['html' => $result, 'images' => $images, 'attachments' => array_values(array_unique($attachments))];
+    return [
+        'html' => $result, 'images' => $images, 'attachments' => array_values(array_unique($attachments)),
+        'skipped' => $skipped, 'coverSource' => $coverSource,
+    ];
 }
 
 /** Zet regels met "•" om naar echte lijsten; de regel ervoor wordt een tussenkop. */
@@ -393,10 +433,13 @@ function parse_article(string $title, int $nodeId, ?int $published, string $auth
     if (trim($body) === '') {
         return null;
     }
-    $clean = sanitize_body($body, $nodeId);
+    $id = "news-$nodeId";
+    $linked = isset(linked_news()[$id]);
+    $clean = sanitize_body($body, $nodeId, $linked, known_covers()[$id] ?? null);
     $content = tidy_html($clean['html'], $title);
 
-    $cover = $clean['images'][0] ?? null;
+    // Is de voorste foto overgeslagen, dan is de eerstvolgende een gewone foto in de tekst.
+    $cover = $clean['skipped'] === null ? ($clean['images'][0] ?? null) : null;
     if ($cover) {
         // De eerste afbeelding wordt de coverfoto en hoeft niet nogmaals in de tekst.
         $content = preg_replace('~<img src="' . preg_quote($cover, '~') . '"[^>]*>~', '', $content, 1);
@@ -409,7 +452,7 @@ function parse_article(string $title, int $nodeId, ?int $published, string $auth
     $fallback = sprintf('images/fencing/fencing-%02d.jpg', $nodeId % 10 + 1);
 
     return array_filter([
-        'id' => "news-$nodeId",
+        'id' => $id,
         'nodeId' => $nodeId,
         'title' => $title,
         'dateISO' => iso_date($published),
@@ -420,6 +463,9 @@ function parse_article(string $title, int $nodeId, ?int $published, string $auth
         'contentHtml' => $content,
         'image' => $cover ?? $fallback,
         'hasOwnImage' => $cover !== null,
+        // Heeft het bericht op knas.nl een eigen foto, ook als die hier vervangen is?
+        'replacedImage' => $clean['skipped'] !== null ? true : null,
+        'coverSource' => $clean['skipped'] ?? ($cover ? $clean['coverSource'] : null),
         'attachments' => array_map(fn ($url) => [
             'title' => rawurldecode(basename((string) parse_url($url, PHP_URL_PATH))),
             'url' => $url,
@@ -585,5 +631,12 @@ function sync_news(): void
         }
     } catch (Throwable $error) {
         sync_warn("[knas-nieuws] Geen foto's uit de collectie vastgelegd ({$error->getMessage()}).");
+    }
+    try {
+        if ($count = delete_unused_news_photos()) {
+            sync_log("[knas-nieuws] $count foto's uit 'Nieuws' verwijderd die bij geen bericht meer horen.");
+        }
+    } catch (Throwable $error) {
+        sync_warn("[knas-nieuws] Foto's niet opgeruimd ({$error->getMessage()}).");
     }
 }

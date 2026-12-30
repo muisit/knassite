@@ -85,8 +85,10 @@ in een afbeeldingsveld of link.
 curl -H "Authorization: Bearer $KNAS_KEY" -F file=@foto.jpg -F alt="Twee schermers" {base}/api/media
 ```
 
-Foto's met een `path` onder `uploads/news/` komen van knas.nl. De synchronisatie voegt ze toe; ze zijn niet
-te verwijderen.
+Elk bestand heeft `news`: de id's van de nieuwsberichten die de foto tonen. Foto's met een `path` onder
+`uploads/news/` komen van knas.nl; de synchronisatie voegt ze toe. Zo'n foto is te verwijderen als `news`
+leeg is en geen pagina of lijst haar gebruikt. De synchronisatie bewaart de 60 nieuwste berichten en ruimt daarna op: foto's in de categorie
+'Nieuws' (met subcategorieën) die nergens bij horen, verdwijnen, ook als jij ze daar hebt gezet.
 
 ### Categorieën
 
@@ -105,4 +107,5 @@ hooguit één categorie: geef je haar aan een andere, dan verhuist ze.
 
 `keywords` is tekst, gescheiden door komma's. Een nieuwsbericht zonder eigen foto krijgt een foto uit de
 categorie onder 'Collectie' waarvan de trefwoorden het vaakst in titel en tekst staan; zonder duidelijke
-winnaar uit een categorie zonder trefwoorden.
+winnaar uit een categorie zonder trefwoorden. De synchronisatie legt die keuze vast; gewijzigde trefwoorden
+veranderen bestaande keuzes pas na 'Opnieuw toewijzen' in het beheer, wat niet via de API kan.

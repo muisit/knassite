@@ -2,7 +2,7 @@
 // Kiest voor nieuwsberichten zonder eigen foto een foto uit de categorie 'Collectie', op trefwoord.
 declare(strict_types=1);
 
-require_once APP_DIR . '/media_categories.php';
+require_once APP_DIR . '/media.php';
 
 /** @return list<string> De trefwoorden van een categorie, in kleine letters. */
 function split_keywords(string $keywords): array
@@ -104,15 +104,16 @@ function news_photo_links(): array
         ->fetchAll(PDO::FETCH_UNIQUE);
 }
 
-/** @return list<array<string,mixed>> De berichten zonder eigen foto, nieuwste eerst. */
-function news_without_photo(): array
+/** @return array<string,array<string,mixed>> Alle berichten op id, nieuwste eerst. */
+function news_by_id(): array
 {
-    return array_values(array_filter(all_news(), fn ($item) => ($item['hasOwnImage'] ?? true) === false));
+    return array_column(all_news(), null, 'id');
 }
 
 /**
  * Legt voor berichten zonder eigen foto een foto uit de collectie vast. Wat al vastligt, blijft; met
- * $again worden ook de automatische keuzes opnieuw berekend. Eigen keuzes blijven altijd staan.
+ * $again worden ook de automatische keuzes opnieuw berekend, ook die bij berichten met een eigen foto.
+ * Eigen keuzes blijven altijd staan.
  *
  * @return int Aantal berichten dat een andere foto kreeg.
  */
@@ -123,9 +124,9 @@ function assign_news_photos(bool $again = false): int
     $ids = db()->query('SELECT path, id FROM media')->fetchAll(PDO::FETCH_KEY_PAIR);
     $save = db()->prepare('INSERT INTO news_photo_links (news_id, media_id) VALUES (?, ?) ON DUPLICATE KEY UPDATE media_id = VALUES(media_id)');
     $count = 0;
-    foreach (news_without_photo() as $item) {
+    foreach (news_by_id() as $item) {
         $link = $links[$item['id']] ?? null;
-        if ($link && ($link['manual'] || !$again)) {
+        if ($link ? ($link['manual'] || !$again) : $item['ownPhoto']) {
             continue;
         }
         $path = collection_photo($item, $pool);
@@ -140,19 +141,27 @@ function assign_news_photos(bool $again = false): int
 /**
  * Keuzes uit het beheer. Alleen wat de gebruiker in de lijst heeft veranderd, telt als eigen keuze.
  *
- * @param array<string,string> $choices Per bericht het id van de gekozen foto.
+ * @param array<string,string> $choices Per bericht het id van de gekozen foto, of '' voor de eigen foto van
+ *     het bericht.
  * @param array<string,string> $shown   Per bericht het id dat in de lijst stond toen die werd geopend.
  * @return int Aantal gewijzigde keuzes.
  */
 function choose_news_photos(array $choices, array $shown): int
 {
-    $known = array_flip(array_column(news_without_photo(), 'id'));
+    $known = news_by_id();
     $images = array_flip(db()->query("SELECT id FROM media WHERE kind = 'image'")->fetchAll(PDO::FETCH_COLUMN));
     $choose = db()->prepare('INSERT INTO news_photo_links (news_id, media_id, manual) VALUES (?, ?, 1)
         ON DUPLICATE KEY UPDATE media_id = VALUES(media_id), manual = 1');
+    $release = db()->prepare('DELETE FROM news_photo_links WHERE news_id = ?');
     $count = 0;
     foreach ($choices as $news => $choice) {
-        if (isset($known[$news]) && isset($images[(int) $choice]) && $choice !== ($shown[$news] ?? '')) {
+        if (!isset($known[$news]) || $choice === ($shown[$news] ?? '')) {
+            continue;
+        }
+        if ($choice === '' && $known[$news]['ownPhoto']) {
+            $release->execute([(string) $news]);
+            $count++;
+        } elseif (isset($images[(int) $choice])) {
             $choose->execute([(string) $news, (int) $choice]);
             $count++;
         }
@@ -167,7 +176,7 @@ function choose_news_photos(array $choices, array $shown): int
  */
 function release_news_photo(string $news): ?string
 {
-    $item = array_column(news_without_photo(), null, 'id')[$news] ?? null;
+    $item = news_by_id()[$news] ?? null;
     if (!$item) {
         return null;
     }
@@ -186,7 +195,7 @@ function release_news_photo(string $news): ?string
  */
 function rematch_news_photo(string $news): ?string
 {
-    $item = array_column(news_without_photo(), null, 'id')[$news] ?? null;
+    $item = news_by_id()[$news] ?? null;
     if (!$item) {
         return null;
     }
@@ -225,13 +234,87 @@ function with_collection_photos(array $news): array
         return $news;
     }
     foreach ($news as &$item) {
-        if (($item['hasOwnImage'] ?? true) !== false && !empty($item['image'])) {
-            continue;
+        $own = ($item['hasOwnImage'] ?? true) !== false && !empty($item['image']) && is_file(PUBLIC_DIR . '/' . $item['image']);
+        // 'ownPhoto': het bericht kwam met een eigen foto; 'originalImage' is die foto, als ze hier nog staat.
+        $item['ownPhoto'] = $own || !empty($item['replacedImage']);
+        $item['originalImage'] = $own ? $item['image'] : null;
+        $link = $links[$item['id']]['path'] ?? null;
+        if ($link !== null) {
+            // Een vervanging komt op dezelfde plekken als de eigen foto, ook boven het artikel.
+            $item['image'] = $link;
+            $item['hasOwnImage'] = $item['ownPhoto'];
+        } elseif (!$own) {
+            // Wat nog niet is vastgelegd, bijvoorbeeld een nieuw eigen bericht, wordt ter plekke gekozen.
+            $item['hasOwnImage'] = false;
+            $item['image'] = collection_photo($item, $pool) ?? $item['image'] ?? '';
         }
-        $item['hasOwnImage'] = false;
-        // Wat nog niet is vastgelegd, bijvoorbeeld een nieuw eigen bericht, wordt ter plekke gekozen.
-        $item['image'] = $links[$item['id']]['path'] ?? collection_photo($item, $pool) ?? $item['image'] ?? '';
     }
     unset($item);
     return $news;
+}
+
+/**
+ * Welke berichten elke foto gebruiken: als voorste foto of in de tekst. Van een vervangen foto telt alleen
+ * de vervanging. Leest de bronnen opnieuw, zodat het ook direct na een synchronisatie of keuze klopt.
+ *
+ * @return array<string,list<array{id:string,title:string}>> Op pad.
+ */
+function news_photo_usage(): array
+{
+    $links = news_photo_links();
+    $items = array_column(synced_data('news')['items'] ?? [], null, 'id');
+    $items += array_column(editorial_news(), null, 'id');
+    $usage = [];
+    foreach ($items as $id => $item) {
+        $paths = [$links[$id]['path'] ?? $item['image'] ?? ''];
+        preg_match_all('~<img src="([^"]*)"~', $item['contentHtml'] ?? '', $images);
+        foreach ($images[1] as $src) {
+            $paths[] = html_entity_decode($src, ENT_QUOTES | ENT_HTML5);
+        }
+        foreach (array_unique(array_filter($paths)) as $path) {
+            $usage[$path][] = ['id' => (string) $id, 'title' => $item['title']];
+        }
+    }
+    return $usage;
+}
+
+/**
+ * Ruimt op wat niet meer nodig is: vastgelegde foto's van verdwenen berichten, en daarna de foto's in de
+ * categorie 'Nieuws' (met subcategorieën) die bij geen bericht, pagina of lijst meer horen. Ook foto's die
+ * iemand daar zelf in heeft gezet.
+ *
+ * @return int Aantal verwijderde foto's.
+ */
+function delete_unused_news_photos(): int
+{
+    require_once APP_DIR . '/lists.php';
+    require_once APP_DIR . '/pages.php';
+    // Zonder deze gegevens zou alles ongebruikt lijken.
+    if (!(synced_data('news')['items'] ?? null) && !is_file(DATA_DIR . '/news.json')) {
+        return 0;
+    }
+    $current = array_column([...synced_data('news')['items'] ?? [], ...editorial_news()], 'id', 'id');
+    $remove = db()->prepare('DELETE FROM news_photo_links WHERE news_id = ?');
+    foreach (array_keys(news_photo_links()) as $id) {
+        if (!isset($current[$id])) {
+            $remove->execute([$id]);
+        }
+    }
+
+    $root = marked_category('news');
+    if ($root === null) {
+        return 0;
+    }
+    $branch = category_branch(category_tree(), $root);
+    $usage = news_photo_usage();
+    $count = 0;
+    foreach (list_media() as $media) {
+        if ($media['kind'] !== 'image' || $media['category_id'] === null || !in_array((int) $media['category_id'], $branch, true)
+            || isset($usage[$media['path']]) || media_usage($media['path']) || list_usage($media['path'])) {
+            continue;
+        }
+        delete_media($media);
+        $count++;
+    }
+    return $count;
 }

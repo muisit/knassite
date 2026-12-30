@@ -251,6 +251,10 @@ function media_in_history(string $path): bool
 
 function delete_media(array $media): void
 {
+    // Eerst controleren: zonder schrijfrechten zou de regel verdwijnen en het bestand blijven.
+    if (is_file(PUBLIC_DIR . '/' . $media['path']) && !is_writable(dirname(PUBLIC_DIR . '/' . $media['path']))) {
+        throw new UploadException('Het bestand kan niet worden verwijderd: de server mag niet in die map schrijven.');
+    }
     db()->prepare('DELETE FROM media WHERE id = ?')->execute([$media['id']]);
     $file = PUBLIC_DIR . '/' . $media['path'];
     if (is_file($file)) {

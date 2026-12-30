@@ -19,9 +19,7 @@
   <button type="submit">Opslaan</button>
 </form>
 <hr>
-<?php if ($newsPhoto): ?>
-<p class="muted">Deze foto komt uit het nieuws van knas.nl en wordt door de synchronisatie beheerd. Verwijderen kan niet.</p>
-<?php elseif ($usage): ?>
+<?php if ($usage): ?>
 <p>Verwijderen kan niet, want dit bestand wordt gebruikt op:</p>
 <ul>
   <?php foreach ($usage as $page): ?>

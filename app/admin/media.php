@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once APP_DIR . '/media.php';
+require_once APP_DIR . '/news_photos.php';
 require_once APP_DIR . '/pages.php';
 require_once APP_DIR . '/lists.php';
 
@@ -136,17 +137,21 @@ function media_edit(array $user, array $media, bool $post): void
     $usage = [
         ...array_map(fn ($name) => ['path' => "/admin/pages/$name", 'title' => find_page($name)['draft']['title']], media_usage($media['path'])),
         ...list_usage($media['path']),
+        // Een nieuwsfoto blijft zolang een bericht haar toont; andere foto's vallen dan terug op een vervanger.
+        ...$newsPhoto ? array_map(fn ($news) => ['path' => article_path($news['id']), 'title' => "Nieuws: {$news['title']}"], news_photo_usage()[$media['path']] ?? []) : [],
     ];
     if ($post && post_param('op') === 'delete') {
-        if ($newsPhoto) {
-            $error = 'Een nieuwsfoto van knas.nl kan niet worden verwijderd.';
-        } elseif ($usage) {
+        if ($usage) {
             $error = 'Dit bestand wordt nog gebruikt en kan niet worden verwijderd.';
         } else {
-            delete_media($media);
-            flash("{$media['title']} is verwijderd.");
-            admin_redirect('/admin/media');
-            return;
+            try {
+                delete_media($media);
+                flash("{$media['title']} is verwijderd.");
+                admin_redirect('/admin/media');
+                return;
+            } catch (UploadException $exception) {
+                $error = $exception->getMessage();
+            }
         }
     } elseif ($post) {
         $title = trim(post_param('title'));
@@ -168,7 +173,7 @@ function media_edit(array $user, array $media, bool $post): void
         'title' => $media['title'], 'user' => $user, 'media' => $media, 'error' => $error,
         'usage' => $usage,
         'inHistory' => media_in_history($media['path']),
-        'newsPhoto' => $newsPhoto, 'tree' => category_tree(),
+        'tree' => category_tree(),
     ]);
 }
 

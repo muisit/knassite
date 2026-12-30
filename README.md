@@ -20,7 +20,8 @@ Opzet en ontwerpkeuzes: [doc/ARCHITECTURE.md](doc/ARCHITECTURE.md).
 1. Zet de hele map op de server, bij voorkeur buiten de webroot.
 2. Laat de webroot (document root) naar `public/` wijzen.
 3. De gebruiker waaronder cron draait moet kunnen schrijven in `var/`, `public/uploads/news/`
-   en `public/docs/topsport/`. De webserver moet kunnen schrijven in `public/uploads/`, en hoeft de rest
+   en `public/docs/topsport/`. De webserver moet kunnen schrijven in `public/uploads/` (ook in `news/`, om
+   ongebruikte nieuwsfoto's te kunnen verwijderen), en hoeft de rest
    alleen te lezen. Zet in de PHP-instellingen `upload_max_filesize` op 20M en `post_max_size` op 22M
    (met minder kun je alleen kleinere bestanden uploaden).
 4. Zet de synchronisatie in cron, vier keer per dag:

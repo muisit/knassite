@@ -1,5 +1,5 @@
 <?php
-// Per nieuwsbericht zonder eigen foto de foto uit de collectie bekijken en kiezen (admin en editor).
+// Per nieuwsbericht de foto bekijken en kiezen (admin en editor).
 declare(strict_types=1);
 
 require_once APP_DIR . '/media.php';
@@ -49,13 +49,14 @@ function news_photos_page(array $user, bool $post): void
     }
     $photos = [];
     foreach (array_reverse(list_media()) as $media) {
-        if ($media['kind'] === 'image' && !is_news_photo($media['path'])) {
+        // Nieuwsfoto's alleen als iemand ze in de collectie heeft gezet: dan kunnen ze ook gekozen worden.
+        if ($media['kind'] === 'image' && (!is_news_photo($media['path']) || in_array((int) $media['category_id'], $collection, true))) {
             $groups[(int) $media['category_id']]['photos'][] = $media;
             $photos[(int) $media['id']] = $media;
         }
     }
     admin_render('news-photos', [
-        'title' => 'Foto’s bij nieuws van knas.nl en eigen nieuws', 'user' => $user, 'wide' => true,
-        'items' => news_without_photo(), 'links' => news_photo_links(), 'groups' => $groups, 'ids' => array_column($photos, 'id', 'path'),
+        'title' => 'Foto’s bij het nieuws', 'user' => $user, 'wide' => true,
+        'items' => news_by_id(), 'links' => news_photo_links(), 'groups' => $groups, 'ids' => array_column($photos, 'id', 'path'),
     ]);
 }

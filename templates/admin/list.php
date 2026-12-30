@@ -2,7 +2,7 @@
 <p><a href="<?= url("/admin/lists/$list/new") ?>"><?= e($type['item']) ?> toevoegen</a></p>
 <?php if ($list === 'news'): ?>
 <p class="muted">Deze berichten vullen het nieuws van knas.nl aan. Dat wordt automatisch opgehaald en staat hier niet.</p>
-<p><a href="<?= url('/admin/news-photos') ?>">Foto’s bij berichten zonder eigen foto</a></p>
+<p><a href="<?= url('/admin/news-photos') ?>">Foto’s bij nieuwsberichten</a></p>
 <?php elseif ($list === 'tournaments'): ?>
 <p class="muted">Alleen wedstrijden die niet op de overzichtspagina van Nahouw staan. Noemt Nahouw dezelfde wedstrijd wel, dan gaat die voor.</p>
 <?php endif ?>
