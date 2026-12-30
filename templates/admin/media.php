@@ -1,3 +1,35 @@
+<button type="button" class="info-button" data-dialog="uitleg" title="Uitleg over deze pagina" aria-label="Uitleg over deze pagina">i</button>
+<dialog id="uitleg" class="help" aria-labelledby="uitleg-titel">
+  <button type="button" class="secondary help-close" data-close autofocus aria-label="Uitleg sluiten">×</button>
+  <h2 id="uitleg-titel">Hoe werkt deze pagina?</h2>
+  <p>Hier staan alle foto’s en bestanden van de website. Je bewaart ze in mappen, die we <strong>categorieën</strong> noemen.</p>
+
+  <h3>Kijken</h3>
+  <p>Links zie je de mappen. Klik op een map om te zien wat erin staat. Bovenaan staat <strong>Bestanden</strong>: daar vind je alles wat nog in geen enkele map zit. Met de driehoekjes klap je een map open of dicht. Elke map toont alleen haar eigen bestanden, niet die van de mappen eronder.</p>
+
+  <h3>Een bestand toevoegen</h3>
+  <p>Klik op <strong>Bestand uploaden</strong>. Staat er een map open, dan komt het bestand daar vanzelf in te staan.</p>
+
+  <h3>Verplaatsen</h3>
+  <ul>
+    <li>Sleep een bestand naar een map links.</li>
+    <li>Wil je er meer tegelijk verplaatsen? Vink ze aan en sleep er een van, of kies onderaan een map en klik op <strong>Verplaatsen</strong>. Op een telefoon of tablet werkt alleen die laatste manier.</li>
+  </ul>
+
+  <h3>Wijzigen en verwijderen</h3>
+  <p>Klik op de naam van een bestand. Je kunt dan de titel, de beschrijving en de fotograaf aanpassen, of het bestand verwijderen. Verwijderen kan niet zolang het op een pagina staat, en een foto van knas.nl niet zolang een nieuwsbericht haar toont.</p>
+
+  <h3>Mappen beheren</h3>
+  <p>Klik op <a href="<?= url('/admin/media/categories') ?>">Categorieën beheren</a> om mappen toe te voegen, te hernoemen of te verwijderen. Twee mappen hebben een speciale taak:</p>
+  <ul>
+    <li><strong>Nieuws</strong>: hier komen vanzelf de foto’s van nieuwsberichten van knas.nl.</li>
+    <li><strong>Collectie</strong>: uit deze map en de mappen eronder krijgen nieuwsberichten zonder eigen foto er een. Met trefwoorden bij een map bepaal je welke. Zie <a href="<?= url('/admin/news-photos') ?>">Foto’s bij het nieuws</a>.</li>
+  </ul>
+
+  <h3>Let op</h3>
+  <p>De map <strong>Nieuws</strong> wordt vanzelf opgeruimd. Elke foto daarin die bij geen nieuwsbericht, pagina of lijst hoort, wordt verwijderd, ook als je haar er zelf in hebt gezet. Wil je een foto bewaren, zet haar dan in een andere map.</p>
+  <p><button type="button" data-close>Sluiten</button></p>
+</dialog>
 <?php if (!$uploadFailed): foreach ($errors as $error): ?>
 <p class="error" role="alert"><?= e($error) ?></p>
 <?php endforeach; endif ?>

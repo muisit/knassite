@@ -76,7 +76,7 @@ Datums zijn `jjjj-mm-dd`. De coördinaten van een club worden bij het adres opge
 | `GET /api/media` | Alle geüploade bestanden |
 | `POST /api/media` | Upload als `multipart/form-data`: `file`, en optioneel `title`, `alt`, `credit`, `category_id` |
 | `PATCH /api/media/{id}` | `{title?, alt?, credit?, category_id?}`; `category_id: null` haalt het bestand uit zijn categorie |
-| `DELETE /api/media/{id}` | Verwijdert een bestand dat nergens meer gebruikt wordt |
+| `DELETE /api/media/{id}` | Verwijdert een bestand dat niet op een pagina of in een lijst staat (zie ook `news` hieronder) |
 
 Toegestaan: JPG, PNG, WebP, PDF, Word, Excel en PowerPoint. Gebruik daarna `path` uit het antwoord
 in een afbeeldingsveld of link.
@@ -87,7 +87,9 @@ curl -H "Authorization: Bearer $KNAS_KEY" -F file=@foto.jpg -F alt="Twee scherme
 
 Elk bestand heeft `news`: de id's van de nieuwsberichten die de foto tonen. Foto's met een `path` onder
 `uploads/news/` komen van knas.nl; de synchronisatie voegt ze toe. Zo'n foto is te verwijderen als `news`
-leeg is en geen pagina of lijst haar gebruikt. De synchronisatie bewaart de 60 nieuwste berichten en ruimt daarna op: foto's in de categorie
+leeg is en geen pagina of lijst haar gebruikt. Een geüpload bestand kun je ook verwijderen als een bericht het
+toont: dat bericht krijgt dan weer zijn eigen foto, of een andere uit 'Collectie'. Welke foto bij een bericht
+staat, kies je in het beheer; dat kan niet via de API. De synchronisatie bewaart de 60 nieuwste berichten en ruimt daarna op: foto's in de categorie
 'Nieuws' (met subcategorieën) die nergens bij horen, verdwijnen, ook als jij ze daar hebt gezet.
 
 ### Categorieën
