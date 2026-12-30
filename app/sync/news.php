@@ -603,10 +603,12 @@ function sync_news(): void
         throw new RuntimeException('Geen berichten gevonden; bestaande berichten blijven staan.');
     }
     $new = array_diff_key($result, $existing);
-    $removed = count(array_diff_key($existing, $result));
     $result = array_values($result);
     usort($result, fn ($a, $b) => strcmp($b['dateISO'], $a['dateISO']));
     $result = array_slice($result, 0, MAX_ITEMS);
+    // Pas na het afkappen: ook wat niet meer bij de nieuwste hoort, is verdwenen.
+    $gone = array_keys(array_diff_key($existing, array_column($result, null, 'id')));
+    $removed = count($gone);
 
     write_data('news', ['source' => FEED_URL, 'syncedAt' => sync_now(), 'items' => $result]);
 
@@ -626,6 +628,7 @@ function sync_news(): void
     }
     try {
         require_once APP_DIR . '/news_photos.php';
+        drop_automatic_links($gone);
         if ($count = assign_news_photos()) {
             sync_log("[knas-nieuws] $count berichten zonder foto kregen er een uit de collectie.");
         }

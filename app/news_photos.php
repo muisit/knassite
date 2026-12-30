@@ -254,6 +254,22 @@ function with_collection_photos(array $news): array
 }
 
 /**
+ * Berichten die uit de synchronisatie zijn verdwenen, verliezen hun automatische foto. Die hoorde bij de
+ * versie van knas.nl; neemt een eigen bericht met hetzelfde kenmerk het over, dan geldt weer de foto daarvan.
+ * Zelf gekozen foto's blijven.
+ *
+ * @param list<string> $ids
+ */
+function drop_automatic_links(array $ids): void
+{
+    if (!$ids) {
+        return;
+    }
+    $places = implode(',', array_fill(0, count($ids), '?'));
+    db()->prepare("DELETE FROM news_photo_links WHERE manual = 0 AND news_id IN ($places)")->execute($ids);
+}
+
+/**
  * Welke berichten elke foto gebruiken: als voorste foto of in de tekst. Van een vervangen foto telt alleen
  * de vervanging. Leest de bronnen opnieuw, zodat het ook direct na een synchronisatie of keuze klopt.
  *
