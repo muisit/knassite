@@ -16,8 +16,8 @@ $body = isset($item['contentHtml'])
       <a href="<?= url('/nieuws') ?>" class="absolute right-4 top-4 z-10 rounded-full bg-white/90 p-2 text-primary shadow-md transition hover:bg-primary hover:text-white" aria-label="Artikel sluiten" data-article-close><?= icon('x', 'h-5 w-5') ?></a>
 
       <?php if ($showPhoto): ?>
-      <div class="relative">
-        <img <?= image_src($item['image'], '(min-width: 48rem) 768px, 100vw') ?> alt="" class="max-h-[420px] w-full object-cover">
+      <div class="k-article-photo relative">
+        <img <?= image_src($item['image'], '(min-width: 48rem) 768px, 100vw') ?> alt="">
         <?php if ($credit = photo_credit($item['image'])): ?><small class="k-photo-credit"><?= e($credit) ?></small><?php endif ?>
       </div>
       <?php else: ?>
