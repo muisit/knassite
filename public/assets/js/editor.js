@@ -470,7 +470,7 @@
         button.type = 'button';
         button.title = image.path;
         const picture = document.createElement('img');
-        picture.src = imageUrl(image.path);
+        picture.src = imageUrl(image.thumb || image.path);
         picture.alt = '';
         picture.loading = 'lazy';
         button.append(picture, image.title);

@@ -61,9 +61,13 @@ function upload_name(string $original, string $extension): string
 
 /**
  * Slaat een foto opnieuw op, verkleind tot hooguit IMAGE_MAX_SIDE. Gegevens in het bestand, zoals de
- * locatie waar de foto is gemaakt, gaan daarbij verloren.
+ * locatie waar de foto is gemaakt, gaan daarbij verloren. Maakt ook de kleinere versies.
+ *
+ * Een PNG zonder doorzichtigheid wordt een JPEG als dat kleiner is.
+ *
+ * @return string Het geschreven bestand; dat kan een andere extensie hebben dan $target.
  */
-function save_image(string $source, string $target, string $type): void
+function save_image(string $source, string $target, string $type): string
 {
     if (!function_exists('imagecreatefromstring')) {
         throw new UploadException('Foto’s uploaden kan niet: de server mist de gd-uitbreiding.');
@@ -77,6 +81,8 @@ function save_image(string $source, string $target, string $type): void
     if (!$image) {
         throw new UploadException('Deze foto is beschadigd.');
     }
+    // Bij een PNG met een kleurenpalet gaat anders de doorzichtigheid verloren.
+    imagepalettetotruecolor($image);
     $scale = min(1, IMAGE_MAX_SIDE / max(imagesx($image), imagesy($image)));
     $width = max(1, (int) round(imagesx($image) * $scale));
     $height = max(1, (int) round(imagesy($image) * $scale));
@@ -97,14 +103,19 @@ function save_image(string $source, string $target, string $type): void
         }
     }
 
-    $saved = match ($type) {
-        'image/jpeg' => imagejpeg($result, $target, 82),
-        'image/png' => imagepng($result, $target),
-        'image/webp' => imagewebp($result, $target, 82),
-    };
-    if (!$saved) {
-        throw new RuntimeException("Schrijven naar $target mislukt.");
+    write_image($result, $target, $type);
+    if ($type === 'image/png' && !has_transparency($result)) {
+        $jpeg = (string) preg_replace('~\.png$~', '.jpg', $target);
+        write_image($result, $jpeg, 'image/jpeg');
+        if (filesize($jpeg) < filesize($target)) {
+            unlink($target);
+            [$target, $type] = [$jpeg, 'image/jpeg'];
+        } else {
+            unlink($jpeg);
+        }
     }
+    write_variants($result, $target, $type);
+    return $target;
 }
 
 /**
@@ -145,7 +156,8 @@ function store_upload(array $file, string $title, string $alt, string $credit, i
     $target = UPLOAD_DIR . "/$name";
     try {
         if ($kind === 'image') {
-            save_image($file['tmp_name'], $target, $type);
+            $target = save_image($file['tmp_name'], $target, $type);
+            $name = basename($target);
         } elseif (!move_uploaded_file($file['tmp_name'], $target)) {
             throw new RuntimeException("Schrijven naar $target mislukt.");
         }
@@ -157,6 +169,7 @@ function store_upload(array $file, string $title, string $alt, string $credit, i
         if (is_file($target)) {
             unlink($target);
         }
+        delete_variants($target);
         throw $error;
     }
     return (int) db()->lastInsertId();
@@ -259,5 +272,8 @@ function delete_media(array $media): void
     $file = PUBLIC_DIR . '/' . $media['path'];
     if (is_file($file)) {
         unlink($file);
+    }
+    if (has_variants($media['path'])) {
+        delete_variants($file);
     }
 }

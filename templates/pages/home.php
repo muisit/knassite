@@ -12,7 +12,7 @@ $eventsAt = $eventsHead['_at'];
   <section class="k-hero k-on-dark" aria-labelledby="home-title"<?= ed_node($heroAt) ?>>
 <?php if ($hero['image'] !== ''): ?>
     <div class="k-hero__media" aria-hidden="true">
-      <img src="<?= asset($hero['image']) ?>" alt="">
+      <img <?= image_src($hero['image'], '100vw') ?> alt="">
     </div>
 <?php endif ?>
     <div class="k-container k-hero__content">

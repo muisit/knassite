@@ -165,7 +165,7 @@ function editor_images(): array
 {
     $uploads = array_column(list_media(), null, 'path');
     $images = array_map(fn ($path) => [
-        'path' => $path, 'title' => $uploads[$path]['title'] ?? basename($path), 'alt' => $uploads[$path]['alt'] ?? '',
+        'path' => $path, 'thumb' => thumb_path($path), 'title' => $uploads[$path]['title'] ?? basename($path), 'alt' => $uploads[$path]['alt'] ?? '',
     ], available_images());
     // Nieuwste uploads eerst, daarna de rest.
     usort($images, fn ($a, $b) => ($uploads[$b['path']]['id'] ?? 0) <=> ($uploads[$a['path']]['id'] ?? 0) ?: strcmp($a['path'], $b['path']));

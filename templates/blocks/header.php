@@ -6,7 +6,7 @@ $photo = function () use ($block): void {
     }
 ?>
 <figure class="k-page-header__media">
-  <img src="<?= asset($block['image']) ?>" alt="<?= e($block['image_alt']) ?>"<?php if ($block['image_position'] !== ''): ?> style="object-position:<?= e($block['image_position']) ?>"<?php endif ?>/>
+  <img <?= image_src($block['image'], '100vw') ?> alt="<?= e($block['image_alt']) ?>"<?php if ($block['image_position'] !== ''): ?> style="object-position:<?= e($block['image_position']) ?>"<?php endif ?>/>
 </figure>
 <?php
 };
@@ -41,7 +41,7 @@ $text = function () use ($block, $path, $after): void {
       <ul class="k-page-header__mosaic" aria-hidden="true">
 <?php foreach ($block['mosaic'] as $small): if ($small['image'] === '') continue; ?>
         <li>
-          <img src="<?= asset($small['image']) ?>" alt="" width="206" height="206"/>
+          <img <?= image_src($small['image'], '206px') ?> alt="" width="206" height="206"/>
         </li>
 <?php endforeach ?>
       </ul>

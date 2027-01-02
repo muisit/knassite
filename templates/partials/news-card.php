@@ -1,7 +1,7 @@
 <?php $image = $item['image'] ?? null; $credit = photo_credit($image); ?>
 <article class="k-card k-card--news">
   <div class="k-card__media">
-    <?php if ($image): ?><img src="<?= asset($image) ?>" alt="" loading="lazy"><?php else: ?><span class="k-skeleton k-card__media-placeholder"></span><?php endif ?>
+    <?php if ($image): ?><img <?= image_src($image, '(min-width: 64rem) 420px, (min-width: 40rem) 50vw, 100vw') ?> alt="" loading="lazy"><?php else: ?><span class="k-skeleton k-card__media-placeholder"></span><?php endif ?>
     <?php if ($credit): ?><small class="k-photo-credit"><?= e($credit) ?></small><?php endif ?>
   </div>
   <div class="k-card__body">

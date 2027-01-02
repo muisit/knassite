@@ -4,7 +4,7 @@
     [$href] = link_target($feature['href']); ?>
   <a class="k-feature " href="<?= $href ?>"<?= ed_node($p) ?>>
 <?php if ($feature['image'] !== ''): ?>
-    <img src="<?= asset($feature['image']) ?>" alt="" loading="lazy"/>
+    <img <?= image_src($feature['image'], '(min-width: 48rem) 600px, 100vw') ?> alt="" loading="lazy"/>
 <?php if ($credit = photo_credit($feature['image'])): ?>
     <small class="k-photo-credit k-photo-credit--top"><?= e($credit) ?></small>
 <?php endif ?>

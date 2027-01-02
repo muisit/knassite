@@ -2,7 +2,9 @@
 $showPhoto = ($item['hasOwnImage'] ?? true) !== false && !empty($item['image']);
 // Afbeeldingen en documenten in de tekst zijn relatief opgeslagen.
 $body = isset($item['contentHtml'])
-    ? preg_replace_callback('~(src|href)="((?:images|uploads|docs)/[^"]*)"~', fn ($m) => $m[1] . '="' . asset(html_entity_decode($m[2])) . '"', $item['contentHtml'])
+    ? preg_replace_callback('~(src|href)="((?:images|uploads|docs)/[^"]*)"~', fn ($m) => $m[1] === 'src'
+        ? image_src(html_entity_decode($m[2]), '(min-width: 48rem) 672px, 100vw')
+        : $m[1] . '="' . asset(html_entity_decode($m[2])) . '"', $item['contentHtml'])
     : (!empty($item['markup']) ? markup_blocks($item['fullContent']) : implode('', array_map(
         fn ($block) => '<p>' . e(trim((string) preg_replace('/\s+/', ' ', $block))) . '</p>',
         array_filter(preg_split('/\n\s*\n/', $item['fullContent'] ?? $item['summary']), fn ($b) => trim($b) !== '')
@@ -15,7 +17,7 @@ $body = isset($item['contentHtml'])
 
       <?php if ($showPhoto): ?>
       <div class="relative">
-        <img src="<?= asset($item['image']) ?>" alt="" class="max-h-[420px] w-full object-cover">
+        <img <?= image_src($item['image'], '(min-width: 48rem) 768px, 100vw') ?> alt="" class="max-h-[420px] w-full object-cover">
         <?php if ($credit = photo_credit($item['image'])): ?><small class="k-photo-credit"><?= e($credit) ?></small><?php endif ?>
       </div>
       <?php else: ?>

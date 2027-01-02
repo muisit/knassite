@@ -189,6 +189,11 @@ gesynchroniseerde deel, en de clubzoeker meldt dat de lijst niet beschikbaar is.
 
 `app/media.php` slaat bestanden op in `public/uploads/`, met gegevens in de tabel `media`.
 
+Een geüploade foto is hooguit 2000 px aan de lange zijde; de browser verkleint al vóór het versturen
+(`public/assets/js/upload.js`). Naast de foto komen versies van 320 en 960 px breed (`naam.w320.jpg`,
+`app/images.php`), die niet in `media` staan. De sjablonen kiezen met `image_src()` een passend formaat.
+Nieuwsfoto's hebben geen kleinere versies.
+
 Bestanden zijn in te delen in categorieën met subcategorieën (`app/media_categories.php`, tabel
 `media_categories`); een bestand staat in hooguit één categorie. Eén categorie kan gemarkeerd zijn als
 'Nieuws' en één als 'Collectie'. De foto's van knas.nl staan ook in `media`, in de categorie 'Nieuws':

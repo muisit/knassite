@@ -16,7 +16,7 @@
     <article data-panel="weapon" data-value="<?= $id ?>"<?= $i ? ' hidden=""' : '' ?> id="weapon-panel-<?= $id ?>" class="k-weapon-feature"<?= ed_node($p) ?> role="tabpanel" aria-labelledby="weapon-tab-<?= $id ?>" tabindex="0">
       <div class="k-weapon-feature__image">
 <?php if ($weapon['image'] !== ''): ?>
-        <img src="<?= asset($weapon['image']) ?>" alt="<?= e($weapon['image_alt']) ?>"/>
+        <img <?= image_src($weapon['image'], '(min-width: 48rem) 640px, 100vw') ?> alt="<?= e($weapon['image_alt']) ?>"/>
 <?php endif ?>
         <div><span><?= t("$p.kind", $weapon['kind']) ?></span><strong><?= t("$p.name", $weapon['name']) ?></strong></div>
       </div>

@@ -47,6 +47,8 @@ function asset(string $path): string
     return e(base_path() . '/' . $path . $version);
 }
 
+require_once __DIR__ . '/images.php';
+
 /** Lucide-icoon als inline SVG. */
 function icon(string $name, string $class = ''): string
 {

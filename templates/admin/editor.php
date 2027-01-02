@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="<?= asset('assets/css/editor.css') ?>">
   <script src="<?= asset('assets/js/editor-text.js') ?>" defer></script>
   <script src="<?= asset('assets/js/editor.js') ?>" defer></script>
+  <script src="<?= asset('assets/js/upload.js') ?>" defer></script>
 </head>
 <body>
   <header class="bar">

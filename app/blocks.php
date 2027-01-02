@@ -337,7 +337,7 @@ function available_images(): array
     static $images = null;
     if ($images === null) {
         // Alleen de uploads: images/ hoort bij de vormgeving van de site.
-        $files = glob(PUBLIC_DIR . '/uploads/*.{jpg,png,webp}', GLOB_BRACE) ?: [];
+        $files = array_filter(glob(PUBLIC_DIR . '/uploads/*.{jpg,png,webp}', GLOB_BRACE) ?: [], fn ($file) => !is_variant($file));
         $images = array_map(fn ($file) => substr($file, strlen(PUBLIC_DIR) + 1), $files);
     }
     return $images;
@@ -469,8 +469,11 @@ function inline_image(string $path, string $alt, string $options): string
         $class .= " k-img--$size";
     }
     $credit = photo_credit($path);
+    $width = in_array('large', $options, true) ? '448px' : (in_array('small', $options, true) ? '160px' : '288px');
+    // Op een telefoon wordt de foto zo breed als het scherm.
+    $sizes = in_array('small', $options, true) ? $width : "(min-width: 40rem) $width, 100vw";
     // Een eigen element, zodat de opmaak voor span-elementen in de blokken er niet op van toepassing is.
-    return "<k-img class=\"$class\"><img src=\"" . asset($path) . '" alt="' . e($alt) . '" loading="lazy">'
+    return "<k-img class=\"$class\"><img " . image_src($path, $sizes) . ' alt="' . e($alt) . '" loading="lazy">'
         . ($credit ? '<small>' . e($credit) . '</small>' : '') . '</k-img>';
 }
 

@@ -32,7 +32,7 @@ $intros = ['nk' => $texts['nk_intro'], 'alle' => $texts['intro']];
 <div class="k-ds">
   <header class="k-page-header k-page-header--media k-on-dark"<?= ed_node($at) ?>>
     <figure class="k-page-header__media">
-      <?php if ($texts['image'] !== ''): ?><img src="<?= asset($texts['image']) ?>" alt="<?= e($texts['image_alt']) ?>"><?php endif ?>
+      <?php if ($texts['image'] !== ''): ?><img <?= image_src($texts['image'], '100vw') ?> alt="<?= e($texts['image_alt']) ?>"><?php endif ?>
     </figure>
     <div class="k-container">
       <nav aria-label="Kruimelpad" class="k-breadcrumb">

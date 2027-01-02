@@ -62,6 +62,13 @@ Sla de opgehaalde gegevens over, anders overschrijf je die op de server:
 rsync -av --chmod=D755,F644 --exclude=.git --exclude='/docker*' --exclude='/var/data' --include='/public/uploads/.htaccess' --exclude='/public/uploads/*' --exclude='/config/config.php' --exclude='*-actueel.pdf' ./ server:/pad/naar/knassite/
 ```
 
+Maak na de eerste keer met kleinere fotoformaten die versies voor de bestaande foto's. Doe dit als de
+gebruiker van de webserver, of in ieder geval zo dat die ze mag verwijderen:
+
+```sh
+php bin/thumbnails.php
+```
+
 Rsync verwijdert op de server niets. Een sjabloon dat naar de database is verhuisd, moet daar wel weg,
 anders blijft de site het oude tonen:
 

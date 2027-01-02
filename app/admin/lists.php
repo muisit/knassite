@@ -172,7 +172,7 @@ function form_fields(array $fields, array $values): void
             }
             echo '</select>';
             if ($field['type'] === 'image' && $value !== '') {
-                echo '<img class="thumb" src="' . asset($value) . '" alt="">';
+                echo '<img class="thumb" src="' . asset(thumb_path($value)) . '" alt="">';
             }
         } else {
             echo "<input$attributes value=\"" . e($value) . '"' . ($field['type'] === 'date' ? ' type="date"' : '') . '>';

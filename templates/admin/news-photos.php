@@ -59,7 +59,7 @@
           $current = $original ? null : ($ids[$item['image']] ?? null);
       ?>
       <tr id="bericht-<?= e($item['id']) ?>">
-        <td><?php if ($item['image'] !== ''): ?><img class="thumb" id="shot-<?= $n ?>" src="<?= asset($item['image']) ?>" alt=""><?php endif ?></td>
+        <td><?php if ($item['image'] !== ''): ?><img class="thumb" id="shot-<?= $n ?>" src="<?= asset(thumb_path($item['image'])) ?>" alt=""><?php endif ?></td>
         <td class="wrap">
           <a href="<?= url(article_path($item['id'])) ?>" target="_blank" rel="noopener"><?= e($item['title']) ?></a><br>
           <span class="muted"><?= e(nl_date($item['dateISO'] ?? null)) ?></span>

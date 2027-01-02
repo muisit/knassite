@@ -62,6 +62,7 @@
   </form>
 </dialog>
 <script src="<?= asset('assets/js/admin.js') ?>" defer></script>
+<script src="<?= asset('assets/js/upload.js') ?>" defer></script>
 
 <div class="explorer">
 <nav class="folders" aria-label="Categorieën">
@@ -89,7 +90,7 @@
     <?php foreach ($items as $item): ?>
     <tr draggable="true">
       <td><input type="checkbox" name="ids[]" value="<?= (int) $item['id'] ?>" aria-label="<?= e($item['title']) ?> aanvinken"></td>
-      <td><?php if ($item['kind'] === 'image'): ?><img class="thumb" src="<?= asset($item['path']) ?>" alt="" loading="lazy" draggable="false"><?php endif ?></td>
+      <td><?php if ($item['kind'] === 'image'): ?><img class="thumb" src="<?= asset(thumb_path($item['path'])) ?>" alt="" loading="lazy" draggable="false"><?php endif ?></td>
       <td class="wrap">
         <a href="<?= url('/admin/media/' . $item['id']) ?>" draggable="false"><?= e($item['title']) ?></a><br>
         <a class="muted" draggable="false" href="<?= asset($item['path']) ?>" target="_blank" rel="noopener"><?= e($item['path']) ?></a>

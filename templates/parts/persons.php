@@ -2,7 +2,7 @@
 <?php foreach ($part['items'] as $i => $person): $p = "$path.items.$i"; ?>
   <article class="k-person"<?= ed_node($p) ?>>
 <?php if ($person['image'] !== ''): ?>
-    <img src="<?= asset($person['image']) ?>" alt=""/>
+    <img <?= image_src($person['image'], '96px') ?> alt=""/>
 <?php endif ?>
     <div>
       <h3><?= t("$p.name", $person['name']) ?></h3>
